@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import Gallery from './components/Gallery';
 import AboutSection from './components/AboutSection';
+import PressSection from './components/PressSection';
 import Timeline from './components/Timeline';
 import Footer from './components/Footer';
 
@@ -14,6 +15,7 @@ export default function App() {
         <HeroSection />
         <Gallery />
         <AboutSection />
+        <PressSection />
         <Timeline />
       </main>
       <Footer />

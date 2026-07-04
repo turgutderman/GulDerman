@@ -17,6 +17,7 @@ export default function Navbar() {
     { href: '#home', label: t.nav.home },
     { href: '#gallery', label: t.nav.gallery },
     { href: '#about', label: t.nav.about },
+    { href: '#press', label: t.nav.press },
     { href: '#timeline', label: t.nav.timeline },
   ];
 

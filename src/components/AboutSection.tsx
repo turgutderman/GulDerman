@@ -35,7 +35,8 @@ export default function AboutSection() {
               <p>{t.about.bio1}</p>
               <p>{t.about.bio2}</p>
               <p>{t.about.bio3}</p>
-              <p className="italic text-[var(--color-warm-gray)]">{t.about.bio4}</p>
+              <p>{t.about.bio4}</p>
+              <p className="italic text-[var(--color-warm-gray)]">{t.about.bio5}</p>
             </div>
             <a
               href="https://www.imoga.org/en/collection/artists/gul-derman/"
