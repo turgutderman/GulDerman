@@ -2484,7 +2484,7 @@ export const IMOGA_WORKS: ImogaWork[] = [
  {
   "id": "ceceios-yaz-baslangici",
   "title": "Beginning of Summer",
-  "titleTr": "Ceceios-Yaz Başlangıcı",
+  "titleTr": "Cecenas-Yaz Başlangıcı",
   "year": 1990
  },
  {
