@@ -32,7 +32,7 @@ export default function Footer() {
               className="text-xs uppercase tracking-[0.12em] text-[rgba(253,248,240,0.4)] mb-4 font-semibold"
               style={{ fontFamily: 'var(--font-ui)' }}
             >
-              Links
+              {t.footer.links}
             </h4>
             <div className="space-y-2" style={{ fontFamily: 'var(--font-ui)' }}>
               <a
@@ -49,15 +49,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="block text-sm hover:text-[var(--color-gold)] transition-colors"
               >
-                IMOGA Serigraphy Collection
-              </a>
-              <a
-                href="https://gulderman.org"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block text-sm hover:text-[var(--color-gold)] transition-colors"
-              >
-                gulderman.org (WordPress)
+                {t.footer.imogaSerigraphy}
               </a>
             </div>
           </div>
@@ -71,7 +63,7 @@ export default function Footer() {
               {t.footer.builtWith}
             </h4>
             <p className="text-sm leading-relaxed" style={{ fontFamily: 'var(--font-body)' }}>
-              Painter, lithographer, and printmaker whose vibrant serigraphs captured Istanbul, Anatolia, and the world through a modernist lens.
+              {t.footer.about}
             </p>
           </div>
         </div>

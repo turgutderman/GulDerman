@@ -5,6 +5,7 @@ import Gallery from './components/Gallery';
 import AboutSection from './components/AboutSection';
 import PressSection from './components/PressSection';
 import Timeline from './components/Timeline';
+import Inquiries from './components/Inquiries';
 import Footer from './components/Footer';
 
 export default function App() {
@@ -17,6 +18,7 @@ export default function App() {
         <AboutSection />
         <PressSection />
         <Timeline />
+        <Inquiries />
       </main>
       <Footer />
     </LanguageProvider>

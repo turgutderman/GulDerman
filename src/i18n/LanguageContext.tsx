@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { translations, type Language } from './translations';
 
 type TranslationSet = typeof translations.en;
@@ -10,24 +10,41 @@ interface LanguageContextType {
 }
 
 const LanguageContext = createContext<LanguageContextType>({
-  lang: 'en',
+  lang: 'tr',
   setLang: () => {},
-  t: translations.en,
+  t: translations.tr as unknown as TranslationSet,
 });
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Language>(() => {
-    const saved = localStorage.getItem('gulderman-lang');
-    return (saved === 'tr' ? 'tr' : 'en') as Language;
-  });
+// Turkish is the default. English lives at /en, so each language has its own address.
+function langFromPath(): Language {
+  return window.location.pathname === '/en' || window.location.pathname.startsWith('/en/') ? 'en' : 'tr';
+}
 
-  const handleSetLang = (newLang: Language) => {
-    setLang(newLang);
-    localStorage.setItem('gulderman-lang', newLang);
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const [lang, setLangState] = useState<Language>(langFromPath);
+
+  useEffect(() => {
+    const onPop = () => setLangState(langFromPath());
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  useEffect(() => {
+    const t = translations[lang];
+    document.documentElement.lang = lang;
+    document.title = t.meta.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.description);
+  }, [lang]);
+
+  const setLang = (newLang: Language) => {
+    if (newLang === lang) return;
+    const path = newLang === 'en' ? '/en' : '/';
+    window.history.pushState(null, '', path + window.location.hash);
+    setLangState(newLang);
   };
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang: handleSetLang, t: translations[lang] as TranslationSet }}>
+    <LanguageContext.Provider value={{ lang, setLang, t: translations[lang] as unknown as TranslationSet }}>
       {children}
     </LanguageContext.Provider>
   );

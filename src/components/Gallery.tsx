@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
-import { ARTWORKS, CATEGORIES, type CategoryId, type Artwork } from '../lib/artworks';
+import { ARTWORKS, CATEGORIES, IMOGA_WORKS, type CategoryId, type Artwork } from '../lib/artworks';
+import { workTitle, workLine } from '../lib/format';
 import Lightbox from './Lightbox';
 
 export default function Gallery() {
@@ -10,7 +11,9 @@ export default function Gallery() {
 
   const filtered = activeCategory === 'all'
     ? ARTWORKS
-    : ARTWORKS.filter(a => a.category === activeCategory);
+    : activeCategory === 'paintings'
+      ? ARTWORKS.filter(a => a.painting)
+      : ARTWORKS.filter(a => a.category === activeCategory);
 
   const openLightbox = (artwork: Artwork) => {
     const idx = filtered.findIndex(a => a.id === artwork.id);
@@ -62,10 +65,10 @@ export default function Gallery() {
               className="group cursor-pointer card-lift rounded-lg overflow-hidden bg-white shadow-sm"
               onClick={() => openLightbox(artwork)}
             >
-              <div className="relative aspect-[4/5] overflow-hidden">
+              <div className="relative aspect-[4/5] bg-[var(--color-ivory)] overflow-hidden">
                 <img
                   src={artwork.thumbnail}
-                  alt={lang === 'tr' && artwork.titleTr ? artwork.titleTr : artwork.title}
+                  alt={workTitle(artwork, lang)}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                 />
@@ -80,17 +83,49 @@ export default function Gallery() {
                   className="text-sm md:text-base font-semibold text-[var(--color-charcoal)] leading-tight mb-1"
                   style={{ fontFamily: 'var(--font-display)' }}
                 >
-                  {lang === 'tr' && artwork.titleTr ? artwork.titleTr : artwork.title}
+                  {workTitle(artwork, lang)}
                 </h3>
                 <p
                   className="text-xs text-[var(--color-warm-gray)]"
                   style={{ fontFamily: 'var(--font-ui)' }}
                 >
-                  {artwork.year} · {lang === 'tr' && artwork.techniqueTr ? artwork.techniqueTr : artwork.technique}
+                  {workLine(artwork, lang)}
                 </p>
               </div>
             </div>
           ))}
+        </div>
+
+        <p className="text-center text-xs text-[var(--color-warm-gray)] mt-6" style={{ fontFamily: 'var(--font-ui)' }}>
+          {filtered.length} {t.gallery.count}
+        </p>
+
+        {/* Works held by IMOGA, listed by title only */}
+        <div className="mt-20 max-w-4xl mx-auto">
+          <h3
+            className="text-2xl font-bold text-[var(--color-charcoal)] mb-3 text-center"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            {t.gallery.imogaTitle}
+          </h3>
+          <p className="text-sm text-[var(--color-warm-gray)] text-center mb-8" style={{ fontFamily: 'var(--font-body)' }}>
+            {t.gallery.imogaNote}{' '}
+            <a
+              href="https://www.imoga.org/en/collection/artists/gul-derman/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[var(--color-deep-blue)] hover:text-[var(--color-gold)] underline"
+            >
+              {t.gallery.imogaLink}
+            </a>
+          </p>
+          <ul className="grid sm:grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-2 text-sm text-[var(--color-charcoal)]" style={{ fontFamily: 'var(--font-body)' }}>
+            {IMOGA_WORKS.map((w) => (
+              <li key={w.id}>
+                {workTitle(w, lang)} <span className="text-[var(--color-warm-gray)]">· {w.year}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 

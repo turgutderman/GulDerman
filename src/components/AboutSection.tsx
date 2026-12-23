@@ -11,13 +11,18 @@ export default function AboutSection() {
           <div className="relative">
             <div className="absolute -top-4 -right-4 w-28 h-28 rounded-full bg-[var(--color-gold)] opacity-10" />
             <div className="absolute -bottom-3 -left-3 w-20 h-20 rounded-full bg-[var(--color-deep-blue)] opacity-10" />
-            <div className="relative aspect-square rounded-xl overflow-hidden shadow-lg">
-              <img
-                src="https://www.imoga.org/media/pages/collection/artists/gul-derman/4ffa7fc3ef-1608749663/gul-derman-medium-220x240.jpg"
-                alt="Gül Derman"
-                className="w-full h-full object-cover"
-              />
-            </div>
+            <figure>
+              <div className="relative aspect-square rounded-xl overflow-hidden shadow-lg">
+                <img
+                  src="/works/gd-907.jpg"
+                  alt={t.about.portraitCaption}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <figcaption className="mt-3 text-xs text-center text-[var(--color-warm-gray)] italic" style={{ fontFamily: 'var(--font-body)' }}>
+                {t.about.portraitCaption}
+              </figcaption>
+            </figure>
           </div>
 
           {/* Right: Bio text */}

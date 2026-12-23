@@ -19,6 +19,7 @@ export default function Navbar() {
     { href: '#about', label: t.nav.about },
     { href: '#press', label: t.nav.press },
     { href: '#timeline', label: t.nav.timeline },
+    { href: '#contact', label: t.nav.inquiries },
   ];
 
   return (
@@ -58,6 +59,8 @@ export default function Navbar() {
         <div className="flex items-center gap-4">
           <button
             onClick={() => setLang(lang === 'en' ? 'tr' : 'en')}
+            aria-label={lang === 'en' ? 'Türkçe' : 'English'}
+            lang={lang === 'en' ? 'tr' : 'en'}
             className="text-[0.7rem] uppercase tracking-[0.1em] font-semibold px-3 py-1.5 rounded-full border border-[var(--color-light-gray)] text-[var(--color-warm-gray)] hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-all"
             style={{ fontFamily: 'var(--font-ui)' }}
           >
@@ -67,6 +70,7 @@ export default function Navbar() {
           <button
             className="md:hidden text-[var(--color-charcoal)]"
             onClick={() => setMobileOpen(true)}
+            aria-label={lang === 'tr' ? 'Menü' : 'Menu'}
           >
             <Menu size={24} />
           </button>
@@ -79,6 +83,7 @@ export default function Navbar() {
           <button
             className="self-end mb-12 text-[var(--color-charcoal)]"
             onClick={() => setMobileOpen(false)}
+            aria-label={t.lightbox.close}
           >
             <X size={28} />
           </button>

@@ -1,9 +1,10 @@
 import { useLanguage } from '../i18n/LanguageContext';
 import { ARTWORKS } from '../lib/artworks';
+import { workTitle, workLine } from '../lib/format';
 
 export default function HeroSection() {
-  const { t } = useLanguage();
-  const heroArtwork = ARTWORKS.find(a => a.id === 'efsane-istanbul') || ARTWORKS[0];
+  const { lang, t } = useLanguage();
+  const heroArtwork = ARTWORKS.find(a => a.id === 'gd-1129') || ARTWORKS[0];
 
   return (
     <section id="home" className="relative min-h-screen flex flex-col md:grid md:grid-cols-[58%_42%]">
@@ -11,7 +12,7 @@ export default function HeroSection() {
       <div className="relative overflow-hidden min-h-[50vh] md:min-h-screen">
         <img
           src={heroArtwork.image}
-          alt={heroArtwork.title}
+          alt={workTitle(heroArtwork, lang)}
           className="ken-burns absolute inset-0 w-full h-full object-cover"
         />
         {/* Gradient overlay on right edge */}
@@ -27,7 +28,7 @@ export default function HeroSection() {
 
         <div className="max-w-md">
           <span className="tag-pill mb-4 inline-block">
-            {heroArtwork.technique} · {heroArtwork.year}
+            {workTitle(heroArtwork, lang)} · {workLine(heroArtwork, lang)}
           </span>
 
           <h1

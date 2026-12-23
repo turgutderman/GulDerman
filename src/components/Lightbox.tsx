@@ -2,6 +2,7 @@ import { useEffect, useCallback } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { Artwork } from '../lib/artworks';
+import { workTitle, workYear, workTechnique } from '../lib/format';
 
 interface LightboxProps {
   artworks: Artwork[];
@@ -73,7 +74,7 @@ export default function Lightbox({ artworks, currentIndex, onClose, onNavigate }
         {/* Image */}
         <img
           src={artwork.image}
-          alt={lang === 'tr' && artwork.titleTr ? artwork.titleTr : artwork.title}
+          alt={workTitle(artwork, lang)}
           className="max-h-[70vh] max-w-full object-contain rounded-sm shadow-2xl"
         />
 
@@ -95,14 +96,23 @@ export default function Lightbox({ artworks, currentIndex, onClose, onNavigate }
           className="text-white text-lg md:text-xl font-semibold mb-1"
           style={{ fontFamily: 'var(--font-display)' }}
         >
-          {lang === 'tr' && artwork.titleTr ? artwork.titleTr : artwork.title}
+          {workTitle(artwork, lang)}
         </h3>
+        {artwork.title !== artwork.titleTr && (
+          <p className="text-white/50 text-sm italic mb-1" style={{ fontFamily: 'var(--font-body)' }}>
+            {lang === 'tr' ? artwork.title : artwork.titleTr}
+          </p>
+        )}
         <p
           className="text-white/60 text-sm"
           style={{ fontFamily: 'var(--font-ui)' }}
         >
-          {artwork.year && `${artwork.year} · `}
-          {t.lightbox.technique}: {lang === 'tr' && artwork.techniqueTr ? artwork.techniqueTr : artwork.technique}
+          {[
+            workYear(artwork, lang),
+            workTechnique(artwork, lang),
+            artwork.edition && `${t.gallery.edition}: ${artwork.edition}`,
+            artwork.size && `${t.gallery.size}: ${artwork.size}`,
+          ].filter(Boolean).join(' · ')}
         </p>
       </div>
     </div>
