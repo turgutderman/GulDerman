@@ -935,8 +935,8 @@ export const ARTWORKS: Artwork[] = [
  },
  {
   "id": "gd-1138",
-  "titleTr": "Çinili Hamam",
-  "title": "Çinili Hammam",
+  "titleTr": "Çınçınlı Hamam",
+  "title": "Çınçınlı Hammam",
   "year": 1983,
   "circa": false,
   "techniqueTr": "Taş baskı (litografi)",
