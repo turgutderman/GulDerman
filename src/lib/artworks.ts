@@ -1175,8 +1175,8 @@ export const ARTWORKS: Artwork[] = [
  },
  {
   "id": "gd-1128",
-  "titleTr": "In the Bad",
-  "title": "In the Bad",
+  "titleTr": "Hamamda",
+  "title": "In the Bath",
   "year": null,
   "circa": false,
   "techniqueTr": "Taş baskı (litografi)",
