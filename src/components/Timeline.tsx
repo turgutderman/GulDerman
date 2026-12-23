@@ -13,8 +13,8 @@ const timelineData = {
     { year: '1982', event: 'Doctorate in Art History, Istanbul University' },
     { year: '1982–93', event: 'Serigraphs made at the Çamlıca Art House' },
     { year: '1988', event: 'Her book Resimli Taş Baskısı Halk Hikayeleri is published' },
-    { year: '1992', event: 'Legends of Istanbul exhibition, Garanti Art Gallery, Beyoğlu; then Ankara, İzmir and Eskişehir in 1993' },
-    { year: '1993', event: 'Legends of Istanbul art book; A Tale of Two Cities with Laila Hilsen in Hamar, Ålesund and Kristiansund, Norway' },
+    { year: '1992', event: 'Legends of Istanbul art book and exhibition, Garanti Art Gallery, Beyoğlu; then Ankara, İzmir and Eskişehir in 1993' },
+    { year: '1993', event: 'A Tale of Two Cities with Laila Hilsen in Hamar, Ålesund and Kristiansund, Norway' },
     { year: '1994', event: 'Print exhibition in Bursa; she dies the same year' },
   ],
   tr: [
@@ -29,8 +29,8 @@ const timelineData = {
     { year: '1982', event: 'İstanbul Üniversitesi Sanat Tarihi doktorası' },
     { year: '1982–93', event: 'Serigrafileri Çamlıca Sanat Evi\'nde yaptı' },
     { year: '1988', event: 'Resimli Taş Baskısı Halk Hikayeleri kitabı yayımlandı' },
-    { year: '1992', event: 'İstanbul Efsaneleri sergisi, Garanti Sanat Galerisi, Beyoğlu; 1993\'te Ankara, İzmir ve Eskişehir' },
-    { year: '1993', event: 'İstanbul Efsaneleri sanat kitabı; Laila Hilsen ile İki Şehrin Hikâyesi, Hamar, Ålesund ve Kristiansund, Norveç' },
+    { year: '1992', event: 'İstanbul Efsaneleri sanat kitabı ve sergisi, Garanti Sanat Galerisi, Beyoğlu; 1993\'te Ankara, İzmir ve Eskişehir' },
+    { year: '1993', event: 'Laila Hilsen ile İki Şehrin Hikâyesi, Hamar, Ålesund ve Kristiansund, Norveç' },
     { year: '1994', event: 'Bursa\'da baskı sergisi; aynı yıl aramızdan ayrıldı' },
   ],
 };
