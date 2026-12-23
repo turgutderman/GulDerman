@@ -2399,8 +2399,8 @@ export const IMOGA_WORKS: ImogaWork[] = [
  },
  {
   "id": "yikananlar-1",
-  "title": "Bathers 1",
-  "titleTr": "Yıkananlar 1",
+  "title": "Bathers II",
+  "titleTr": "Yıkananlar II",
   "year": 1982
  },
  {
