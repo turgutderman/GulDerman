@@ -35,7 +35,7 @@ export const translations = {
       bio4: 'From 1982 to 1993 she made her serigraphs at the Çamlıca Art House. She worked in oil, acrylic, lithography, serigraphy, watercolour and overglaze ceramic, and followed one passion at a time: Istanbul\'s rooftops, gulls and the Golden Horn, the hammam series, notes from Anatolian and world travels, and finally the Legends of Istanbul. In 1992 she printed the Legends of Istanbul art book herself: ten original serigraphs with the legends in Turkish and English, in 80 signed copies.',
       bio5: 'Between 1970 and 1994 she took part in more than 150 exhibitions in Turkey and about 70 abroad, 18 of them solo shows. She received twelve awards, five of them international, and her works are in public collections in Turkey and Europe. She died in 1994.',
       imogaLink: 'Her prints at IMOGA',
-      portraitCaption: 'Self-Portrait, oil, 1982',
+      portraitCaption: 'Gül Derman in her studio',
     },
     press: {
       title: 'Press & Publications',
@@ -116,7 +116,7 @@ export const translations = {
       bio4: '1982–1993 arasında serigrafilerini Çamlıca Sanat Evi\'nde yaptı. Yağlıboya, akrilik, litografi, serigrafi, suluboya ve sır üstü seramikle çalıştı; her dönem bir tutkunun peşinden gitti: İstanbul\'un damları, martıları ve Haliç, hamam serisi, Anadolu ve dünya seyahatlerinden notlar ve son olarak İstanbul Efsaneleri. 1992\'de İstanbul Efsaneleri sanat kitabını kendisi bastı: Türkçe ve İngilizce efsane metinleriyle on özgün serigrafi, imzalı 80 nüsha.',
       bio5: '1970–1994 arasında Türkiye\'de 150\'yi aşkın, yurt dışında 18\'i kişisel olmak üzere yaklaşık 70 sergiye katıldı. Beşi uluslararası on iki ödül aldı; eserleri Türkiye\'de ve Avrupa\'da kamu koleksiyonlarında yer alıyor. 1994\'te aramızdan ayrıldı.',
       imogaLink: 'IMOGA\'daki baskıları',
-      portraitCaption: 'Otoportre, yağlıboya, 1982',
+      portraitCaption: 'Gül Derman atölyesinde',
     },
     press: {
       title: 'Basın & Yayınlar',

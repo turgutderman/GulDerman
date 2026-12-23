@@ -12,9 +12,9 @@ export default function AboutSection() {
             <div className="absolute -top-4 -right-4 w-28 h-28 rounded-full bg-[var(--color-gold)] opacity-10" />
             <div className="absolute -bottom-3 -left-3 w-20 h-20 rounded-full bg-[var(--color-deep-blue)] opacity-10" />
             <figure>
-              <div className="relative aspect-square rounded-xl overflow-hidden shadow-lg">
+              <div className="relative max-w-[300px] mx-auto aspect-[11/12] rounded-xl overflow-hidden shadow-lg">
                 <img
-                  src="/works/gd-907.jpg"
+                  src="/gul-derman-portrait.jpg"
                   alt={t.about.portraitCaption}
                   className="w-full h-full object-cover"
                 />
