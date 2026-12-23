@@ -1354,21 +1354,6 @@ export const ARTWORKS: Artwork[] = [
   "thumbnail": "/works/gd-1147-t.jpg"
  },
  {
-  "id": "gd-1152",
-  "titleTr": "New York, NY",
-  "title": "New York, NY",
-  "year": 1990,
-  "circa": false,
-  "techniqueTr": "Özgün baskı",
-  "technique": "Original print",
-  "edition": "24/40",
-  "size": null,
-  "category": "travels",
-  "painting": false,
-  "image": "/works/gd-1152.jpg",
-  "thumbnail": "/works/gd-1152-t.jpg"
- },
- {
   "id": "gd-1139",
   "titleTr": "Çin Seddi",
   "title": "The Great Wall of China",
@@ -2576,7 +2561,7 @@ export const CATEGORIES = [
   { id: 'travels', label: 'Travels', labelTr: 'Seyahatler' },
   { id: 'early', label: 'Early Works', labelTr: 'Erken Dönem' },
   { id: 'other', label: 'Other Works', labelTr: 'Diğer Eserler' },
-  { id: 'sketches', label: 'Sketches', labelTr: 'Eskizler' },
+  { id: 'sketches', label: 'Sketches', labelTr: 'Eskizler' }
 ] as const;
 
 export type CategoryId = typeof CATEGORIES[number]['id'];
