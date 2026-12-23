@@ -680,8 +680,8 @@ export const ARTWORKS: Artwork[] = [
  },
  {
   "id": "gd-1133",
-  "titleTr": "Balıkçılar İskelesi",
-  "title": "Fishermen's Pier",
+  "titleTr": "Beşiktaş İskelesi",
+  "title": "Beşiktaş Pier",
   "year": null,
   "circa": false,
   "techniqueTr": "Özgün baskı",
@@ -2438,12 +2438,6 @@ export const IMOGA_WORKS: ImogaWork[] = [
   "title": "Evening on the Bridge",
   "titleTr": "Köprüde Akşamüstü",
   "year": 1986
- },
- {
-  "id": "besiktas-iskelesi",
-  "title": "Beşiktaş Pier",
-  "titleTr": "Beşiktaş İskelesi",
-  "year": 1988
  },
  {
   "id": "bozoyuge-dogru-bahar",
