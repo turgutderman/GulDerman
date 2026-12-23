@@ -259,6 +259,21 @@ export const ARTWORKS: Artwork[] = [
   "thumbnail": "/works/gd-1148-t.jpg"
  },
  {
+  "id": "gd-efsane-peri",
+  "titleTr": "Efsane Kitabı: Peri Padişahı",
+  "title": "Book of Legends: The King of the Fairies",
+  "year": null,
+  "circa": false,
+  "techniqueTr": "Serigrafi",
+  "technique": "Screenprint",
+  "edition": null,
+  "size": null,
+  "category": "legends",
+  "painting": false,
+  "image": "/works/gd-efsane-peri.jpg",
+  "thumbnail": "/works/gd-efsane-peri-t.jpg"
+ },
+ {
   "id": "gd-1109",
   "titleTr": "Efsane Kitabı: Siren",
   "title": "Book of Legends: The Siren",
