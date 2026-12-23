@@ -1325,8 +1325,8 @@ export const ARTWORKS: Artwork[] = [
  },
  {
   "id": "gd-1007",
-  "titleTr": "Kapadokya",
-  "title": "Cappadocia",
+  "titleTr": "Göreme-Kapadokya",
+  "title": "Göreme, Cappadocia",
   "year": 1990,
   "circa": false,
   "techniqueTr": "Serigrafi",
