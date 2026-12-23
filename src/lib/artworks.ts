@@ -712,7 +712,7 @@ export const ARTWORKS: Artwork[] = [
   "id": "gd-1130",
   "titleTr": "Güzel İstanbul",
   "title": "Beautiful Istanbul",
-  "year": null,
+  "year": 1987,
   "circa": false,
   "techniqueTr": "Taş baskı (litografi)",
   "technique": "Lithograph",
