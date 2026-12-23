@@ -1192,7 +1192,7 @@ export const ARTWORKS: Artwork[] = [
   "id": "gd-1025",
   "titleTr": "Sıcaklıkta",
   "title": "In the Hot Room",
-  "year": null,
+  "year": 1987,
   "circa": false,
   "techniqueTr": "Taş baskı (litografi)",
   "technique": "Lithograph",
