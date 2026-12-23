@@ -200,8 +200,8 @@ export const ARTWORKS: Artwork[] = [
  },
  {
   "id": "gd-1107",
-  "titleTr": "Efsane Kitabı: Hamsi Balığı",
-  "title": "Book of Legends: The Anchovy",
+  "titleTr": "Hamsin Balığı Efsanesi",
+  "title": "The Legend of the Hamsin Fish",
   "year": null,
   "circa": false,
   "techniqueTr": "Serigrafi",
