@@ -20,12 +20,12 @@ export interface ImogaWork { id: string; title: string; titleTr: string; year: n
 export const ARTWORKS: Artwork[] = [
  {
   "id": "gd-1034",
-  "titleTr": "Altın Boynuz",
-  "title": "Golden Horn",
+  "titleTr": "Altın Boynuz Efsanesi",
+  "title": "The Legend of the Golden Horn",
   "year": 1992,
   "circa": false,
-  "techniqueTr": null,
-  "technique": null,
+  "techniqueTr": "Serigrafi",
+  "technique": "Screenprint",
   "edition": "E.A. (artist's proof)",
   "size": null,
   "category": "legends",
