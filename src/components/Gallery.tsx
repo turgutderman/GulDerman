@@ -8,6 +8,10 @@ export default function Gallery() {
   const { lang, t } = useLanguage();
   const [activeCategory, setActiveCategory] = useState<CategoryId>('all');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [imogaIndex, setImogaIndex] = useState<number | null>(null);
+  const imogaArtworks: Artwork[] = IMOGA_WORKS.map((w) => ({
+    ...w, circa: false, edition: null, size: null, painting: false,
+  }));
 
   const filtered = activeCategory === 'all'
     ? ARTWORKS
@@ -100,7 +104,7 @@ export default function Gallery() {
           {filtered.length} {t.gallery.count}
         </p>
 
-        {/* Works held by IMOGA, listed by title only */}
+        {/* Works held by IMOGA, pictures kept on this site */}
         <div className="mt-20 max-w-4xl mx-auto">
           <h3
             className="text-2xl font-bold text-[var(--color-charcoal)] mb-3 text-center"
@@ -119,15 +123,46 @@ export default function Gallery() {
               {t.gallery.imogaLink}
             </a>
           </p>
-          <ul className="grid sm:grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-2 text-sm text-[var(--color-charcoal)]" style={{ fontFamily: 'var(--font-body)' }}>
-            {IMOGA_WORKS.map((w) => (
-              <li key={w.id}>
-                {workTitle(w, lang)} <span className="text-[var(--color-warm-gray)]">· {w.year}</span>
-              </li>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+            {imogaArtworks.map((artwork, idx) => (
+              <div
+                key={artwork.id}
+                className="group cursor-pointer card-lift rounded-lg overflow-hidden bg-white shadow-sm"
+                onClick={() => setImogaIndex(idx)}
+              >
+                <div className="relative aspect-[4/5] bg-[var(--color-ivory)] overflow-hidden">
+                  <img
+                    src={artwork.thumbnail}
+                    alt={workTitle(artwork, lang)}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="p-3 md:p-4">
+                  <h4
+                    className="text-sm md:text-base font-semibold text-[var(--color-charcoal)] leading-tight mb-1"
+                    style={{ fontFamily: 'var(--font-display)' }}
+                  >
+                    {workTitle(artwork, lang)}
+                  </h4>
+                  <p className="text-xs text-[var(--color-warm-gray)]" style={{ fontFamily: 'var(--font-ui)' }}>
+                    {workLine(artwork, lang)}
+                  </p>
+                </div>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </div>
+
+      {imogaIndex !== null && (
+        <Lightbox
+          artworks={imogaArtworks}
+          currentIndex={imogaIndex}
+          onClose={() => setImogaIndex(null)}
+          onNavigate={(idx) => setImogaIndex(idx)}
+        />
+      )}
 
       {/* Lightbox */}
       {lightboxIndex !== null && (

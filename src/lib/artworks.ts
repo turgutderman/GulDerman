@@ -15,7 +15,7 @@ export interface Artwork {
   thumbnail: string;
 }
 
-export interface ImogaWork { id: string; title: string; titleTr: string; year: number; }
+export interface ImogaWork { id: string; title: string; titleTr: string; year: number; technique: string | null; techniqueTr: string | null; category: Artwork['category']; image: string; thumbnail: string; }
 
 export const ARTWORKS: Artwork[] = [
  {
@@ -2380,175 +2380,320 @@ export const IMOGA_WORKS: ImogaWork[] = [
   "id": "hamamda",
   "title": "In the Hammam",
   "titleTr": "Hamamda",
-  "year": 1982
+  "year": 1982,
+  "technique": "Screenprint",
+  "techniqueTr": "Serigrafi",
+  "category": "hammam",
+  "image": "/imoga/hamamda.jpg",
+  "thumbnail": "/imoga/hamamda-t.jpg"
  },
  {
   "id": "yikananlar-1",
   "title": "Bathers II",
   "titleTr": "Yıkananlar II",
-  "year": 1982
+  "year": 1982,
+  "technique": "Screenprint",
+  "techniqueTr": "Serigrafi",
+  "category": "hammam",
+  "image": "/imoga/yikananlar-1.jpg",
+  "thumbnail": "/imoga/yikananlar-1-t.jpg"
  },
  {
   "id": "dugun",
   "title": "Wedding",
   "titleTr": "Düğün",
-  "year": 1983
+  "year": 1983,
+  "technique": "Screenprint",
+  "techniqueTr": "Serigrafi",
+  "category": "early",
+  "image": "/imoga/dugun.jpg",
+  "thumbnail": "/imoga/dugun-t.jpg"
  },
  {
   "id": "cumhuriyet-bayrami",
   "title": "Republic Day",
   "titleTr": "Cumhuriyet Bayramı",
-  "year": 1984
+  "year": 1984,
+  "technique": "Screenprint",
+  "techniqueTr": "Serigrafi",
+  "category": "istanbul",
+  "image": "/imoga/cumhuriyet-bayrami.jpg",
+  "thumbnail": "/imoga/cumhuriyet-bayrami-t.jpg"
  },
  {
   "id": "kurna-basi-relaxed",
   "title": "By the Basin — Relaxed",
   "titleTr": "Kurna Başı 'Relaxed'",
-  "year": 1984
+  "year": 1984,
+  "technique": "Screenprint",
+  "techniqueTr": "Serigrafi",
+  "category": "hammam",
+  "image": "/imoga/kurna-basi-relaxed.jpg",
+  "thumbnail": "/imoga/kurna-basi-relaxed-t.jpg"
  },
  {
   "id": "untitled-11",
   "title": "Untitled 11",
   "titleTr": "İsimsiz 11",
-  "year": 1985
+  "year": 1985,
+  "technique": "Screenprint",
+  "techniqueTr": "Serigrafi",
+  "category": "other",
+  "image": "/imoga/untitled-11.jpg",
+  "thumbnail": "/imoga/untitled-11-t.jpg"
  },
  {
   "id": "hayal-sehri",
   "title": "Dream City",
   "titleTr": "Hayal Şehri",
-  "year": 1986
+  "year": 1986,
+  "technique": "Screenprint",
+  "techniqueTr": "Serigrafi",
+  "category": "istanbul",
+  "image": "/imoga/hayal-sehri.jpg",
+  "thumbnail": "/imoga/hayal-sehri-t.jpg"
  },
  {
   "id": "koprude-aksamustu",
   "title": "Evening on the Bridge",
   "titleTr": "Köprüde Akşamüstü",
-  "year": 1986
+  "year": 1986,
+  "technique": "Screenprint",
+  "techniqueTr": "Serigrafi",
+  "category": "istanbul",
+  "image": "/imoga/koprude-aksamustu.jpg",
+  "thumbnail": "/imoga/koprude-aksamustu-t.jpg"
  },
  {
   "id": "bozoyuge-dogru-bahar",
   "title": "Spring Toward Bozöyük",
   "titleTr": "Bozöyüğe Doğru Bahar",
-  "year": 1988
+  "year": 1988,
+  "technique": "Screenprint",
+  "techniqueTr": "Serigrafi",
+  "category": "travels",
+  "image": "/imoga/bozoyuge-dogru-bahar.jpg",
+  "thumbnail": "/imoga/bozoyuge-dogru-bahar-t.jpg"
  },
  {
   "id": "martilar",
   "title": "Seagulls",
   "titleTr": "Martılar",
-  "year": 1988
+  "year": 1988,
+  "technique": "Screenprint",
+  "techniqueTr": "Serigrafi",
+  "category": "istanbul",
+  "image": "/imoga/martilar.jpg",
+  "thumbnail": "/imoga/martilar-t.jpg"
  },
  {
   "id": "piyer-loti-den-halic",
   "title": "Golden Horn from Pierre Loti",
   "titleTr": "Piyer Loti'den Haliç",
-  "year": 1988
+  "year": 1988,
+  "technique": "Screenprint",
+  "techniqueTr": "Serigrafi",
+  "category": "istanbul",
+  "image": "/imoga/piyer-loti-den-halic.jpg",
+  "thumbnail": "/imoga/piyer-loti-den-halic-t.jpg"
  },
  {
   "id": "uzanmis-kapanmis",
   "title": "Reclined, Closed",
   "titleTr": "Uzanmış, Kapanmış",
-  "year": 1988
+  "year": 1988,
+  "technique": "Screenprint",
+  "techniqueTr": "Serigrafi",
+  "category": "hammam",
+  "image": "/imoga/uzanmis-kapanmis.jpg",
+  "thumbnail": "/imoga/uzanmis-kapanmis-t.jpg"
  },
  {
   "id": "rumeli-kavaginda-balikcilar",
   "title": "Fishermen in Rumeli Kavağı",
   "titleTr": "Rumeli Kavağında Balıkçılar",
-  "year": 1989
+  "year": 1989,
+  "technique": "Screenprint",
+  "techniqueTr": "Serigrafi",
+  "category": "istanbul",
+  "image": "/imoga/rumeli-kavaginda-balikcilar.jpg",
+  "thumbnail": "/imoga/rumeli-kavaginda-balikcilar-t.jpg"
  },
  {
   "id": "uskudarda-balikcilar",
   "title": "Fishermen in Üsküdar",
   "titleTr": "Üsküdarda Balıkçılar",
-  "year": 1989
+  "year": 1989,
+  "technique": "Screenprint",
+  "techniqueTr": "Serigrafi",
+  "category": "istanbul",
+  "image": "/imoga/uskudarda-balikcilar.jpg",
+  "thumbnail": "/imoga/uskudarda-balikcilar-t.jpg"
  },
  {
   "id": "alhambre-granada",
   "title": "Alhambra, Granada",
   "titleTr": "Alhambra, Granada",
-  "year": 1990
+  "year": 1990,
+  "technique": "Screenprint",
+  "techniqueTr": "Serigrafi",
+  "category": "travels",
+  "image": "/imoga/alhambre-granada.jpg",
+  "thumbnail": "/imoga/alhambre-granada-t.jpg"
  },
  {
   "id": "ceceios-yaz-baslangici",
   "title": "Beginning of Summer",
   "titleTr": "Cecenas-Yaz Başlangıcı",
-  "year": 1990
+  "year": 1990,
+  "technique": "Screenprint",
+  "techniqueTr": "Serigrafi",
+  "category": "travels",
+  "image": "/imoga/ceceios-yaz-baslangici.jpg",
+  "thumbnail": "/imoga/ceceios-yaz-baslangici-t.jpg"
  },
  {
   "id": "eriyen-kent",
   "title": "Melting City",
   "titleTr": "Eriyen Kent",
-  "year": 1990
+  "year": 1990,
+  "technique": "Screenprint",
+  "techniqueTr": "Serigrafi",
+  "category": "istanbul",
+  "image": "/imoga/eriyen-kent.jpg",
+  "thumbnail": "/imoga/eriyen-kent-t.jpg"
  },
  {
   "id": "harran-evleri",
   "title": "Harran Houses",
   "titleTr": "Harran Evleri",
-  "year": 1990
+  "year": 1990,
+  "technique": "Screenprint",
+  "techniqueTr": "Serigrafi",
+  "category": "travels",
+  "image": "/imoga/harran-evleri.jpg",
+  "thumbnail": "/imoga/harran-evleri-t.jpg"
  },
  {
   "id": "hopa-cay-bahceleri",
   "title": "Hopa Tea Gardens",
   "titleTr": "Hopa Çay Bahçeleri",
-  "year": 1990
+  "year": 1990,
+  "technique": "Screenprint",
+  "techniqueTr": "Serigrafi",
+  "category": "travels",
+  "image": "/imoga/hopa-cay-bahceleri.jpg",
+  "thumbnail": "/imoga/hopa-cay-bahceleri-t.jpg"
  },
  {
   "id": "karakus-cendere-koprusu",
   "title": "Karakuş–Cendere Bridge",
   "titleTr": "Karakuş-Cendere Köprüsü",
-  "year": 1990
+  "year": 1990,
+  "technique": "Screenprint",
+  "techniqueTr": "Serigrafi",
+  "category": "travels",
+  "image": "/imoga/karakus-cendere-koprusu.jpg",
+  "thumbnail": "/imoga/karakus-cendere-koprusu-t.jpg"
  },
  {
   "id": "kekova",
   "title": "Kekova",
   "titleTr": "Kekova",
-  "year": 1990
+  "year": 1990,
+  "technique": "Screenprint",
+  "techniqueTr": "Serigrafi",
+  "category": "travels",
+  "image": "/imoga/kekova.jpg",
+  "thumbnail": "/imoga/kekova-t.jpg"
  },
  {
   "id": "nemrut-ta-gun-dogumu",
   "title": "Sunrise at Nemrut",
   "titleTr": "Nemrut'ta Gün Doğumu",
-  "year": 1990
+  "year": 1990,
+  "technique": "Screenprint",
+  "techniqueTr": "Serigrafi",
+  "category": "travels",
+  "image": "/imoga/nemrut-ta-gun-dogumu.jpg",
+  "thumbnail": "/imoga/nemrut-ta-gun-dogumu-t.jpg"
  },
  {
   "id": "nil-de-sabah",
   "title": "Morning on the Nile, Edfu",
   "titleTr": "Nil'de Sabah Edfu",
-  "year": 1990
+  "year": 1990,
+  "technique": "Screenprint",
+  "techniqueTr": "Serigrafi",
+  "category": "travels",
+  "image": "/imoga/nil-de-sabah.jpg",
+  "thumbnail": "/imoga/nil-de-sabah-t.jpg"
  },
  {
   "id": "salzburg",
   "title": "Salzburg",
   "titleTr": "Salzburg",
-  "year": 1990
+  "year": 1990,
+  "technique": "Screenprint",
+  "techniqueTr": "Serigrafi",
+  "category": "travels",
+  "image": "/imoga/salzburg.jpg",
+  "thumbnail": "/imoga/salzburg-t.jpg"
  },
  {
   "id": "sumela-trabzon",
   "title": "Sümela, Trabzon",
   "titleTr": "Sümela Trabzon",
-  "year": 1990
+  "year": 1990,
+  "technique": "Screenprint",
+  "techniqueTr": "Serigrafi",
+  "category": "travels",
+  "image": "/imoga/sumela-trabzon.jpg",
+  "thumbnail": "/imoga/sumela-trabzon-t.jpg"
  },
  {
   "id": "tartolle-virgin-island",
   "title": "Tortola, Virgin Islands",
   "titleTr": "Tortola, Virgin Islands",
-  "year": 1990
+  "year": 1990,
+  "technique": "Screenprint",
+  "techniqueTr": "Serigrafi",
+  "category": "travels",
+  "image": "/imoga/tartolle-virgin-island.jpg",
+  "thumbnail": "/imoga/tartolle-virgin-island-t.jpg"
  },
  {
   "id": "thousand-island-canada",
   "title": "Thousand Islands, Canada",
   "titleTr": "Thousand Islands, Canada",
-  "year": 1990
+  "year": 1990,
+  "technique": "Screenprint",
+  "techniqueTr": "Serigrafi",
+  "category": "travels",
+  "image": "/imoga/thousand-island-canada.jpg",
+  "thumbnail": "/imoga/thousand-island-canada-t.jpg"
  },
  {
   "id": "efsane-istanbul",
   "title": "Legendary Istanbul",
   "titleTr": "Efsane İstanbul",
-  "year": 1993
+  "year": 1993,
+  "technique": "Screenprint",
+  "techniqueTr": "Serigrafi",
+  "category": "legends",
+  "image": "/imoga/efsane-istanbul.jpg",
+  "thumbnail": "/imoga/efsane-istanbul-t.jpg"
  },
  {
   "id": "altin-boynuz-efsanesi-2",
   "title": "Legend of the Golden Horn 2",
   "titleTr": "Altın Boynuz Efsanesi 2",
-  "year": 1994
+  "year": 1994,
+  "technique": "Screenprint",
+  "techniqueTr": "Serigrafi",
+  "category": "legends",
+  "image": "/imoga/altin-boynuz-efsanesi-2.jpg",
+  "thumbnail": "/imoga/altin-boynuz-efsanesi-2-t.jpg"
  }
 ];
 
