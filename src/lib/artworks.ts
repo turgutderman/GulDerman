@@ -2478,7 +2478,7 @@ export const IMOGA_WORKS: ImogaWork[] = [
  {
   "id": "alhambre-granada",
   "title": "Alhambra, Granada",
-  "titleTr": "Alhambre Granada",
+  "titleTr": "Alhambra, Granada",
   "year": 1990
  },
  {
@@ -2544,13 +2544,13 @@ export const IMOGA_WORKS: ImogaWork[] = [
  {
   "id": "tartolle-virgin-island",
   "title": "Tortola, Virgin Islands",
-  "titleTr": "Tartolle Virgin Island",
+  "titleTr": "Tortola, Virgin Islands",
   "year": 1990
  },
  {
   "id": "thousand-island-canada",
   "title": "Thousand Islands, Canada",
-  "titleTr": "Thousand Island Canada",
+  "titleTr": "Thousand Islands, Canada",
   "year": 1990
  },
  {
