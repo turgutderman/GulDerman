@@ -260,8 +260,8 @@ export const ARTWORKS: Artwork[] = [
  },
  {
   "id": "gd-efsane-peri",
-  "titleTr": "Efsane Kitabı: Peri Padişahı",
-  "title": "Book of Legends: The King of the Fairies",
+  "titleTr": "İbrik Kalfa Efsanesi",
+  "title": "The Legend of İbrik Kalfa",
   "year": null,
   "circa": false,
   "techniqueTr": "Serigrafi",
