@@ -697,7 +697,7 @@ export const ARTWORKS: Artwork[] = [
   "id": "gd-1123",
   "titleTr": "Boğazda Gezi",
   "title": "Stroll on the Bosphorus",
-  "year": null,
+  "year": 1989,
   "circa": false,
   "techniqueTr": "Taş baskı (litografi)",
   "technique": "Lithograph",
