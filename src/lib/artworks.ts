@@ -1162,7 +1162,7 @@ export const ARTWORKS: Artwork[] = [
   "id": "gd-1154",
   "titleTr": "Kırmızıda Yıkananlar",
   "title": "Bathers in Red",
-  "year": 1990,
+  "year": 1989,
   "circa": false,
   "techniqueTr": "Taş baskı (litografi)",
   "technique": "Lithograph",
@@ -2462,12 +2462,6 @@ export const IMOGA_WORKS: ImogaWork[] = [
   "title": "Reclined, Closed",
   "titleTr": "Uzanmış, Kapanmış",
   "year": 1988
- },
- {
-  "id": "kirmizi-da-yikananlar",
-  "title": "Bathers in Red",
-  "titleTr": "Kırmızı'da Yıkananlar",
-  "year": 1989
  },
  {
   "id": "rumeli-kavaginda-balikcilar",
