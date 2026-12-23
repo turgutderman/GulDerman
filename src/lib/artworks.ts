@@ -2257,7 +2257,7 @@ export const ARTWORKS: Artwork[] = [
   "id": "gd-1042",
   "titleTr": "Köy Manzarası",
   "title": "Village Landscape",
-  "year": null,
+  "year": 1981,
   "circa": false,
   "techniqueTr": null,
   "technique": null,
