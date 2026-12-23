@@ -2345,8 +2345,8 @@ export const ARTWORKS: Artwork[] = [
  },
  {
   "id": "sketch-figure-1",
-  "titleTr": "Zarflı Figür",
-  "title": "Figure with Envelope",
+  "titleTr": "Figür Çalışması",
+  "title": "Figure Study",
   "year": null,
   "circa": false,
   "techniqueTr": "Kâğıt üzerine mürekkep",
