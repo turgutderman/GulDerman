@@ -68,7 +68,6 @@ export const translations = {
     inquiries: {
       title: 'Contact',
       text: 'The family welcomes inquiries from museums, galleries, researchers and collectors about exhibiting, borrowing or acquiring Gül Derman\'s works.',
-      pending: 'The contact address will be added here soon.',
     },
     meta: {
       title: 'Gül Derman (1942–1994) | Painter and Printmaker',
@@ -150,7 +149,6 @@ export const translations = {
     inquiries: {
       title: 'İletişim',
       text: 'Aile; müzelerden, galerilerden, araştırmacılardan ve koleksiyonerlerden Gül Derman\'ın eserlerinin sergilenmesi, ödünç verilmesi veya edinilmesi konusundaki talepleri memnuniyetle karşılar.',
-      pending: 'İletişim adresi yakında buraya eklenecek.',
     },
     meta: {
       title: 'Gül Derman (1942–1994) | Ressam ve Baskı Sanatçısı',
