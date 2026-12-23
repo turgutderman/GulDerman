@@ -1010,8 +1010,8 @@ export const ARTWORKS: Artwork[] = [
  },
  {
   "id": "gd-1149",
-  "titleTr": "Kubbeli 85",
-  "title": "Domed 85",
+  "titleTr": "Kubbeli",
+  "title": "Domed",
   "year": 1985,
   "circa": false,
   "techniqueTr": "Taş baskı (litografi)",
