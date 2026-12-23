@@ -185,8 +185,8 @@ export const ARTWORKS: Artwork[] = [
  },
  {
   "id": "gd-1108",
-  "titleTr": "Efsane Kitabı: Cadılar",
-  "title": "Book of Legends: The Witches",
+  "titleTr": "Bakır Gemi Efsanesi",
+  "title": "The Legend of the Copper Ship",
   "year": null,
   "circa": false,
   "techniqueTr": "Serigrafi",
