@@ -1,65 +1,49 @@
+import { useEffect, useRef } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ARTWORKS } from '../lib/artworks';
+import { DIMS } from '../lib/dims';
 import { workTitle, workLine } from '../lib/format';
+import { Link, pathFor } from '../lib/router';
 
 export default function HeroSection() {
   const { lang, t } = useLanguage();
-  const heroArtwork = ARTWORKS.find(a => a.id === 'gd-1129') || ARTWORKS[0];
+  const art = ARTWORKS.find(a => a.id === 'gd-1129') || ARTWORKS[0];
+  const [width, height] = DIMS[art.thumbnail] ?? [4, 5];
+  const ref = useRef<HTMLElement>(null);
+
+  // A slow drift of the water lines on wide screens; off when motion is reduced.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 800px)').matches) return;
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => ref.current?.style.setProperty('--drift', String(Math.min(window.scrollY, 900))));
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(frame); };
+  }, []);
 
   return (
-    <section id="home" className="relative min-h-screen flex flex-col md:grid md:grid-cols-[58%_42%]">
-      {/* Left: Hero Image */}
-      <div className="relative overflow-hidden min-h-[50vh] md:min-h-screen">
-        <img
-          src={heroArtwork.image}
-          alt={workTitle(heroArtwork, lang)}
-          className="ken-burns absolute inset-0 w-full h-full object-cover"
-        />
-        {/* Gradient overlay on right edge */}
-        <div className="absolute inset-y-0 right-0 w-1/3 bg-gradient-to-r from-transparent to-[rgba(253,248,240,0.7)] hidden md:block" />
-        {/* Bottom gradient for mobile */}
-        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[var(--color-cream)] to-transparent md:hidden" />
-      </div>
+    <section id="home" ref={ref} className="hero">
+      <div className="hero-wash" aria-hidden="true" />
+      <div className="hero-line" aria-hidden="true" />
+      {[0, 1, 2].map(i => (
+        <svg key={i} className={`hero-water hero-water-${i}`} viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 40 C150 10 250 70 400 40 S650 10 800 40 S1050 70 1200 40" />
+        </svg>
+      ))}
 
-      {/* Right: Text content */}
-      <div className="relative flex flex-col justify-center px-8 md:px-12 lg:px-16 py-12 md:py-0 bg-[var(--color-cream)]">
-        {/* Decorative gold bar */}
-        <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-24 bg-[var(--color-gold)] hidden md:block" />
-
-        <div className="max-w-md">
-          <span className="tag-pill mb-4 inline-block">
-            {workTitle(heroArtwork, lang)} · {workLine(heroArtwork, lang)}
-          </span>
-
-          <h1
-            className="text-4xl md:text-5xl lg:text-6xl font-bold text-[var(--color-charcoal)] mb-4 tracking-tight"
-            style={{ fontFamily: 'var(--font-display)' }}
-          >
-            Gül Derman
-          </h1>
-
-          <p
-            className="text-lg md:text-xl text-[var(--color-deep-blue)] font-medium mb-2"
-            style={{ fontFamily: 'var(--font-display)' }}
-          >
-            {t.hero.subtitle}
-          </p>
-
-          <p
-            className="text-sm text-[var(--color-warm-gray)] mb-8 tracking-wide"
-            style={{ fontFamily: 'var(--font-ui)' }}
-          >
-            {t.hero.tagline}
-          </p>
-
-          <a
-            href="#gallery"
-            className="btn-primary inline-flex items-center gap-2 no-underline"
-          >
-            {t.hero.cta}
-            <span className="transition-transform group-hover:translate-x-1">→</span>
-          </a>
+      <div className="container hero-grid">
+        <div className="hero-copy">
+          <p className="eyebrow">Gül Derman · {t.hero.subtitle}</p>
+          <h1>{t.hero.headline1}<br />{t.hero.headline2}</h1>
+          <p className="hero-tagline">{t.hero.tagline}</p>
+          <Link to={pathFor({ page: 'works' }, lang)} className="text-link">{t.hero.cta} →</Link>
         </div>
+        <Link to={pathFor({ page: 'work', id: art.id }, lang)} className="hero-art">
+          <img src={art.image} alt={workTitle(art, lang)} width={width} height={height} />
+          <span>{workTitle(art, lang)}<br />{workLine(art, lang)}</span>
+        </Link>
       </div>
     </section>
   );

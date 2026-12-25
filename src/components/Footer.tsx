@@ -16,7 +16,7 @@ export default function Footer() {
               Gül Derman
             </h3>
             <p
-              className="text-xs uppercase tracking-[0.12em] text-[var(--color-gold)] mb-4"
+              className="text-xs uppercase tracking-[0.12em] text-[var(--color-brass)] mb-4"
               style={{ fontFamily: 'var(--font-ui)' }}
             >
               1942 – 1994
@@ -29,7 +29,7 @@ export default function Footer() {
           {/* Col 2: Links */}
           <div>
             <h4
-              className="text-xs uppercase tracking-[0.12em] text-[rgba(253,248,240,0.4)] mb-4 font-semibold"
+              className="text-xs uppercase tracking-[0.12em] text-[rgba(253,248,240,0.6)] mb-4 font-semibold"
               style={{ fontFamily: 'var(--font-ui)' }}
             >
               {t.footer.links}
@@ -39,7 +39,7 @@ export default function Footer() {
                 href="https://www.imoga.org/en/collection/artists/gul-derman/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block text-sm hover:text-[var(--color-gold)] transition-colors"
+                className="block text-sm hover:text-[var(--color-brass)] transition-colors"
               >
                 {t.footer.imoga}
               </a>
@@ -47,7 +47,7 @@ export default function Footer() {
                 href="https://www.imoga.org/en/collection/artists/gul-derman/techniques/07"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block text-sm hover:text-[var(--color-gold)] transition-colors"
+                className="block text-sm hover:text-[var(--color-brass)] transition-colors"
               >
                 {t.footer.imogaSerigraphy}
               </a>
@@ -57,7 +57,7 @@ export default function Footer() {
           {/* Col 3: About */}
           <div>
             <h4
-              className="text-xs uppercase tracking-[0.12em] text-[rgba(253,248,240,0.4)] mb-4 font-semibold"
+              className="text-xs uppercase tracking-[0.12em] text-[rgba(253,248,240,0.6)] mb-4 font-semibold"
               style={{ fontFamily: 'var(--font-ui)' }}
             >
               {t.footer.builtWith}
@@ -70,10 +70,10 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="border-t border-[rgba(255,255,255,0.08)] mt-12 pt-6 flex flex-col md:flex-row justify-between items-center gap-2">
-          <span className="text-xs text-[rgba(253,248,240,0.3)]" style={{ fontFamily: 'var(--font-ui)' }}>
+          <span className="text-xs text-[rgba(253,248,240,0.55)]" style={{ fontFamily: 'var(--font-ui)' }}>
             {t.footer.rights}
           </span>
-          <span className="text-xs text-[rgba(253,248,240,0.3)]" style={{ fontFamily: 'var(--font-ui)' }}>
+          <span className="text-xs text-[rgba(253,248,240,0.55)]" style={{ fontFamily: 'var(--font-ui)' }}>
             gulderman.org
           </span>
         </div>

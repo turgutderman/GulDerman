@@ -12,9 +12,13 @@ export const translations = {
       subtitle: 'Turkish Artist (1942–1994)',
       tagline: 'Painter · Lithographer · Printmaker · Doctor of Art History',
       cta: 'Explore the Collection',
+      headline1: 'Istanbul,',
+      headline2: 'layer by layer.',
     },
     gallery: {
       title: 'The Collection',
+      heading: 'Works',
+      filters: 'Filter works',
       subtitle: 'Paintings, prints and drawings from the family collection, 1969–1994',
       circa: 'c.',
       edition: 'Edition',
@@ -26,6 +30,10 @@ export const translations = {
       count: 'works',
       filterAll: 'All Works',
       viewLarger: 'View larger',
+    },
+    work: {
+      back: 'All works',
+      ask: 'Ask about this work',
     },
     about: {
       title: 'About the Artist',
@@ -93,9 +101,13 @@ export const translations = {
       subtitle: 'Türk Sanatçı (1942–1994)',
       tagline: 'Ressam · Litograf · Baskı Sanatçısı · Sanat Tarihi Doktoru',
       cta: 'Koleksiyonu Keşfedin',
+      headline1: 'İstanbul,',
+      headline2: 'katman katman.',
     },
     gallery: {
       title: 'Koleksiyon',
+      heading: 'Eserler',
+      filters: 'Eser filtreleri',
       subtitle: 'Aile koleksiyonundan resimler, baskılar ve desenler, 1969–1994',
       circa: 'y.',
       edition: 'Baskı adedi',
@@ -107,6 +119,10 @@ export const translations = {
       count: 'eser',
       filterAll: 'Tüm Eserler',
       viewLarger: 'Büyük görüntüle',
+    },
+    work: {
+      back: 'Eserlere dön',
+      ask: 'Eser hakkında bilgi için iletişim',
     },
     about: {
       title: 'Sanatçı Hakkında',

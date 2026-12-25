@@ -1,0 +1,21 @@
+import type { Artwork } from '../lib/artworks';
+import { DIMS } from '../lib/dims';
+import { workTitle, workLine } from '../lib/format';
+import { Link, pathFor } from '../lib/router';
+import { useLanguage } from '../i18n/LanguageContext';
+
+export default function WorkCard({ artwork, search = '' }: { artwork: Artwork; search?: string }) {
+  const { lang } = useLanguage();
+  const [width, height] = DIMS[artwork.thumbnail] ?? [4, 5];
+  return (
+    <Link to={pathFor({ page: 'work', id: artwork.id }, lang) + search} className="work-card">
+      <figure>
+        <img src={artwork.thumbnail} alt={workTitle(artwork, lang)} width={width} height={height} loading="lazy" />
+        <figcaption>
+          {workTitle(artwork, lang)}
+          <small>{workLine(artwork, lang)}</small>
+        </figcaption>
+      </figure>
+    </Link>
+  );
+}

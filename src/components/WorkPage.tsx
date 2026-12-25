@@ -1,0 +1,93 @@
+import { useEffect, useState } from 'react';
+import { useLanguage } from '../i18n/LanguageContext';
+import { CATEGORIES, type Artwork } from '../lib/artworks';
+import { IMOGA_ARTWORKS, categoryFrom, query, worksIn } from '../lib/catalogue';
+import { workTitle, workYear, workTechnique } from '../lib/format';
+import { Link, navigate, pathFor } from '../lib/router';
+import Lightbox from './Lightbox';
+
+export default function WorkPage({ artwork, search }: { artwork: Artwork; search: string }) {
+  const { lang, t } = useLanguage();
+  const [zoom, setZoom] = useState(false);
+
+  // Previous / next follow the list the visitor came from.
+  const isImoga = IMOGA_ARTWORKS.some(a => a.id === artwork.id);
+  let category = categoryFrom(search);
+  if (!isImoga && !worksIn(category).some(a => a.id === artwork.id)) category = 'all';
+  const list = isImoga ? IMOGA_ARTWORKS : worksIn(category);
+  const index = list.findIndex(a => a.id === artwork.id);
+  const q = isImoga ? '' : query(category);
+  const to = (a: Artwork) => pathFor({ page: 'work', id: a.id }, lang) + q;
+  const prev = list[index - 1];
+  const next = list[index + 1];
+  const prevUrl = prev && to(prev);
+  const nextUrl = next && to(next);
+  const back = pathFor({ page: 'works' }, lang) + q;
+
+  useEffect(() => {
+    if (zoom) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.altKey || e.metaKey || e.ctrlKey) return;
+      if (e.key === 'ArrowLeft' && prevUrl) navigate(prevUrl, { replace: true });
+      if (e.key === 'ArrowRight' && nextUrl) navigate(nextUrl, { replace: true });
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [zoom, prevUrl, nextUrl]);
+
+  const cat = CATEGORIES.find(c => c.id === artwork.category);
+  const facts = [
+    workYear(artwork, lang),
+    workTechnique(artwork, lang),
+    artwork.edition && `${t.gallery.edition}: ${artwork.edition}`,
+    artwork.size && `${t.gallery.size}: ${artwork.size}`,
+  ].filter(Boolean) as string[];
+  const otherTitle = lang === 'tr' ? artwork.title : artwork.titleTr;
+  const pad = (n: number) => String(n).padStart(2, '0');
+
+  return (
+    <article className="pt-24 md:pt-32 pb-16 bg-[var(--color-ivory)] min-h-screen">
+      <div className="container">
+        <Link to={isImoga ? `${back}#imoga` : back} className="text-link">← {t.work.back}</Link>
+
+        <div className="grid md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] gap-8 md:gap-14 items-center mt-6">
+          <button className="work-stage" onClick={() => setZoom(true)} aria-label={t.gallery.viewLarger}>
+            <img src={artwork.image} alt={workTitle(artwork, lang)} />
+          </button>
+
+          <div>
+            {cat && <p className="eyebrow">{lang === 'tr' ? cat.labelTr : cat.label}</p>}
+            <h1 className="work-title">{workTitle(artwork, lang)}</h1>
+            {artwork.title !== artwork.titleTr && (
+              <p className="italic text-[var(--color-warm-gray)] mb-4" lang={lang === 'tr' ? 'en' : 'tr'}>{otherTitle}</p>
+            )}
+            {facts.length > 0 && (
+              <ul className="work-facts">
+                {facts.map(f => <li key={f}>{f}</li>)}
+              </ul>
+            )}
+            {isImoga && <p className="text-sm text-[var(--color-warm-gray)] mb-4">{t.gallery.imogaNote}</p>}
+            <a className="text-link" href="mailto:info@derman.biz">{t.work.ask} →</a>
+          </div>
+        </div>
+
+        <nav className="flex items-center justify-between gap-4 mt-10 border-t border-[var(--color-light-gray)] pt-5">
+          {prev ? <Link to={to(prev)} className="text-link" rel="prev">← {t.lightbox.previous}</Link> : <span />}
+          <span className="text-sm text-[var(--color-warm-gray)]" style={{ fontFamily: 'var(--font-ui)' }}>
+            <strong className="text-[var(--color-gold)] font-medium">{pad(index + 1)}</strong> / {list.length}
+          </span>
+          {next ? <Link to={to(next)} className="text-link" rel="next">{t.lightbox.next} →</Link> : <span />}
+        </nav>
+      </div>
+
+      {zoom && (
+        <Lightbox
+          artworks={list}
+          currentIndex={index}
+          onClose={() => setZoom(false)}
+          onNavigate={(i) => navigate(to(list[i]), { replace: true, keepScroll: true })}
+        />
+      )}
+    </article>
+  );
+}

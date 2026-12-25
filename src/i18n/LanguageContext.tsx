@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { translations, type Language } from './translations';
+import { navigate, parsePath, pathFor } from '../lib/router';
 
 type TranslationSet = typeof translations.en;
 
@@ -24,23 +25,26 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Language>(langFromPath);
 
   useEffect(() => {
-    const onPop = () => setLangState(langFromPath());
-    window.addEventListener('popstate', onPop);
-    return () => window.removeEventListener('popstate', onPop);
+    const onPath = () => setLangState(langFromPath());
+    window.addEventListener('popstate', onPath);
+    window.addEventListener('gd:navigate', onPath);
+    return () => {
+      window.removeEventListener('popstate', onPath);
+      window.removeEventListener('gd:navigate', onPath);
+    };
   }, []);
 
   useEffect(() => {
     const t = translations[lang];
     document.documentElement.lang = lang;
-    document.title = t.meta.title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.description);
   }, [lang]);
 
   const setLang = (newLang: Language) => {
     if (newLang === lang) return;
-    const path = newLang === 'en' ? '/en' : '/';
-    window.history.pushState(null, '', path + window.location.hash);
-    setLangState(newLang);
+    // Stay on the same page (and filter) in the other language.
+    const path = pathFor(parsePath(window.location.pathname), newLang);
+    navigate(path + window.location.search + window.location.hash, { keepScroll: true });
   };
 
   return (

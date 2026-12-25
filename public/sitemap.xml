@@ -10,4 +10,14 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gulderman.org/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gulderman.org/en"/>
   </url>
+  <url>
+    <loc>https://www.gulderman.org/eserler</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.gulderman.org/eserler"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.gulderman.org/en/works"/>
+  </url>
+  <url>
+    <loc>https://www.gulderman.org/en/works</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.gulderman.org/eserler"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.gulderman.org/en/works"/>
+  </url>
 </urlset>

@@ -1,17 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cream: #FDF8F0;
-  --color-ivory: #F5EDE0;
-  --color-gold: #C8963E;
-  --color-gold-light: #E8C87A;
-  --color-deep-blue: #1B3A5C;
-  --color-navy: #0F2440;
-  --color-terracotta: #C4613A;
-  --color-terracotta-light: #E8956E;
-  --color-warm-gray: #6B5E52;
-  --color-light-gray: #E8E0D6;
-  --color-charcoal: #2A2420;
+  --color-cream: #f7f3ea;
+  --color-ivory: #eeeae3;
+  --color-gold: #8a5f22;
+  --color-brass: #d39b51;
+  --color-deep-blue: #17434d;
+  --color-navy: #17343b;
+  --color-water: #217f89;
+  --color-warm-gray: #55686e;
+  --color-light-gray: #dcd8ce;
+  --color-charcoal: #17343b;
   --color-white: #FFFFFF;
 
   --font-display: 'Playfair Display', Georgia, serif;
@@ -26,6 +25,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
   }
 
   body {
@@ -50,24 +50,6 @@
     padding: 0 1.5rem;
   }
 
-  .btn-primary {
-    background: var(--color-deep-blue);
-    color: var(--color-cream);
-    font-family: var(--font-ui);
-    font-size: 0.875rem;
-    font-weight: 500;
-    padding: 0.75rem 1.75rem;
-    border-radius: 6px;
-    border: none;
-    cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  .btn-primary:hover {
-    background: var(--color-gold);
-    transform: translateY(-2px);
-  }
-
   .tag-pill {
     display: inline-flex;
     align-items: center;
@@ -77,49 +59,70 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-gold);
-    background: rgba(200, 150, 62, 0.1);
-    border: 1px solid rgba(200, 150, 62, 0.25);
+    background: rgba(211, 155, 81, 0.1);
+    border: 1px solid rgba(211, 155, 81, 0.45);
     padding: 0.2rem 0.65rem;
     border-radius: 999px;
   }
 
-  .fade-up {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.6s cubic-bezier(0.23, 1, 0.32, 1),
-                transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  .fade-up.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .card-lift {
-    transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1),
-                box-shadow 0.35s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  .card-lift:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 16px 48px rgba(42, 36, 32, 0.12);
-  }
 }
 
-@keyframes ken-burns {
-  0% { transform: scale(1); }
-  100% { transform: scale(1.06); }
-}
+/* Design "İstanbul Hafızası" (Gece, 2026-12-25). Unlayered, so these win over utilities where they overlap. */
+h1, h2, h3 { font-weight: 500; letter-spacing: -0.02em; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--color-water); outline-offset: 3px; }
 
-.ken-burns {
-  animation: ken-burns 12s ease-in-out infinite alternate;
-}
+.topbar { position: fixed; inset: 0 0 auto 0; z-index: 50; border-bottom: 1px solid var(--color-light-gray); }
+/* The blur sits on a pseudo-element: on .topbar itself it would trap the fixed mobile menu. */
+.topbar::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(247, 243, 234, .9); backdrop-filter: blur(14px); }
+.brand-mark { position: relative; width: 26px; height: 26px; border: 1px solid var(--color-brass); border-radius: 50%; margin: 4px; }
+.brand-mark::before, .brand-mark::after { content: ""; position: absolute; background: var(--color-brass); }
+.brand-mark::before { width: 1px; height: 34px; left: 12px; top: -5px; transform: rotate(35deg); }
+.brand-mark::after { height: 1px; width: 34px; left: -5px; top: 12px; transform: rotate(-35deg); }
+.nav-link { font: 500 .75rem var(--font-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--color-warm-gray); }
+.nav-link:hover, .nav-link[aria-current="page"] { color: var(--color-water); }
 
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
+.eyebrow { font: 700 .6875rem var(--font-ui); letter-spacing: .17em; text-transform: uppercase; color: var(--color-gold); margin: 0 0 1rem; }
+.display-title { font-size: clamp(2.75rem, 6vw, 4rem); line-height: .95; letter-spacing: -.045em; }
+.text-link { display: inline-block; font: 600 .6875rem var(--font-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--color-gold); border-bottom: 1px solid var(--color-brass); padding: .35rem 0 .2rem; }
+.filter-pill { font: 500 .75rem var(--font-ui); color: var(--color-warm-gray); border: 1px solid var(--color-light-gray); border-radius: 999px; padding: .5rem .85rem; cursor: pointer; }
+.filter-pill:hover { border-color: var(--color-water); color: var(--color-water); }
+.filter-pill[aria-pressed="true"] { background: #1c6d76; border-color: #1c6d76; color: #f7f3ea; }
 
-.marquee-track {
-  animation: marquee 35s linear infinite;
+.hero { --drift: 0; position: relative; overflow: hidden; isolation: isolate; min-height: max(640px, 100svh); display: flex; align-items: center; padding: 6rem 0 5rem; }
+.hero > * { position: relative; }
+.hero-wash { position: absolute !important; inset: 0; z-index: -3; background: radial-gradient(circle at 76% 34%, rgba(255, 244, 202, .9), transparent 26%), linear-gradient(165deg, #f7f3ea 0%, #f5e3c6 30%, #eecdb2 48%, #a9cfcb 74%, #6c9fac 100%); }
+.hero-line { position: absolute !important; inset: 0; z-index: -2; opacity: .35; background: linear-gradient(115deg, transparent 0 46%, var(--color-brass) 46.1% 46.3%, transparent 46.4%); }
+.hero-water { position: absolute !important; left: -5%; width: 110%; height: 80px; z-index: -1; fill: none; stroke: #f7f3ea; stroke-width: 1.2; }
+.hero-water-0 { bottom: 11%; opacity: .75; transform: translateX(calc(var(--drift) * .03px)); }
+.hero-water-1 { bottom: 6%; opacity: .5; transform: translateX(calc(var(--drift) * -.05px)) scaleX(-1); }
+.hero-water-2 { bottom: 1%; opacity: .35; transform: translateX(calc(var(--drift) * .08px)); }
+.hero-grid { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; align-items: center; }
+.hero-copy h1 { font-size: clamp(2.75rem, 6vw, 4.9rem); line-height: .95; letter-spacing: -.05em; margin: 0 0 1.25rem; }
+.hero-tagline { font: .9rem var(--font-ui); color: #35525a; max-width: 20rem; margin-bottom: 1.75rem; }
+.hero-art { justify-self: center; text-align: right; }
+.hero-art img { display: block; width: auto; height: auto; max-width: 100%; max-height: 62svh; border: 10px solid rgba(255, 255, 255, .85); box-shadow: 0 18px 45px rgba(21, 31, 25, .22); transform: rotate(1.6deg); }
+.hero-art span { display: block; margin-top: 1.25rem; font: .625rem/1.7 var(--font-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--color-charcoal); }
+
+.work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; align-items: end; }
+@media (min-width: 801px) { .work-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem 1.25rem; } }
+.work-card { display: block; transition: transform .25s ease; }
+.work-card:hover, .work-card:focus-visible { transform: translateY(-5px); }
+.work-card img { display: block; width: 100%; height: auto; background: #d5d1c9; }
+.work-card figcaption { padding-top: .5rem; font: .8125rem/1.4 var(--font-ui); }
+.work-card small { display: block; font-size: .6875rem; color: var(--color-warm-gray); margin-top: 2px; }
+
+.work-stage { display: flex; justify-content: center; width: 100%; cursor: zoom-in; }
+.work-stage img { max-width: 100%; max-height: 74svh; width: auto; height: auto; filter: drop-shadow(0 22px 24px rgba(24, 31, 25, .2)); }
+.work-title { font-size: clamp(2.25rem, 4vw, 3.6rem); line-height: 1; letter-spacing: -.04em; margin: 0 0 1rem; overflow-wrap: break-word; }
+.work-facts { list-style: none; margin: 0 0 1.25rem; padding: .75rem 0; border-block: 1px solid var(--color-light-gray); font: .875rem/1.8 var(--font-ui); color: var(--color-warm-gray); }
+
+@media (max-width: 800px) {
+  .hero { min-height: 0; padding: 6.5rem 0 4.5rem; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+  .hero-art img { max-height: 56svh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .work-card:hover, .work-card:focus-visible { transform: none; }
 }
