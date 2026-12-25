@@ -4,7 +4,7 @@ import { workTitle, workLine } from '../lib/format';
 import { Link, pathFor } from '../lib/router';
 import { useLanguage } from '../i18n/LanguageContext';
 
-export default function WorkCard({ artwork, search = '' }: { artwork: Artwork; search?: string }) {
+export default function WorkCard({ artwork, search = '', label }: { artwork: Artwork; search?: string; label?: string }) {
   const { lang } = useLanguage();
   const [width, height] = DIMS[artwork.thumbnail] ?? [4, 5];
   return (
@@ -12,6 +12,7 @@ export default function WorkCard({ artwork, search = '' }: { artwork: Artwork; s
       <figure>
         <img src={artwork.thumbnail} alt={workTitle(artwork, lang)} width={width} height={height} loading="lazy" />
         <figcaption>
+          {label && <span className="era-label">{label}</span>}
           {workTitle(artwork, lang)}
           <small>{workLine(artwork, lang)}</small>
         </figcaption>
