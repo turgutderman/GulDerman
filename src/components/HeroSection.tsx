@@ -35,8 +35,8 @@ export default function HeroSection() {
 
       <div className="container hero-grid">
         <div className="hero-copy">
-          <p className="eyebrow">Gül Derman · {t.hero.subtitle}</p>
-          <h1>{t.hero.headline1}<br />{t.hero.headline2}</h1>
+          <p className="eyebrow">{t.hero.subtitle}</p>
+          <h1>Gül Derman</h1>
           <p className="hero-tagline">{t.hero.tagline}</p>
           <Link to={pathFor({ page: 'works' }, lang)} className="text-link">{t.hero.cta} →</Link>
         </div>

@@ -12,8 +12,6 @@ export const translations = {
       subtitle: 'Turkish Artist (1942–1994)',
       tagline: 'Painter · Lithographer · Printmaker · Doctor of Art History',
       cta: 'Explore the Collection',
-      headline1: 'Istanbul,',
-      headline2: 'layer by layer.',
     },
     gallery: {
       title: 'The Collection',
@@ -101,8 +99,6 @@ export const translations = {
       subtitle: 'Türk Sanatçı (1942–1994)',
       tagline: 'Ressam · Litograf · Baskı Sanatçısı · Sanat Tarihi Doktoru',
       cta: 'Koleksiyonu Keşfedin',
-      headline1: 'İstanbul,',
-      headline2: 'katman katman.',
     },
     gallery: {
       title: 'Koleksiyon',
