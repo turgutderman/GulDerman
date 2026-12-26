@@ -43,7 +43,7 @@ export const ARTWORKS: Artwork[] = [
   "technique": null,
   "edition": null,
   "size": null,
-  "category": "legends",
+  "category": "sketches",
   "painting": false,
   "image": "/works/gd-959.jpg",
   "thumbnail": "/works/gd-959-t.jpg"
