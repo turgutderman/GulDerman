@@ -9,7 +9,7 @@ export default function AboutSection() {
         <div className="grid md:grid-cols-[40%_60%] gap-12 md:gap-16 items-center max-w-5xl mx-auto">
           {/* Left: Portrait */}
           <div className="relative">
-            <div className="absolute -top-4 -right-4 w-28 h-28 rounded-full bg-[var(--color-gold)] opacity-10" />
+            <div className="absolute -top-4 -right-4 w-28 h-28 rounded-full bg-[var(--color-brass)] opacity-10" />
             <div className="absolute -bottom-3 -left-3 w-20 h-20 rounded-full bg-[var(--color-deep-blue)] opacity-10" />
             <figure>
               <div className="relative max-w-[300px] mx-auto aspect-[11/12] rounded-xl overflow-hidden shadow-lg">
@@ -47,7 +47,7 @@ export default function AboutSection() {
               href="https://www.imoga.org/en/collection/artists/gul-derman/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 mt-6 text-[var(--color-deep-blue)] font-medium text-sm hover:text-[var(--color-gold)] transition-colors"
+              className="inline-flex items-center gap-2 mt-6 text-[var(--color-water)] underline font-medium text-sm hover:text-[var(--color-charcoal)] transition-colors"
               style={{ fontFamily: 'var(--font-ui)' }}
             >
               {t.about.imogaLink} →

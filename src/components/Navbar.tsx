@@ -26,12 +26,8 @@ export default function Navbar({ route }: { route: Route }) {
   return (
     <header className="topbar">
       <div className="container flex items-center justify-between h-16">
-        <Link to={home} className="flex items-center gap-3" onClick={() => setMobileOpen(false)}>
-          <span className="brand-mark" aria-hidden="true" />
-          <span className="flex flex-col leading-tight">
-            <span className="text-lg" style={{ fontFamily: 'var(--font-display)' }}>Gül Derman</span>
-            <span className="text-[0.6rem] tracking-[0.15em] text-[var(--color-warm-gray)]" style={{ fontFamily: 'var(--font-ui)' }}>1942 – 1994</span>
-          </span>
+        <Link to={home} className="flex items-center shrink-0" onClick={() => setMobileOpen(false)}>
+          <img src="/GulDerman_Logo_E_Horizontal_Teal_2026_12_26.svg" alt="Gül Derman (1942–1994)" width={445} height={140} className="h-11 md:h-[52px] w-auto" />
         </Link>
 
         <nav className="hidden md:flex items-center gap-7">

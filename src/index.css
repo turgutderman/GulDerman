@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cream: #f7f3ea;
-  --color-ivory: #eeeae3;
-  --color-gold: #8a5f22;
-  --color-brass: #d39b51;
-  --color-deep-blue: #17434d;
-  --color-navy: #17343b;
-  --color-water: #217f89;
-  --color-warm-gray: #55686e;
-  --color-light-gray: #dcd8ce;
-  --color-charcoal: #17343b;
+  --color-cream: #F5F2EA;
+  --color-ivory: #EDEAE4;
+  --color-gold: #8A6530;
+  --color-brass: #CB9D5D;
+  --color-deep-blue: #1E333A;
+  --color-navy: #1E333A;
+  --color-water: #2A539A;
+  --color-warm-gray: #59676D;
+  --color-light-gray: #DBD8CF;
+  --color-charcoal: #1E333A;
   --color-white: #FFFFFF;
 
   --font-display: 'Playfair Display', Georgia, serif;
@@ -59,8 +59,8 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-gold);
-    background: rgba(211, 155, 81, 0.1);
-    border: 1px solid rgba(211, 155, 81, 0.45);
+    background: rgba(203, 157, 93, 0.1);
+    border: 1px solid rgba(203, 157, 93, 0.45);
     padding: 0.2rem 0.65rem;
     border-radius: 999px;
   }
@@ -69,29 +69,28 @@
 
 /* Design "İstanbul Hafızası" (Gece, 2026-12-25). Unlayered, so these win over utilities where they overlap. */
 h1, h2, h3 { font-weight: 500; letter-spacing: -0.02em; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--color-water); outline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--color-brass); outline-offset: 2px; }
 
 .topbar { position: fixed; inset: 0 0 auto 0; z-index: 50; border-bottom: 1px solid var(--color-light-gray); }
 /* The blur sits on a pseudo-element: on .topbar itself it would trap the fixed mobile menu. */
-.topbar::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(247, 243, 234, .9); backdrop-filter: blur(14px); }
-.brand-mark { position: relative; width: 26px; height: 26px; border: 1px solid var(--color-brass); border-radius: 50%; margin: 4px; }
-.brand-mark::before, .brand-mark::after { content: ""; position: absolute; background: var(--color-brass); }
-.brand-mark::before { width: 1px; height: 34px; left: 12px; top: -5px; transform: rotate(35deg); }
-.brand-mark::after { height: 1px; width: 34px; left: -5px; top: 12px; transform: rotate(-35deg); }
+.topbar::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(245, 242, 234, .9); backdrop-filter: blur(14px); }
 .nav-link { font: 500 .75rem var(--font-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--color-warm-gray); }
-.nav-link:hover, .nav-link[aria-current="page"] { color: var(--color-water); }
+.nav-link:hover, .nav-link[aria-current="page"] { color: var(--color-charcoal); }
+.nav-link[aria-current="page"] { box-shadow: 0 2px 0 var(--color-brass); }
 
 .eyebrow { font: 700 .6875rem var(--font-ui); letter-spacing: .17em; text-transform: uppercase; color: var(--color-gold); margin: 0 0 1rem; }
 .display-title { font-size: clamp(2.75rem, 6vw, 4rem); line-height: .95; letter-spacing: -.045em; }
-.text-link { display: inline-block; font: 600 .6875rem var(--font-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--color-gold); border-bottom: 1px solid var(--color-brass); padding: .35rem 0 .2rem; }
+.text-link { display: inline-block; font: 600 .6875rem var(--font-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--color-water); border-bottom: 1px solid currentColor; padding: .35rem 0 .2rem; }
+.text-link:hover { color: var(--color-charcoal); }
 .filter-pill { font: 500 .75rem var(--font-ui); color: var(--color-warm-gray); border: 1px solid var(--color-light-gray); border-radius: 999px; padding: .5rem .85rem; cursor: pointer; }
-.filter-pill:hover { border-color: var(--color-water); color: var(--color-water); }
-.filter-pill[aria-pressed="true"] { background: #1c6d76; border-color: #1c6d76; color: #f7f3ea; }
+.filter-pill:hover { border-color: var(--color-brass); color: var(--color-charcoal); background: var(--color-ivory); }
+.filter-pill[aria-pressed="true"] { background: var(--color-charcoal); border-color: var(--color-charcoal); color: var(--color-cream); }
+.filter-pill[aria-pressed="true"]:hover { background: var(--color-water); border-color: var(--color-water); }
 
-.hero { background: #dfe9e7; padding: 5.25rem 0 1.5rem; }
+.hero { background: var(--color-ivory); padding: 5.25rem 0 1.5rem; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.6fr); gap: 3rem; align-items: center; }
 .hero-copy h1 { font-size: clamp(2.25rem, 4vw, 3.75rem); white-space: nowrap; line-height: 1; letter-spacing: -.04em; margin: 0 0 1rem; }
-.hero-tagline { font: .9rem var(--font-ui); color: #35525a; max-width: 18rem; margin-bottom: 1.5rem; }
+.hero-tagline { font: .9rem var(--font-ui); color: var(--color-warm-gray); max-width: 18rem; margin-bottom: 1.5rem; }
 .hero-art { justify-self: end; text-align: right; }
 .hero-art img { display: block; width: auto; height: auto; max-width: 100%; max-height: min(68svh, 640px); box-shadow: 0 14px 36px rgba(21, 31, 25, .18); }
 .hero-art span { display: block; margin-top: .5rem; font: .625rem/1.7 var(--font-ui); letter-spacing: .1em; text-transform: uppercase; }
@@ -100,7 +99,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-water); o
 @media (min-width: 801px) { .work-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem 1.25rem; } }
 .work-card { display: block; transition: transform .25s ease; }
 .work-card:hover, .work-card:focus-visible { transform: translateY(-5px); }
-.work-card img { display: block; width: 100%; height: auto; background: #d5d1c9; }
+.work-card img { display: block; width: 100%; height: auto; background: var(--color-light-gray); }
 .work-card figcaption { padding-top: .5rem; font: .8125rem/1.4 var(--font-ui); }
 .work-card small { display: block; font-size: .6875rem; color: var(--color-warm-gray); margin-top: 2px; }
 

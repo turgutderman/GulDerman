@@ -10,7 +10,7 @@ export default function Gallery({ search }: { search: string }) {
   const works = worksIn(active);
 
   return (
-    <section id="gallery" className="pt-28 md:pt-36 pb-20 bg-[#f7f5f0]">
+    <section id="gallery" className="pt-28 md:pt-36 pb-20 bg-[var(--color-cream)]">
       <div className="container">
         <header className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
           <div>
@@ -52,7 +52,7 @@ export default function Gallery({ search }: { search: string }) {
               href="https://www.imoga.org/en/collection/artists/gul-derman/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[var(--color-deep-blue)] underline"
+              className="text-[var(--color-water)] underline hover:text-[var(--color-charcoal)]"
             >
               {t.gallery.imogaLink}
             </a>

@@ -17,7 +17,7 @@ export default function Inquiries() {
         </p>
         <a
           href="mailto:info@derman.biz"
-          className="inline-block px-5 py-2 rounded-full border border-[var(--color-gold)] text-[var(--color-charcoal)] hover:bg-[var(--color-gold)] hover:text-white transition-colors"
+          className="inline-block px-5 py-2 rounded-full bg-[var(--color-charcoal)] text-[var(--color-cream)] hover:bg-[var(--color-water)] transition-colors"
           style={{ fontFamily: 'var(--font-ui)' }}
         >
           info@derman.biz

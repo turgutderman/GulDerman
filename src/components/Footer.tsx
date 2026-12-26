@@ -4,23 +4,12 @@ export default function Footer() {
   const { t } = useLanguage();
 
   return (
-    <footer className="bg-[var(--color-navy)] text-[rgba(253,248,240,0.7)] py-16">
+    <footer className="bg-[var(--color-navy)] text-[var(--color-cream)] py-16">
       <div className="container">
         <div className="grid md:grid-cols-3 gap-12">
           {/* Col 1: Brand */}
           <div>
-            <h3
-              className="text-2xl font-bold text-[rgba(253,248,240,0.95)] mb-2"
-              style={{ fontFamily: 'var(--font-display)' }}
-            >
-              Gül Derman
-            </h3>
-            <p
-              className="text-xs uppercase tracking-[0.12em] text-[var(--color-brass)] mb-4"
-              style={{ fontFamily: 'var(--font-ui)' }}
-            >
-              1942 – 1994
-            </p>
+            <img src="/GulDerman_Logo_E_Horizontal_CreamOnDark_2026_12_26.svg" alt="Gül Derman (1942–1994)" width={445} height={140} className="h-20 w-auto -ml-3 mb-3" />
             <p className="text-sm leading-relaxed" style={{ fontFamily: 'var(--font-body)' }}>
               {t.footer.legacy}
             </p>
@@ -29,7 +18,7 @@ export default function Footer() {
           {/* Col 2: Links */}
           <div>
             <h4
-              className="text-xs uppercase tracking-[0.12em] text-[rgba(253,248,240,0.6)] mb-4 font-semibold"
+              className="text-xs uppercase tracking-[0.12em] text-[var(--color-brass)] mb-4 font-semibold"
               style={{ fontFamily: 'var(--font-ui)' }}
             >
               {t.footer.links}
@@ -57,7 +46,7 @@ export default function Footer() {
           {/* Col 3: About */}
           <div>
             <h4
-              className="text-xs uppercase tracking-[0.12em] text-[rgba(253,248,240,0.6)] mb-4 font-semibold"
+              className="text-xs uppercase tracking-[0.12em] text-[var(--color-brass)] mb-4 font-semibold"
               style={{ fontFamily: 'var(--font-ui)' }}
             >
               {t.footer.builtWith}
@@ -69,11 +58,11 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="border-t border-[rgba(255,255,255,0.08)] mt-12 pt-6 flex flex-col md:flex-row justify-between items-center gap-2">
-          <span className="text-xs text-[rgba(253,248,240,0.55)]" style={{ fontFamily: 'var(--font-ui)' }}>
+        <div className="border-t border-[rgba(203,157,93,0.35)] mt-12 pt-6 flex flex-col md:flex-row justify-between items-center gap-2">
+          <span className="text-xs text-[#C9CFCB]" style={{ fontFamily: 'var(--font-ui)' }}>
             {t.footer.rights}
           </span>
-          <span className="text-xs text-[rgba(253,248,240,0.55)]" style={{ fontFamily: 'var(--font-ui)' }}>
+          <span className="text-xs text-[#C9CFCB]" style={{ fontFamily: 'var(--font-ui)' }}>
             gulderman.org
           </span>
         </div>
