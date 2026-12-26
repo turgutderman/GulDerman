@@ -11,14 +11,14 @@ interface LanguageContextType {
 }
 
 const LanguageContext = createContext<LanguageContextType>({
-  lang: 'tr',
+  lang: 'en',
   setLang: () => {},
-  t: translations.tr as unknown as TranslationSet,
+  t: translations.en as unknown as TranslationSet,
 });
 
-// Turkish is the default. English lives at /en, so each language has its own address.
+// English is the default. Turkish lives at /tr and /eserler, so each language has its own address.
 function langFromPath(): Language {
-  return window.location.pathname === '/en' || window.location.pathname.startsWith('/en/') ? 'en' : 'tr';
+  return /^\/(tr|eserler)(\/|$)/.test(window.location.pathname) ? 'tr' : 'en';
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {

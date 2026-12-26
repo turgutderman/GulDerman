@@ -62,6 +62,9 @@ export default function Footer() {
           <span className="text-xs text-[#C9CFCB]" style={{ fontFamily: 'var(--font-ui)' }}>
             {t.footer.rights}
           </span>
+          <span className="text-xs italic text-[#C9CFCB]" style={{ fontFamily: 'var(--font-ui)' }}>
+            {t.footer.note}
+          </span>
           <span className="text-xs text-[#C9CFCB]" style={{ fontFamily: 'var(--font-ui)' }}>
             gulderman.org
           </span>

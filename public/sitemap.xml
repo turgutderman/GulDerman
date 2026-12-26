@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://www.gulderman.org/</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://www.gulderman.org/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.gulderman.org/en"/>
+    <loc>https://www.gulderman.org/tr</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.gulderman.org/tr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.gulderman.org/"/>
   </url>
   <url>
-    <loc>https://www.gulderman.org/en</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://www.gulderman.org/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.gulderman.org/en"/>
+    <loc>https://www.gulderman.org/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.gulderman.org/tr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.gulderman.org/"/>
   </url>
   <url>
     <loc>https://www.gulderman.org/eserler</loc>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gulderman.org/eserler"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.gulderman.org/en/works"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.gulderman.org/works"/>
   </url>
   <url>
-    <loc>https://www.gulderman.org/en/works</loc>
+    <loc>https://www.gulderman.org/works</loc>
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gulderman.org/eserler"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.gulderman.org/en/works"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.gulderman.org/works"/>
   </url>
 </urlset>

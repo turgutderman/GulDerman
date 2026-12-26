@@ -12,6 +12,7 @@ export const translations = {
       subtitle: 'Turkish Artist (1942–1994)',
       tagline: 'Painter · Lithographer · Printmaker · Doctor of Art History',
       cta: 'Explore the Collection',
+      known: 'Once called the painter of Istanbul',
     },
     gallery: {
       title: 'The Collection',
@@ -66,6 +67,7 @@ export const translations = {
       legacy: 'Preserving the artistic legacy of Gül Derman',
       imoga: 'Collection at IMOGA Museum',
       rights: '© 2026 Gül Derman Estate. All rights reserved.',
+      note: 'This site is a work in progress and is updated weekly.',
       builtWith: 'A tribute to art and memory',
       links: 'Links',
       imogaSerigraphy: 'Her serigraphs at IMOGA',
@@ -100,6 +102,7 @@ export const translations = {
     hero: {
       subtitle: 'Türk Sanatçı (1942–1994)',
       tagline: 'Ressam · Litograf · Baskı Sanatçısı · Sanat Tarihi Doktoru',
+      known: 'Bir zamanlar “İstanbul ressamı” diye anıldı',
       cta: 'Koleksiyonu Keşfedin',
     },
     gallery: {
@@ -155,6 +158,7 @@ export const translations = {
       legacy: 'Gül Derman\'ın sanatsal mirasını korumak',
       imoga: 'IMOGA Müzesi Koleksiyonu',
       rights: '© 2026 Gül Derman Mirası. Tüm hakları saklıdır.',
+      note: 'Bu sitenin yapımı sürüyor; her hafta güncelleniyor.',
       builtWith: 'Sanata ve hatıraya bir saygı',
       links: 'Bağlantılar',
       imogaSerigraphy: 'IMOGA\'daki serigrafileri',

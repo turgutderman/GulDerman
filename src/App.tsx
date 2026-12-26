@@ -42,7 +42,7 @@ function Pages() {
     document.title = title;
     const set = (selector: string, attr: string, value: string) => document.querySelector(selector)?.setAttribute(attr, value);
     set('link[hreflang="tr"]', 'href', SITE + trPath);
-    set('link[hreflang="x-default"]', 'href', SITE + trPath);
+    set('link[hreflang="x-default"]', 'href', SITE + enPath);
     set('link[hreflang="en"]', 'href', SITE + enPath);
     set('meta[property="og:url"]', 'content', SITE + (lang === 'en' ? enPath : trPath));
   }, [title, trPath, enPath, lang]);

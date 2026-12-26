@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useState, type AnchorHTMLAttributes, type MouseEvent } from 'react';
 
-// Three kinds of page, Turkish at the root and English under /en.
+// Three kinds of page. English is at the root; Turkish is /tr and /eserler.
 export type Route =
   | { page: 'home' }
   | { page: 'works' }
@@ -8,7 +8,7 @@ export type Route =
 
 export function parsePath(pathname: string): Route {
   const parts = pathname.split('/').filter(Boolean);
-  if (parts[0] === 'en') parts.shift();
+  if (parts[0] === 'en' || parts[0] === 'tr') parts.shift();
   if (parts[0] === 'eserler' || parts[0] === 'works') {
     return parts[1] ? { page: 'work', id: decodeURIComponent(parts[1]) } : { page: 'works' };
   }
@@ -16,9 +16,8 @@ export function parsePath(pathname: string): Route {
 }
 
 export function pathFor(route: Route, lang: 'tr' | 'en'): string {
-  const base = lang === 'en' ? '/en' : '';
-  if (route.page === 'home') return base || '/';
-  const works = `${base}/${lang === 'en' ? 'works' : 'eserler'}`;
+  if (route.page === 'home') return lang === 'en' ? '/' : '/tr';
+  const works = lang === 'en' ? '/works' : '/eserler';
   return route.page === 'works' ? works : `${works}/${encodeURIComponent(route.id)}`;
 }
 
