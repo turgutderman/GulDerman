@@ -81,6 +81,8 @@ export const translations = {
     },
     lightbox: {
       close: 'Close',
+      zoomIn: 'Zoom in',
+      zoomOut: 'Zoom out',
       previous: 'Previous',
       next: 'Next',
       technique: 'Technique',
@@ -168,6 +170,8 @@ export const translations = {
     },
     lightbox: {
       close: 'Kapat',
+      zoomIn: 'Yakınlaştır',
+      zoomOut: 'Uzaklaştır',
       previous: 'Önceki',
       next: 'Sonraki',
       technique: 'Teknik',
