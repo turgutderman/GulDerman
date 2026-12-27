@@ -12,7 +12,6 @@ export const translations = {
       subtitle: 'Turkish Artist (1942–1994)',
       tagline: 'Painter · Lithographer · Printmaker · Doctor of Art History',
       cta: 'Explore the Collection',
-      known: 'Once called the painter of Istanbul',
     },
     gallery: {
       title: 'The Collection',
@@ -102,7 +101,6 @@ export const translations = {
     hero: {
       subtitle: 'Türk Sanatçı (1942–1994)',
       tagline: 'Ressam · Litograf · Baskı Sanatçısı · Sanat Tarihi Doktoru',
-      known: 'Bir zamanlar “İstanbul ressamı” diye anıldı',
       cta: 'Koleksiyonu Keşfedin',
     },
     gallery: {
