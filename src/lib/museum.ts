@@ -4,8 +4,8 @@ import type { Artwork } from './artworks';
 export const BAYREUTH_ARTWORKS: Artwork[] = [
   {
     id: 'bm-01',
-    title: 'Untitled (Street Vendors)',
-    titleTr: 'İsimsiz (Sokak Satıcıları)',
+    title: 'Street Vendors',
+    titleTr: 'Sokak Satıcıları',
     year: 1971,
     circa: false,
     technique: 'Oil',
