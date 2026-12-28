@@ -2402,6 +2402,21 @@ export const ARTWORKS: Artwork[] = [
   "painting": true,
   "image": "/works/gd-n02.jpg",
   "thumbnail": "/works/gd-n02-t.jpg"
+ },
+ {
+  "id": "gd-n04",
+  "titleTr": "İsimsiz-Sokak Satıcıları",
+  "title": "Untitled-Street Vendors",
+  "year": null,
+  "circa": false,
+  "techniqueTr": null,
+  "technique": null,
+  "edition": null,
+  "size": null,
+  "category": "early",
+  "painting": false,
+  "image": "/works/gd-n04.jpg",
+  "thumbnail": "/works/gd-n04-t.jpg"
  }
 ];
 
