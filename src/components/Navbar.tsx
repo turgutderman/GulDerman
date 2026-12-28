@@ -31,7 +31,7 @@ export default function Navbar({ route }: { route: Route }) {
           <img src="/GulDerman_Logo_E_Horizontal_Teal_2026_12_26.svg" alt="Gül Derman (1942–1994)" width={445} height={140} className="h-11 md:h-[52px] w-auto" />
         </Link>
 
-        <nav className="hidden md:flex items-center gap-7">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-7">
           {links.map((l) => (
             <Link key={l.to} to={l.to} className="nav-link" aria-current={l.current ? 'page' : undefined}>{l.label}</Link>
           ))}
@@ -46,7 +46,7 @@ export default function Navbar({ route }: { route: Route }) {
           >
             {lang === 'en' ? 'TR' : 'EN'}
           </button>
-          <button className="md:hidden p-1" onClick={() => setMobileOpen(true)} aria-label={lang === 'tr' ? 'Menü' : 'Menu'}>
+          <button className="lg:hidden p-1" onClick={() => setMobileOpen(true)} aria-label={lang === 'tr' ? 'Menü' : 'Menu'}>
             <Menu size={24} />
           </button>
         </div>
