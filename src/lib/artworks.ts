@@ -2402,21 +2402,6 @@ export const ARTWORKS: Artwork[] = [
   "painting": true,
   "image": "/works/gd-n02.jpg",
   "thumbnail": "/works/gd-n02-t.jpg"
- },
- {
-  "id": "gd-n03",
-  "titleTr": "İsimsiz-Balıkçılar",
-  "title": "Untitled-Balıkçılar",
-  "year": null,
-  "circa": false,
-  "techniqueTr": "Yağlıboya",
-  "technique": "Oil",
-  "edition": null,
-  "size": null,
-  "category": "early",
-  "painting": true,
-  "image": "/works/gd-n03.jpg",
-  "thumbnail": "/works/gd-n03-t.jpg"
  }
 ];
 

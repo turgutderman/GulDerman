@@ -16,12 +16,14 @@ export default function WorkPage({ artwork, search }: { artwork: Artwork; search
   const isImoga = IMOGA_ARTWORKS.some(a => a.id === artwork.id);
   const isPrivate = PRIVATE_ARTWORKS.some(a => a.id === artwork.id);
   const isBayreuth = BAYREUTH_ARTWORKS.some(a => a.id === artwork.id);
-  // A Bayreuth work opened from a filtered list keeps that list.
-  const fromBayreuth = isBayreuth && !worksIn(categoryFrom(search)).some(a => a.id === artwork.id);
-  const apart = isImoga || isPrivate || fromBayreuth;
+  // A Bayreuth or private work opened from a filtered list keeps that list.
+  const listed = worksIn(categoryFrom(search)).some(a => a.id === artwork.id);
+  const fromBayreuth = isBayreuth && !listed;
+  const fromPrivate = isPrivate && !listed;
+  const apart = isImoga || fromPrivate || fromBayreuth;
   let category = categoryFrom(search);
   if (!apart && !worksIn(category).some(a => a.id === artwork.id)) category = 'all';
-  const list = isPrivate ? PRIVATE_ARTWORKS : fromBayreuth ? BAYREUTH_ARTWORKS : isImoga ? IMOGA_ARTWORKS : worksIn(category);
+  const list = fromPrivate ? PRIVATE_ARTWORKS : fromBayreuth ? BAYREUTH_ARTWORKS : isImoga ? IMOGA_ARTWORKS : worksIn(category);
   const index = list.findIndex(a => a.id === artwork.id);
   const q = apart ? '' : query(category);
   const to = (a: Artwork) => pathFor({ page: 'work', id: a.id }, lang) + q;
@@ -29,7 +31,7 @@ export default function WorkPage({ artwork, search }: { artwork: Artwork; search
   const next = list[index + 1];
   const prevUrl = prev && to(prev);
   const nextUrl = next && to(next);
-  const back = pathFor({ page: isPrivate ? 'private' : 'works' }, lang) + q;
+  const back = pathFor({ page: fromPrivate ? 'private' : 'works' }, lang) + q;
 
   useEffect(() => {
     if (zoom) return;
@@ -43,7 +45,7 @@ export default function WorkPage({ artwork, search }: { artwork: Artwork; search
   }, [zoom, prevUrl, nextUrl]);
 
   const cat = CATEGORIES.find(c => c.id === artwork.category);
-  const eyebrow = isPrivate ? t.collections.heading : isBayreuth ? t.gallery.bayreuthName : cat && (lang === 'tr' ? cat.labelTr : cat.label);
+  const eyebrow = fromPrivate ? t.collections.heading : isBayreuth ? t.gallery.bayreuthName : cat && (lang === 'tr' ? cat.labelTr : cat.label);
   const facts = [
     workYear(artwork, lang),
     workTechnique(artwork, lang),

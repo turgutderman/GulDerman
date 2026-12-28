@@ -47,6 +47,22 @@ export const PRIVATE_ARTWORKS: Artwork[] = [
     image: '/works/pc-04.jpg',
     thumbnail: '/works/pc-04-t.jpg',
   },
+  // Also listed with the early works.
+  {
+    id: 'gd-n03',
+    title: 'Untitled-Balıkçılar',
+    titleTr: 'İsimsiz-Balıkçılar',
+    year: 1970,
+    circa: false,
+    technique: 'Oil',
+    techniqueTr: 'Yağlıboya',
+    edition: null,
+    size: null,
+    category: 'early',
+    painting: true,
+    image: '/works/gd-n03.jpg',
+    thumbnail: '/works/gd-n03-t.jpg',
+  },
 ];
 
 // Owner names, only where the family has said to show them.
@@ -54,4 +70,5 @@ export const HOLDERS: Record<string, { en: string; tr: string }> = {
   'pc-01': { en: 'Süha Keymen Collection', tr: 'Süha Keymen Koleksiyonu' },
   'pc-02': { en: 'Paşabahçe General Directorate Private Collection', tr: 'Paşabahçe Genel Müdürlüğü Özel Koleksiyon' },
   'pc-04': { en: 'İsmail Seven Collection', tr: 'İsmail Seven Koleksiyonu' },
+  'gd-n03': { en: 'Anadolu University Collection, Eskişehir', tr: 'Eskişehir Anadolu Üniversitesi Koleksiyonu' },
 };
