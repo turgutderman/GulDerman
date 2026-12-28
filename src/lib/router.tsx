@@ -4,11 +4,13 @@ import { useEffect, useLayoutEffect, useState, type AnchorHTMLAttributes, type M
 export type Route =
   | { page: 'home' }
   | { page: 'works' }
+  | { page: 'private' }
   | { page: 'work'; id: string };
 
 export function parsePath(pathname: string): Route {
   const parts = pathname.split('/').filter(Boolean);
   if (parts[0] === 'en' || parts[0] === 'tr') parts.shift();
+  if (parts[0] === 'private-collections' || parts[0] === 'ozel-koleksiyonlar') return { page: 'private' };
   if (parts[0] === 'eserler' || parts[0] === 'works') {
     return parts[1] ? { page: 'work', id: decodeURIComponent(parts[1]) } : { page: 'works' };
   }
@@ -17,6 +19,7 @@ export function parsePath(pathname: string): Route {
 
 export function pathFor(route: Route, lang: 'tr' | 'en'): string {
   if (route.page === 'home') return lang === 'en' ? '/' : '/tr';
+  if (route.page === 'private') return lang === 'en' ? '/private-collections' : '/ozel-koleksiyonlar';
   const works = lang === 'en' ? '/works' : '/eserler';
   return route.page === 'works' ? works : `${works}/${encodeURIComponent(route.id)}`;
 }

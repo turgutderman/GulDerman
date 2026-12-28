@@ -16,7 +16,8 @@ export default function Navbar({ route }: { route: Route }) {
 
   const links = [
     { to: home, label: t.nav.home, current: route.page === 'home' },
-    { to: pathFor({ page: 'works' }, lang), label: t.nav.gallery, current: route.page !== 'home' },
+    { to: pathFor({ page: 'works' }, lang), label: t.nav.gallery, current: route.page === 'works' || route.page === 'work' },
+    { to: pathFor({ page: 'private' }, lang), label: t.nav.collections, current: route.page === 'private' },
     { to: `${home}#about`, label: t.nav.about },
     { to: `${home}#press`, label: t.nav.press },
     { to: `${home}#timeline`, label: t.nav.timeline },

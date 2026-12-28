@@ -18,7 +18,7 @@ const LanguageContext = createContext<LanguageContextType>({
 
 // English is the default. Turkish lives at /tr and /eserler, so each language has its own address.
 function langFromPath(): Language {
-  return /^\/(tr|eserler)(\/|$)/.test(window.location.pathname) ? 'tr' : 'en';
+  return /^\/(tr|eserler|ozel-koleksiyonlar)(\/|$)/.test(window.location.pathname) ? 'tr' : 'en';
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {

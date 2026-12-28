@@ -1,6 +1,12 @@
 export const translations = {
   en: {
+    collections: {
+      heading: 'Private Collections',
+      subtitle: 'Works held in private collections.',
+      holder: 'Private collection',
+    },
     nav: {
+      collections: 'Private Collections',
       home: 'Home',
       gallery: 'Gallery',
       about: 'About',
@@ -90,7 +96,13 @@ export const translations = {
     },
   },
   tr: {
+    collections: {
+      heading: 'Özel Koleksiyonlar',
+      subtitle: 'Özel koleksiyonlarda bulunan eserler.',
+      holder: 'Özel koleksiyon',
+    },
     nav: {
+      collections: 'Özel Koleksiyonlar',
       home: 'Ana Sayfa',
       gallery: 'Galeri',
       about: 'Hakkında',

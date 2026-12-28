@@ -4,6 +4,7 @@ import { CATEGORIES, type Artwork } from '../lib/artworks';
 import { IMOGA_ARTWORKS, categoryFrom, query, worksIn } from '../lib/catalogue';
 import { workTitle, workYear, workTechnique } from '../lib/format';
 import { Link, navigate, pathFor } from '../lib/router';
+import { PRIVATE_ARTWORKS } from '../lib/private';
 import Lightbox from './Lightbox';
 
 export default function WorkPage({ artwork, search }: { artwork: Artwork; search: string }) {
@@ -12,17 +13,19 @@ export default function WorkPage({ artwork, search }: { artwork: Artwork; search
 
   // Previous / next follow the list the visitor came from.
   const isImoga = IMOGA_ARTWORKS.some(a => a.id === artwork.id);
+  const isPrivate = PRIVATE_ARTWORKS.some(a => a.id === artwork.id);
+  const apart = isImoga || isPrivate;
   let category = categoryFrom(search);
-  if (!isImoga && !worksIn(category).some(a => a.id === artwork.id)) category = 'all';
-  const list = isImoga ? IMOGA_ARTWORKS : worksIn(category);
+  if (!apart && !worksIn(category).some(a => a.id === artwork.id)) category = 'all';
+  const list = isPrivate ? PRIVATE_ARTWORKS : isImoga ? IMOGA_ARTWORKS : worksIn(category);
   const index = list.findIndex(a => a.id === artwork.id);
-  const q = isImoga ? '' : query(category);
+  const q = apart ? '' : query(category);
   const to = (a: Artwork) => pathFor({ page: 'work', id: a.id }, lang) + q;
   const prev = list[index - 1];
   const next = list[index + 1];
   const prevUrl = prev && to(prev);
   const nextUrl = next && to(next);
-  const back = pathFor({ page: 'works' }, lang) + q;
+  const back = pathFor({ page: isPrivate ? 'private' : 'works' }, lang) + q;
 
   useEffect(() => {
     if (zoom) return;
@@ -36,11 +39,13 @@ export default function WorkPage({ artwork, search }: { artwork: Artwork; search
   }, [zoom, prevUrl, nextUrl]);
 
   const cat = CATEGORIES.find(c => c.id === artwork.category);
+  const eyebrow = isPrivate ? t.collections.heading : cat && (lang === 'tr' ? cat.labelTr : cat.label);
   const facts = [
     workYear(artwork, lang),
     workTechnique(artwork, lang),
     artwork.edition && `${t.gallery.edition}: ${artwork.edition}`,
     artwork.size && `${t.gallery.size}: ${artwork.size}`,
+    isPrivate && t.collections.holder,
   ].filter(Boolean) as string[];
   const otherTitle = lang === 'tr' ? artwork.title : artwork.titleTr;
   const pad = (n: number) => String(n).padStart(2, '0');
@@ -48,7 +53,7 @@ export default function WorkPage({ artwork, search }: { artwork: Artwork; search
   return (
     <article className="pt-24 md:pt-32 pb-16 bg-[var(--color-ivory)] min-h-screen">
       <div className="container">
-        <Link to={isImoga ? `${back}#imoga` : back} className="text-link">← {t.work.back}</Link>
+        <Link to={isImoga ? `${back}#imoga` : back} className="text-link">← {isPrivate ? t.collections.heading : t.work.back}</Link>
 
         <div className="grid md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] gap-8 md:gap-14 items-center mt-6">
           <button className="work-stage" onClick={() => setZoom(true)} aria-label={t.gallery.viewLarger}>
@@ -56,7 +61,7 @@ export default function WorkPage({ artwork, search }: { artwork: Artwork; search
           </button>
 
           <div>
-            {cat && <p className="eyebrow">{lang === 'tr' ? cat.labelTr : cat.label}</p>}
+            {eyebrow && <p className="eyebrow">{eyebrow}</p>}
             <h1 className="work-title">{workTitle(artwork, lang)}</h1>
             {artwork.title !== artwork.titleTr && (
               <p className="italic text-[var(--color-warm-gray)] mb-4" lang={lang === 'tr' ? 'en' : 'tr'}>{otherTitle}</p>

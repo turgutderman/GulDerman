@@ -20,4 +20,14 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.gulderman.org/eserler"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gulderman.org/works"/>
   </url>
+  <url>
+    <loc>https://www.gulderman.org/ozel-koleksiyonlar</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.gulderman.org/ozel-koleksiyonlar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.gulderman.org/private-collections"/>
+  </url>
+  <url>
+    <loc>https://www.gulderman.org/private-collections</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.gulderman.org/ozel-koleksiyonlar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.gulderman.org/private-collections"/>
+  </url>
 </urlset>

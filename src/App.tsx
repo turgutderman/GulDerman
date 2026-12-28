@@ -5,6 +5,7 @@ import HeroSection from './components/HeroSection';
 import Selected from './components/Selected';
 import Gallery from './components/Gallery';
 import WorkPage from './components/WorkPage';
+import PrivateCollections from './components/PrivateCollections';
 import AboutSection from './components/AboutSection';
 import PressSection from './components/PressSection';
 import Timeline from './components/Timeline';
@@ -12,6 +13,7 @@ import Inquiries from './components/Inquiries';
 import Footer from './components/Footer';
 import { ARTWORKS } from './lib/artworks';
 import { IMOGA_ARTWORKS } from './lib/catalogue';
+import { PRIVATE_ARTWORKS } from './lib/private';
 import { workTitle } from './lib/format';
 import { navigate, parsePath, pathFor, useLocation, type Route } from './lib/router';
 
@@ -23,6 +25,7 @@ function Pages() {
   const parsed = parsePath(pathname);
   const artwork = parsed.page === 'work'
     ? ARTWORKS.find(a => a.id === parsed.id) ?? IMOGA_ARTWORKS.find(a => a.id === parsed.id)
+      ?? PRIVATE_ARTWORKS.find(a => a.id === parsed.id)
     : undefined;
   // An unknown work goes to the gallery.
   const route: Route = parsed.page === 'work' && !artwork ? { page: 'works' } : parsed;
@@ -34,7 +37,8 @@ function Pages() {
 
   const title = artwork
     ? `${workTitle(artwork, lang)} | Gül Derman`
-    : route.page === 'works' ? `${t.gallery.heading} | Gül Derman` : t.meta.title;
+    : route.page === 'works' ? `${t.gallery.heading} | Gül Derman`
+    : route.page === 'private' ? `${t.collections.heading} | Gül Derman` : t.meta.title;
   const trPath = pathFor(route, 'tr');
   const enPath = pathFor(route, 'en');
 
@@ -52,6 +56,7 @@ function Pages() {
       <Navbar route={route} />
       <main>
         {route.page === 'works' && <Gallery search={search} />}
+        {route.page === 'private' && <PrivateCollections />}
         {route.page === 'work' && artwork && <WorkPage key={lang} artwork={artwork} search={search} />}
         {route.page === 'home' && (
           <>
