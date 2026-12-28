@@ -4,7 +4,7 @@ import { CATEGORIES, type Artwork } from '../lib/artworks';
 import { IMOGA_ARTWORKS, categoryFrom, query, worksIn } from '../lib/catalogue';
 import { workTitle, workYear, workTechnique } from '../lib/format';
 import { Link, navigate, pathFor } from '../lib/router';
-import { PRIVATE_ARTWORKS } from '../lib/private';
+import { HOLDERS, PRIVATE_ARTWORKS } from '../lib/private';
 import { BAYREUTH_ARTWORKS } from '../lib/museum';
 import Lightbox from './Lightbox';
 
@@ -16,10 +16,12 @@ export default function WorkPage({ artwork, search }: { artwork: Artwork; search
   const isImoga = IMOGA_ARTWORKS.some(a => a.id === artwork.id);
   const isPrivate = PRIVATE_ARTWORKS.some(a => a.id === artwork.id);
   const isBayreuth = BAYREUTH_ARTWORKS.some(a => a.id === artwork.id);
-  const apart = isImoga || isPrivate || isBayreuth;
+  // A Bayreuth work opened from a filtered list keeps that list.
+  const fromBayreuth = isBayreuth && !worksIn(categoryFrom(search)).some(a => a.id === artwork.id);
+  const apart = isImoga || isPrivate || fromBayreuth;
   let category = categoryFrom(search);
   if (!apart && !worksIn(category).some(a => a.id === artwork.id)) category = 'all';
-  const list = isPrivate ? PRIVATE_ARTWORKS : isBayreuth ? BAYREUTH_ARTWORKS : isImoga ? IMOGA_ARTWORKS : worksIn(category);
+  const list = isPrivate ? PRIVATE_ARTWORKS : fromBayreuth ? BAYREUTH_ARTWORKS : isImoga ? IMOGA_ARTWORKS : worksIn(category);
   const index = list.findIndex(a => a.id === artwork.id);
   const q = apart ? '' : query(category);
   const to = (a: Artwork) => pathFor({ page: 'work', id: a.id }, lang) + q;
@@ -47,7 +49,7 @@ export default function WorkPage({ artwork, search }: { artwork: Artwork; search
     workTechnique(artwork, lang),
     artwork.edition && `${t.gallery.edition}: ${artwork.edition}`,
     artwork.size && `${t.gallery.size}: ${artwork.size}`,
-    isPrivate && t.collections.holder,
+    isPrivate && (HOLDERS[artwork.id]?.[lang] ?? t.collections.holder),
     isBayreuth && `${t.gallery.collectionOf}: ${t.gallery.bayreuthName}`,
   ].filter(Boolean) as string[];
   const otherTitle = lang === 'tr' ? artwork.title : artwork.titleTr;
@@ -56,7 +58,7 @@ export default function WorkPage({ artwork, search }: { artwork: Artwork; search
   return (
     <article className="pt-24 md:pt-32 pb-16 bg-[var(--color-ivory)] min-h-screen">
       <div className="container">
-        <Link to={isImoga ? `${back}#imoga` : isBayreuth ? `${back}#bayreuth` : back} className="text-link">← {isPrivate ? t.collections.heading : t.work.back}</Link>
+        <Link to={isImoga ? `${back}#imoga` : fromBayreuth ? `${back}#bayreuth` : back} className="text-link">← {isPrivate ? t.collections.heading : t.work.back}</Link>
 
         <div className="grid md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] gap-8 md:gap-14 items-center mt-6">
           <button className="work-stage" onClick={() => setZoom(true)} aria-label={t.gallery.viewLarger}>

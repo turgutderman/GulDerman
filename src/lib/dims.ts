@@ -1,5 +1,7 @@
 // Pixel sizes of the thumbnails, so natural-ratio cards reserve their space before loading.
 export const DIMS: Record<string, [number, number]> = {
+  "/works/bm-01-t.jpg": [560, 643],
+  "/works/pc-01-t.jpg": [395, 560],
   "/works/gd-1001-t.jpg": [496, 560],
   "/works/gd-1003-t.jpg": [560, 373],
   "/works/gd-1004-t.jpg": [560, 373],

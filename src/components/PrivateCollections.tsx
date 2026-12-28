@@ -1,9 +1,9 @@
 import { useLanguage } from '../i18n/LanguageContext';
-import { PRIVATE_ARTWORKS } from '../lib/private';
+import { HOLDERS, PRIVATE_ARTWORKS } from '../lib/private';
 import WorkCard from './WorkCard';
 
 export default function PrivateCollections() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
 
   return (
     <section className="pt-28 md:pt-36 pb-20 bg-[var(--color-cream)] min-h-screen">
@@ -20,7 +20,7 @@ export default function PrivateCollections() {
 
         {PRIVATE_ARTWORKS.length ? (
           <div className="work-grid">
-            {PRIVATE_ARTWORKS.map((artwork) => <WorkCard key={artwork.id} artwork={artwork} />)}
+            {PRIVATE_ARTWORKS.map((artwork) => <WorkCard key={artwork.id} artwork={artwork} label={HOLDERS[artwork.id]?.[lang]} />)}
           </div>
         ) : (
           <p className="text-lg text-[var(--color-warm-gray)] border-t border-[var(--color-light-gray)] pt-8">{t.collections.soon}</p>
