@@ -1,6 +1,6 @@
 import { useLanguage } from '../i18n/LanguageContext';
 import { CATEGORIES } from '../lib/artworks';
-import { IMOGA_ARTWORKS, categoryFrom, query, worksIn } from '../lib/catalogue';
+import { EARLY_GROUPS, IMOGA_ARTWORKS, categoryFrom, earlyGroup, query, worksIn } from '../lib/catalogue';
 import { navigate, pathFor } from '../lib/router';
 import { BAYREUTH_ARTWORKS } from '../lib/museum';
 import WorkCard from './WorkCard';
@@ -36,9 +36,18 @@ export default function Gallery({ search }: { search: string }) {
           ))}
         </div>
 
-        <div className="work-grid">
-          {works.map((artwork) => <WorkCard key={artwork.id} artwork={artwork} search={query(active)} />)}
-        </div>
+        {active === 'early' ? EARLY_GROUPS.map((group) => (
+          <div key={group.id} className="mb-16">
+            <h2 className="text-2xl font-medium mb-6">{lang === 'tr' ? group.labelTr : group.label}</h2>
+            <div className="work-grid">
+              {works.filter(a => earlyGroup(a.id) === group).map((artwork) => <WorkCard key={artwork.id} artwork={artwork} search={query(active)} />)}
+            </div>
+          </div>
+        )) : (
+          <div className="work-grid">
+            {works.map((artwork) => <WorkCard key={artwork.id} artwork={artwork} search={query(active)} />)}
+          </div>
+        )}
 
         <p className="text-center text-xs text-[var(--color-warm-gray)] mt-8" style={{ fontFamily: 'var(--font-ui)' }}>
           {works.length} {t.gallery.count}
