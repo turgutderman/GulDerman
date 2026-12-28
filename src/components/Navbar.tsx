@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
+import { PRIVATE_ARTWORKS } from '../lib/private';
 import { Link, pathFor, type Route } from '../lib/router';
 
 export default function Navbar({ route }: { route: Route }) {
@@ -14,10 +15,12 @@ export default function Navbar({ route }: { route: Route }) {
     return () => { document.body.style.overflow = ''; };
   }, [mobileOpen]);
 
+  const privateWork = route.page === 'work' && PRIVATE_ARTWORKS.some(a => a.id === route.id);
+
   const links = [
     { to: home, label: t.nav.home, current: route.page === 'home' },
-    { to: pathFor({ page: 'works' }, lang), label: t.nav.gallery, current: route.page === 'works' || route.page === 'work' },
-    { to: pathFor({ page: 'private' }, lang), label: t.nav.collections, current: route.page === 'private' },
+    { to: pathFor({ page: 'works' }, lang), label: t.nav.gallery, current: route.page === 'works' || (route.page === 'work' && !privateWork) },
+    { to: pathFor({ page: 'private' }, lang), label: t.nav.collections, current: route.page === 'private' || privateWork },
     { to: `${home}#about`, label: t.nav.about },
     { to: `${home}#press`, label: t.nav.press },
     { to: `${home}#timeline`, label: t.nav.timeline },
