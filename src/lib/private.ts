@@ -19,8 +19,8 @@ export const PRIVATE_ARTWORKS: Artwork[] = [
   },
   {
     id: 'pc-02',
-    title: 'Untitled',
-    titleTr: 'İsimsiz',
+    title: 'Untitled-Istanbul-Balıkçılar',
+    titleTr: 'Untitled-Istanbul-Balıkçılar',
     year: 1982,
     circa: false,
     technique: 'Oil',
