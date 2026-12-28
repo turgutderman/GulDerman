@@ -60,7 +60,7 @@ export default function WorkPage({ artwork, search }: { artwork: Artwork; search
   return (
     <article className="pt-24 md:pt-32 pb-16 bg-[var(--color-ivory)] min-h-screen">
       <div className="container">
-        <Link to={isImoga ? `${back}#imoga` : fromBayreuth ? `${back}#bayreuth` : back} className="text-link">← {isPrivate ? t.collections.heading : t.work.back}</Link>
+        <Link to={isImoga ? `${back}#imoga` : fromBayreuth ? `${back}#bayreuth` : back} className="text-link">← {fromPrivate ? t.collections.heading : t.work.back}</Link>
 
         <div className="grid md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] gap-8 md:gap-14 items-center mt-6">
           <button className="work-stage" onClick={() => setZoom(true)} aria-label={t.gallery.viewLarger}>
