@@ -1,7 +1,7 @@
 // Larger copies, cut from the camera originals, for the zoom view only: id -> [width, height].
 // The files are in public/works/zoom/.
 export const ZOOM: Record<string, [number, number]> = {
-  'pc-01': [2528, 2202],
+  'bm-01': [2528, 2202],
   'gd-845': [2803, 2335],
   'gd-846': [2716, 2166],
   'gd-848': [1691, 2272],

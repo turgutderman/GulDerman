@@ -14,6 +14,7 @@ import Footer from './components/Footer';
 import { ARTWORKS } from './lib/artworks';
 import { IMOGA_ARTWORKS } from './lib/catalogue';
 import { PRIVATE_ARTWORKS } from './lib/private';
+import { BAYREUTH_ARTWORKS } from './lib/museum';
 import { workTitle } from './lib/format';
 import { navigate, parsePath, pathFor, useLocation, type Route } from './lib/router';
 
@@ -26,6 +27,7 @@ function Pages() {
   const artwork = parsed.page === 'work'
     ? ARTWORKS.find(a => a.id === parsed.id) ?? IMOGA_ARTWORKS.find(a => a.id === parsed.id)
       ?? PRIVATE_ARTWORKS.find(a => a.id === parsed.id)
+      ?? BAYREUTH_ARTWORKS.find(a => a.id === parsed.id)
     : undefined;
   // An unknown work goes to the gallery.
   const route: Route = parsed.page === 'work' && !artwork ? { page: 'works' } : parsed;

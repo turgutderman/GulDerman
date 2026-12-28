@@ -2,6 +2,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { CATEGORIES } from '../lib/artworks';
 import { IMOGA_ARTWORKS, categoryFrom, query, worksIn } from '../lib/catalogue';
 import { navigate, pathFor } from '../lib/router';
+import { BAYREUTH_ARTWORKS } from '../lib/museum';
 import WorkCard from './WorkCard';
 
 export default function Gallery({ search }: { search: string }) {
@@ -42,6 +43,14 @@ export default function Gallery({ search }: { search: string }) {
         <p className="text-center text-xs text-[var(--color-warm-gray)] mt-8" style={{ fontFamily: 'var(--font-ui)' }}>
           {works.length} {t.gallery.count}
         </p>
+
+        {/* Works held by the Bayreuth City Museum */}
+        <div id="bayreuth" className="mt-24">
+          <h2 className="text-3xl font-medium mb-8">{t.gallery.bayreuthTitle}</h2>
+          <div className="work-grid">
+            {BAYREUTH_ARTWORKS.map((artwork) => <WorkCard key={artwork.id} artwork={artwork} />)}
+          </div>
+        </div>
 
         {/* Works held by IMOGA, pictures kept on this site */}
         <div id="imoga" className="mt-24">

@@ -18,9 +18,13 @@ export default function PrivateCollections() {
           </p>
         </header>
 
-        <div className="work-grid">
-          {PRIVATE_ARTWORKS.map((artwork) => <WorkCard key={artwork.id} artwork={artwork} />)}
-        </div>
+        {PRIVATE_ARTWORKS.length ? (
+          <div className="work-grid">
+            {PRIVATE_ARTWORKS.map((artwork) => <WorkCard key={artwork.id} artwork={artwork} />)}
+          </div>
+        ) : (
+          <p className="text-lg text-[var(--color-warm-gray)] border-t border-[var(--color-light-gray)] pt-8">{t.collections.soon}</p>
+        )}
       </div>
     </section>
   );
