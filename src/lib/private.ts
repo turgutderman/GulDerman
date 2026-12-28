@@ -32,22 +32,6 @@ export const PRIVATE_ARTWORKS: Artwork[] = [
     image: '/works/pc-02.jpg',
     thumbnail: '/works/pc-02-t.jpg',
   },
-  // Preview only: title, year and owner are not yet given.
-  {
-    id: 'pc-03',
-    title: 'Untitled-Istanbul-Golden Horn',
-    titleTr: 'İsimsiz-İstanbul-Haliç',
-    year: null,
-    circa: false,
-    technique: 'Oil',
-    techniqueTr: 'Yağlıboya',
-    edition: null,
-    size: null,
-    category: 'other',
-    painting: true,
-    image: '/works/pc-03.jpg',
-    thumbnail: '/works/pc-03-t.jpg',
-  },
   {
     id: 'pc-04',
     title: 'Untitled-Balıkçılar',
@@ -69,6 +53,5 @@ export const PRIVATE_ARTWORKS: Artwork[] = [
 export const HOLDERS: Record<string, { en: string; tr: string }> = {
   'pc-01': { en: 'Süha Keymen Collection', tr: 'Süha Keymen Koleksiyonu' },
   'pc-02': { en: 'Paşabahçe General Directorate Private Collection', tr: 'Paşabahçe Genel Müdürlüğü Özel Koleksiyon' },
-  'pc-03': { en: 'Owner to be confirmed', tr: 'Koleksiyon teyit edilecek' },
   'pc-04': { en: 'İsmail Seven Collection', tr: 'İsmail Seven Koleksiyonu' },
 };

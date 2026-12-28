@@ -2372,6 +2372,51 @@ export const ARTWORKS: Artwork[] = [
   "painting": false,
   "image": "/works/gd-1097.jpg",
   "thumbnail": "/works/gd-1097-t.jpg"
+ },
+ {
+  "id": "gd-n01",
+  "titleTr": "İsimsiz-İstanbul-Haliç",
+  "title": "Untitled-Istanbul-Golden Horn",
+  "year": 1982,
+  "circa": true,
+  "techniqueTr": "Yağlıboya",
+  "technique": "Oil",
+  "edition": null,
+  "size": null,
+  "category": "istanbul",
+  "painting": true,
+  "image": "/works/gd-n01.jpg",
+  "thumbnail": "/works/gd-n01-t.jpg"
+ },
+ {
+  "id": "gd-n02",
+  "titleTr": "İsimsiz-Şadırvan",
+  "title": "Untitled-Şadırvan",
+  "year": 1975,
+  "circa": false,
+  "techniqueTr": "Yağlıboya",
+  "technique": "Oil",
+  "edition": null,
+  "size": null,
+  "category": "early",
+  "painting": true,
+  "image": "/works/gd-n02.jpg",
+  "thumbnail": "/works/gd-n02-t.jpg"
+ },
+ {
+  "id": "gd-n03",
+  "titleTr": "İsimsiz-Balıkçılar",
+  "title": "Untitled-Balıkçılar",
+  "year": null,
+  "circa": false,
+  "techniqueTr": "Yağlıboya",
+  "technique": "Oil",
+  "edition": null,
+  "size": null,
+  "category": "early",
+  "painting": true,
+  "image": "/works/gd-n03.jpg",
+  "thumbnail": "/works/gd-n03-t.jpg"
  }
 ];
 
