@@ -23,7 +23,7 @@ export const TRAVEL_GROUPS = [
 // Early Istanbul works sit in both Early Works and Istanbul.
 export const ISTANBUL_GROUPS = [
   { id: 'istanbul', label: 'Istanbul', labelTr: 'İstanbul', ids: [] as string[] },
-  { id: 'istanbul-fishermen', label: 'Fishermen', labelTr: 'Balıkçılar', ids: ['gd-883', 'gd-886', 'gd-906', 'gd-921', 'gd-1004', 'gd-1015', 'gd-1065', 'rumeli-kavaginda-balikcilar', 'uskudarda-balikcilar'] },
+  { id: 'istanbul-fishermen', label: 'Fishermen', labelTr: 'Balıkçılar', ids: ['gd-883', 'gd-886', 'gd-906', 'gd-921', 'gd-1004', 'gd-1015', 'gd-1065', 'gd-1075', 'rumeli-kavaginda-balikcilar', 'uskudarda-balikcilar'] },
   { id: 'istanbul-early', label: 'Istanbul Early Works', labelTr: 'İstanbul Erken Eserler', ids: EARLY_GROUPS.find(g => g.id === 'istanbul')!.ids },
 ];
 
