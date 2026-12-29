@@ -67,6 +67,7 @@ export const PRIVATE_ARTWORKS: Artwork[] = [
 
 // Owner names, only where the family has said to show them.
 export const HOLDERS: Record<string, { en: string; tr: string }> = {
+  'gd-1140': { en: 'Artİstanbul Feshane, IBB Collection (Istanbul Metropolitan Municipality)', tr: 'Artİstanbul Feshane İBB Koleksiyonu (İBB İstanbul Büyükşehir Belediyesi)' },
   'pc-01': { en: 'Süha Keymen Collection', tr: 'Süha Keymen Koleksiyonu' },
   'pc-02': { en: 'Paşabahçe General Directorate Private Collection', tr: 'Paşabahçe Genel Müdürlüğü Özel Koleksiyon' },
   'pc-04': { en: 'İsmail Seven Collection', tr: 'İsmail Seven Koleksiyonu' },

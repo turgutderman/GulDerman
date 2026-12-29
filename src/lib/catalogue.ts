@@ -15,7 +15,22 @@ export const EARLY_GROUPS = [
   { id: 'other', label: 'Other Early Works', labelTr: 'Diğer Erken Eserler', ids: [] as string[] },
 ];
 
-export const earlyGroup = (id: string) => EARLY_GROUPS.find(g => g.ids.includes(id)) ?? EARLY_GROUPS[EARLY_GROUPS.length - 1];
+export const TRAVEL_GROUPS = [
+  { id: 'domestic', label: 'Domestic', labelTr: 'Yurtiçi', ids: ['gd-845', 'gd-921', 'gd-934', 'gd-947', 'gd-1007', 'gd-1016', 'gd-1140', 'gd-1141', 'gd-1146', 'gd-1150', 'bozoyuge-dogru-bahar', 'harran-evleri', 'hopa-cay-bahceleri', 'karakus-cendere-koprusu', 'kekova', 'nemrut-ta-gun-dogumu', 'sumela-trabzon'] },
+  { id: 'abroad', label: 'Abroad', labelTr: 'Yurtdışı', ids: [] as string[] },
+];
+
+// Early Istanbul works sit in both Early Works and Istanbul.
+export const ISTANBUL_GROUPS = [
+  { id: 'istanbul', label: 'Istanbul', labelTr: 'İstanbul', ids: [] as string[] },
+  { id: 'istanbul-early', label: 'Istanbul Early Works', labelTr: 'İstanbul Erken Eserler', ids: EARLY_GROUPS.find(g => g.id === 'istanbul')!.ids },
+];
+
+export const GROUPS: Partial<Record<CategoryId, typeof EARLY_GROUPS>> = { early: EARLY_GROUPS, travels: TRAVEL_GROUPS, istanbul: ISTANBUL_GROUPS };
+
+// The group that lists no ids takes the rest.
+export const groupOf = (groups: typeof EARLY_GROUPS, id: string) =>
+  groups.find(g => g.ids.includes(id)) ?? groups.find(g => !g.ids.length)!;
 
 export function categoryFrom(search: string): CategoryId {
   const k = new URLSearchParams(search).get('k');
@@ -23,14 +38,24 @@ export function categoryFrom(search: string): CategoryId {
 }
 
 export function worksIn(category: CategoryId): Artwork[] {
-  if (category === 'all') return ARTWORKS;
-  if (category === 'paintings') return ARTWORKS.filter(a => a.painting);
-  const family = ARTWORKS.filter(a => a.category === category);
-  // Her 1971 Bayreuth oil and early works in private collections are also listed here.
-  if (category !== 'early') return family;
+  const all = [...ARTWORKS, ...IMOGA_ARTWORKS];
+  if (category === 'all') return all;
+  if (category === 'paintings') return all.filter(a => a.painting);
+  let works = all.filter(a => a.category === category);
+  if (category === 'early') {
+    // Her 1971 Bayreuth oil and early works in private collections are also listed here.
+    // IMOGA's later prints are not early works.
+    works = [...BAYREUTH_ARTWORKS, ...PRIVATE_ARTWORKS.filter(a => a.category === category),
+      ...works.filter(a => !IMOGA_ARTWORKS.includes(a) || (a.year ?? 0) <= 1975)];
+  }
+  if (category === 'istanbul') works = [...works, ...ARTWORKS.filter(a => ISTANBUL_GROUPS[1].ids.includes(a.id))];
   // Sorted by subsection, so previous / next follows the page.
-  const early = [...BAYREUTH_ARTWORKS, ...PRIVATE_ARTWORKS.filter(a => a.category === category), ...family];
-  return EARLY_GROUPS.flatMap(g => early.filter(a => earlyGroup(a.id) === g));
+  const groups = GROUPS[category];
+  return groups ? groups.flatMap(g => works.filter(a => groupOf(groups, a.id) === g)) : works;
 }
+
+// Works in private collections. Those also in the family list keep their gallery sections.
+export const HELD_ARTWORKS: Artwork[] = [...PRIVATE_ARTWORKS, ...ARTWORKS.filter(a => a.id === 'gd-1140')];
+export const PRIVATE_LIST: Artwork[] = [...HELD_ARTWORKS, ...IMOGA_ARTWORKS];
 
 export const query = (category: CategoryId) => (category === 'all' ? '' : `?k=${category}`);

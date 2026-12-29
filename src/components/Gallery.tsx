@@ -1,6 +1,6 @@
 import { useLanguage } from '../i18n/LanguageContext';
 import { CATEGORIES } from '../lib/artworks';
-import { EARLY_GROUPS, IMOGA_ARTWORKS, categoryFrom, earlyGroup, query, worksIn } from '../lib/catalogue';
+import { GROUPS, categoryFrom, groupOf, query, worksIn } from '../lib/catalogue';
 import { navigate, pathFor } from '../lib/router';
 import { BAYREUTH_ARTWORKS } from '../lib/museum';
 import WorkCard from './WorkCard';
@@ -36,11 +36,11 @@ export default function Gallery({ search }: { search: string }) {
           ))}
         </div>
 
-        {active === 'early' ? EARLY_GROUPS.map((group) => (
+        {GROUPS[active] ? GROUPS[active].map((group) => (
           <div key={group.id} className="mb-16">
             <h2 className="text-2xl font-medium mb-6">{lang === 'tr' ? group.labelTr : group.label}</h2>
             <div className="work-grid">
-              {works.filter(a => earlyGroup(a.id) === group).map((artwork) => <WorkCard key={artwork.id} artwork={artwork} search={query(active)} />)}
+              {works.filter(a => groupOf(GROUPS[active]!, a.id) === group).map((artwork) => <WorkCard key={artwork.id} artwork={artwork} search={query(active)} />)}
             </div>
           </div>
         )) : (
@@ -61,24 +61,6 @@ export default function Gallery({ search }: { search: string }) {
           </div>
         </div>
 
-        {/* Works held by IMOGA, pictures kept on this site */}
-        <div id="imoga" className="mt-24">
-          <h2 className="text-3xl font-medium mb-3">{t.gallery.imogaTitle}</h2>
-          <p className="text-sm text-[var(--color-warm-gray)] mb-8">
-            {t.gallery.imogaNote}{' '}
-            <a
-              href="https://www.imoga.org/en/collection/artists/gul-derman/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[var(--color-water)] underline hover:text-[var(--color-charcoal)]"
-            >
-              {t.gallery.imogaLink}
-            </a>
-          </p>
-          <div className="work-grid">
-            {IMOGA_ARTWORKS.map((artwork) => <WorkCard key={artwork.id} artwork={artwork} />)}
-          </div>
-        </div>
       </div>
     </section>
   );

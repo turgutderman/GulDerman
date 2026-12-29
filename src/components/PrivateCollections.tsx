@@ -1,5 +1,6 @@
 import { useLanguage } from '../i18n/LanguageContext';
-import { HOLDERS, PRIVATE_ARTWORKS } from '../lib/private';
+import { HELD_ARTWORKS, IMOGA_ARTWORKS } from '../lib/catalogue';
+import { HOLDERS } from '../lib/private';
 import WorkCard from './WorkCard';
 
 export default function PrivateCollections() {
@@ -18,13 +19,28 @@ export default function PrivateCollections() {
           </p>
         </header>
 
-        {PRIVATE_ARTWORKS.length ? (
+        <div className="work-grid">
+          {HELD_ARTWORKS.map((artwork) => <WorkCard key={artwork.id} artwork={artwork} search="?from=private" label={HOLDERS[artwork.id]?.[lang]} />)}
+        </div>
+
+        {/* Works held by IMOGA, pictures kept on this site */}
+        <div id="imoga" className="mt-24">
+          <h2 className="text-3xl font-medium mb-3">{lang === 'tr' ? 'İMOGA Koleksiyonu' : 'IMOGA Collection'}</h2>
+          <p className="text-sm text-[var(--color-warm-gray)] mb-8">
+            {t.gallery.imogaNote}{' '}
+            <a
+              href="https://www.imoga.org/en/collection/artists/gul-derman/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[var(--color-water)] underline hover:text-[var(--color-charcoal)]"
+            >
+              {t.gallery.imogaLink}
+            </a>
+          </p>
           <div className="work-grid">
-            {PRIVATE_ARTWORKS.map((artwork) => <WorkCard key={artwork.id} artwork={artwork} label={HOLDERS[artwork.id]?.[lang]} />)}
+            {IMOGA_ARTWORKS.map((artwork) => <WorkCard key={artwork.id} artwork={artwork} search="?from=private" />)}
           </div>
-        ) : (
-          <p className="text-lg text-[var(--color-warm-gray)] border-t border-[var(--color-light-gray)] pt-8">{t.collections.soon}</p>
-        )}
+        </div>
       </div>
     </section>
   );

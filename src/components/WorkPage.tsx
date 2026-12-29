@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { CATEGORIES, type Artwork } from '../lib/artworks';
-import { IMOGA_ARTWORKS, categoryFrom, query, worksIn } from '../lib/catalogue';
+import { IMOGA_ARTWORKS, PRIVATE_LIST, categoryFrom, query, worksIn } from '../lib/catalogue';
 import { workTitle, workYear, workTechnique } from '../lib/format';
 import { Link, navigate, pathFor } from '../lib/router';
-import { HOLDERS, PRIVATE_ARTWORKS } from '../lib/private';
+import { HOLDERS } from '../lib/private';
+import Details from './Details';
 import { BAYREUTH_ARTWORKS } from '../lib/museum';
 import Lightbox from './Lightbox';
 
@@ -14,24 +15,24 @@ export default function WorkPage({ artwork, search }: { artwork: Artwork; search
 
   // Previous / next follow the list the visitor came from.
   const isImoga = IMOGA_ARTWORKS.some(a => a.id === artwork.id);
-  const isPrivate = PRIVATE_ARTWORKS.some(a => a.id === artwork.id);
+  const isHeld = PRIVATE_LIST.some(a => a.id === artwork.id);
   const isBayreuth = BAYREUTH_ARTWORKS.some(a => a.id === artwork.id);
-  // A Bayreuth or private work opened from a filtered list keeps that list.
+  // A work opened from Private Collections, or listed nowhere else, keeps that list.
   const listed = worksIn(categoryFrom(search)).some(a => a.id === artwork.id);
   const fromBayreuth = isBayreuth && !listed;
-  const fromPrivate = isPrivate && !listed;
-  const apart = isImoga || fromPrivate || fromBayreuth;
+  const fromPrivate = isHeld && (new URLSearchParams(search).get('from') === 'private' || !listed);
+  const apart = fromPrivate || fromBayreuth;
   let category = categoryFrom(search);
   if (!apart && !worksIn(category).some(a => a.id === artwork.id)) category = 'all';
-  const list = fromPrivate ? PRIVATE_ARTWORKS : fromBayreuth ? BAYREUTH_ARTWORKS : isImoga ? IMOGA_ARTWORKS : worksIn(category);
+  const list = fromPrivate ? PRIVATE_LIST : fromBayreuth ? BAYREUTH_ARTWORKS : worksIn(category);
   const index = list.findIndex(a => a.id === artwork.id);
-  const q = apart ? '' : query(category);
+  const q = fromPrivate ? '?from=private' : fromBayreuth ? '' : query(category);
   const to = (a: Artwork) => pathFor({ page: 'work', id: a.id }, lang) + q;
   const prev = list[index - 1];
   const next = list[index + 1];
   const prevUrl = prev && to(prev);
   const nextUrl = next && to(next);
-  const back = pathFor({ page: fromPrivate ? 'private' : 'works' }, lang) + q;
+  const back = pathFor({ page: fromPrivate ? 'private' : 'works' }, lang) + (apart ? '' : q);
 
   useEffect(() => {
     if (zoom) return;
@@ -51,7 +52,7 @@ export default function WorkPage({ artwork, search }: { artwork: Artwork; search
     workTechnique(artwork, lang),
     artwork.edition && `${t.gallery.edition}: ${artwork.edition}`,
     artwork.size && `${t.gallery.size}: ${artwork.size}`,
-    isPrivate && (HOLDERS[artwork.id]?.[lang] ?? t.collections.holder),
+    isHeld && (isImoga ? (lang === 'tr' ? 'İMOGA Koleksiyonu' : 'IMOGA Collection') : HOLDERS[artwork.id]?.[lang] ?? t.collections.holder),
     isBayreuth && `${t.gallery.collectionOf}: ${t.gallery.bayreuthName}`,
   ].filter(Boolean) as string[];
   const otherTitle = lang === 'tr' ? artwork.title : artwork.titleTr;
@@ -60,7 +61,7 @@ export default function WorkPage({ artwork, search }: { artwork: Artwork; search
   return (
     <article className="pt-24 md:pt-32 pb-16 bg-[var(--color-ivory)] min-h-screen">
       <div className="container">
-        <Link to={isImoga ? `${back}#imoga` : fromBayreuth ? `${back}#bayreuth` : back} className="text-link">← {fromPrivate ? t.collections.heading : t.work.back}</Link>
+        <Link to={fromPrivate && isImoga ? `${back}#imoga` : fromBayreuth ? `${back}#bayreuth` : back} className="text-link">← {fromPrivate ? t.collections.heading : t.work.back}</Link>
 
         <div className="grid md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] gap-8 md:gap-14 items-center mt-6">
           <button className="work-stage" onClick={() => setZoom(true)} aria-label={t.gallery.viewLarger}>
@@ -82,6 +83,8 @@ export default function WorkPage({ artwork, search }: { artwork: Artwork; search
             <a className="text-link" href="mailto:info@derman.biz">{t.work.ask} →</a>
           </div>
         </div>
+
+        <Details id={artwork.id} />
 
         <nav className="flex items-center justify-between gap-4 mt-10 border-t border-[var(--color-light-gray)] pt-5">
           {prev ? <Link to={to(prev)} className="text-link" rel="prev">← {t.lightbox.previous}</Link> : <span />}
