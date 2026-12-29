@@ -55,6 +55,16 @@ export default function WorkPage({ artwork, search }: { artwork: Artwork; search
     isHeld && (isImoga ? (lang === 'tr' ? 'İMOGA Koleksiyonu' : 'IMOGA Collection') : HOLDERS[artwork.id]?.[lang] ?? t.collections.holder),
     isBayreuth && `${t.gallery.collectionOf}: ${t.gallery.bayreuthName}`,
   ].filter(Boolean) as string[];
+  // Serigraphs are numbered editions: say so, so the number shown is not read as the only copy.
+  const numbered = artwork.edition?.match(/^(\d+)\s*\/\s*(\d+)/);
+  const editionNote = artwork.technique !== 'Screenprint' || !(numbered || isImoga) ? null
+    : numbered
+      ? lang === 'tr'
+        ? `Gül Derman’ın serigrafileri numaralı baskılardır. Bu eser ${numbered[2]} kopya basılmıştır ve kopyalar farklı ellerdedir; her biri kendi numarasını taşır. Burada görülen ${numbered[1]}/${numbered[2]} numaralı kopyadır.`
+        : `Gül Derman’s serigraphs are numbered editions. This one was printed in ${numbered[2]} copies, now in different hands, each with its own number. The copy pictured here is ${numbered[1]}/${numbered[2]}.`
+      : lang === 'tr'
+        ? 'Gül Derman’ın serigrafileri numaralı baskılardır: aynı eserin başka kopyaları farklı koleksiyonlarda olabilir, her biri kendi numarasıyla.'
+        : 'Gül Derman’s serigraphs are numbered editions: other copies of this print may be in other collections, each with its own number.';
   const otherTitle = lang === 'tr' ? artwork.title : artwork.titleTr;
   const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -79,6 +89,7 @@ export default function WorkPage({ artwork, search }: { artwork: Artwork; search
                 {facts.map(f => <li key={f}>{f}</li>)}
               </ul>
             )}
+            {editionNote && <p className="text-sm text-[var(--color-warm-gray)] mb-4">{editionNote}</p>}
             {isImoga && <p className="text-sm text-[var(--color-warm-gray)] mb-4">{t.gallery.imogaNote}</p>}
             <a className="text-link" href="mailto:info@derman.biz">{t.work.ask} →</a>
           </div>

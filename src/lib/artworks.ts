@@ -1318,7 +1318,7 @@ export const ARTWORKS: Artwork[] = [
   "technique": "Oil",
   "edition": null,
   "size": null,
-  "category": "travels",
+  "category": "istanbul",
   "painting": true,
   "image": "/works/gd-921.jpg",
   "thumbnail": "/works/gd-921-t.jpg"

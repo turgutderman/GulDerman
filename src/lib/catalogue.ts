@@ -16,13 +16,14 @@ export const EARLY_GROUPS = [
 ];
 
 export const TRAVEL_GROUPS = [
-  { id: 'domestic', label: 'Domestic', labelTr: 'Yurtiçi', ids: ['gd-845', 'gd-921', 'gd-934', 'gd-947', 'gd-1007', 'gd-1016', 'gd-1140', 'gd-1141', 'gd-1146', 'gd-1150', 'bozoyuge-dogru-bahar', 'harran-evleri', 'hopa-cay-bahceleri', 'karakus-cendere-koprusu', 'kekova', 'nemrut-ta-gun-dogumu', 'sumela-trabzon'] },
+  { id: 'domestic', label: 'Domestic', labelTr: 'Yurtiçi', ids: ['gd-845', 'gd-934', 'gd-947', 'gd-1007', 'gd-1016', 'gd-1140', 'gd-1141', 'gd-1146', 'gd-1150', 'bozoyuge-dogru-bahar', 'harran-evleri', 'hopa-cay-bahceleri', 'karakus-cendere-koprusu', 'kekova', 'nemrut-ta-gun-dogumu', 'sumela-trabzon'] },
   { id: 'abroad', label: 'Abroad', labelTr: 'Yurtdışı', ids: [] as string[] },
 ];
 
 // Early Istanbul works sit in both Early Works and Istanbul.
 export const ISTANBUL_GROUPS = [
   { id: 'istanbul', label: 'Istanbul', labelTr: 'İstanbul', ids: [] as string[] },
+  { id: 'istanbul-fishermen', label: 'Fishermen', labelTr: 'Balıkçılar', ids: ['gd-921'] },
   { id: 'istanbul-early', label: 'Istanbul Early Works', labelTr: 'İstanbul Erken Eserler', ids: EARLY_GROUPS.find(g => g.id === 'istanbul')!.ids },
 ];
 
@@ -48,7 +49,7 @@ export function worksIn(category: CategoryId): Artwork[] {
     works = [...BAYREUTH_ARTWORKS, ...PRIVATE_ARTWORKS.filter(a => a.category === category),
       ...works.filter(a => !IMOGA_ARTWORKS.includes(a) || (a.year ?? 0) <= 1975)];
   }
-  if (category === 'istanbul') works = [...works, ...ARTWORKS.filter(a => ISTANBUL_GROUPS[1].ids.includes(a.id))];
+  if (category === 'istanbul') works = [...works, ...ARTWORKS.filter(a => ISTANBUL_GROUPS.find(g => g.id === 'istanbul-early')!.ids.includes(a.id))];
   // Sorted by subsection, so previous / next follows the page.
   const groups = GROUPS[category];
   return groups ? groups.flatMap(g => works.filter(a => groupOf(groups, a.id) === g)) : works;
