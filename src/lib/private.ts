@@ -63,6 +63,21 @@ export const PRIVATE_ARTWORKS: Artwork[] = [
     image: '/works/gd-n03.jpg',
     thumbnail: '/works/gd-n03-t.jpg',
   },
+  {
+    id: 'gd-n06',
+    title: 'Untitled-Harvest Time',
+    titleTr: 'İsimsiz-Hasat Zamanı',
+    year: 1975,
+    circa: false,
+    technique: 'Oil',
+    techniqueTr: 'Yağlıboya',
+    edition: null,
+    size: null,
+    category: 'early',
+    painting: true,
+    image: '/works/gd-n06.jpg',
+    thumbnail: '/works/gd-n06-t.jpg',
+  },
 ];
 
 // Owner names, only where the family has said to show them.
@@ -71,5 +86,6 @@ export const HOLDERS: Record<string, { en: string; tr: string }> = {
   'pc-01': { en: 'Süha Keymen Collection', tr: 'Süha Keymen Koleksiyonu' },
   'pc-02': { en: 'Paşabahçe General Directorate Private Collection', tr: 'Paşabahçe Genel Müdürlüğü Özel Koleksiyon' },
   'pc-04': { en: 'İsmail Seven Collection', tr: 'İsmail Seven Koleksiyonu' },
+  'gd-n06': { en: 'Ayşe Irmak Collection', tr: 'Ayşe Irmak Koleksiyonu' },
   'gd-n03': { en: 'Anadolu University Collection, Eskişehir', tr: 'Eskişehir Anadolu Üniversitesi Koleksiyonu' },
 };

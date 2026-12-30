@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { CATEGORIES, type Artwork } from '../lib/artworks';
-import { IMOGA_ARTWORKS, PRIVATE_LIST, categoryFrom, query, worksIn } from '../lib/catalogue';
+import { IMOGA_ARTWORKS, PRIVATE_LIST, PUBLIC_ARTWORKS, categoryFrom, query, worksIn } from '../lib/catalogue';
 import { workTitle, workYear, workTechnique } from '../lib/format';
 import { Link, navigate, pathFor } from '../lib/router';
 import { HOLDERS } from '../lib/private';
@@ -19,20 +19,22 @@ export default function WorkPage({ artwork, search }: { artwork: Artwork; search
   const isBayreuth = BAYREUTH_ARTWORKS.some(a => a.id === artwork.id);
   // A work opened from Private Collections, or listed nowhere else, keeps that list.
   const listed = worksIn(categoryFrom(search)).some(a => a.id === artwork.id);
-  const fromBayreuth = isBayreuth && !listed;
-  const fromPrivate = isHeld && (new URLSearchParams(search).get('from') === 'private' || !listed);
-  const apart = fromPrivate || fromBayreuth;
+  const from = new URLSearchParams(search).get('from');
+  const fromPublic = PUBLIC_ARTWORKS.some(a => a.id === artwork.id) && (from === 'public' || (isBayreuth && !listed));
+  const fromPrivate = !fromPublic && isHeld && (from === 'private' || !listed);
+  const apart = fromPrivate || fromPublic;
   let category = categoryFrom(search);
   if (!apart && !worksIn(category).some(a => a.id === artwork.id)) category = 'all';
-  const list = fromPrivate ? PRIVATE_LIST : fromBayreuth ? BAYREUTH_ARTWORKS : worksIn(category);
+  const list = fromPrivate ? PRIVATE_LIST : fromPublic ? PUBLIC_ARTWORKS : worksIn(category);
   const index = list.findIndex(a => a.id === artwork.id);
-  const q = fromPrivate ? '?from=private' : fromBayreuth ? '' : query(category);
+  const q = fromPrivate ? '?from=private' : fromPublic ? '?from=public' : query(category);
   const to = (a: Artwork) => pathFor({ page: 'work', id: a.id }, lang) + q;
   const prev = list[index - 1];
   const next = list[index + 1];
   const prevUrl = prev && to(prev);
   const nextUrl = next && to(next);
-  const back = pathFor({ page: fromPrivate ? 'private' : 'works' }, lang) + (apart ? '' : q);
+  // A work opened by its own address goes back to the overview.
+  const back = pathFor({ page: fromPrivate ? 'private' : fromPublic ? 'public' : 'works' }, lang) + (apart || !new URLSearchParams(search).has('k') ? '' : q);
 
   useEffect(() => {
     if (zoom) return;
@@ -71,7 +73,7 @@ export default function WorkPage({ artwork, search }: { artwork: Artwork; search
   return (
     <article className="pt-24 md:pt-32 pb-16 bg-[var(--color-ivory)] min-h-screen">
       <div className="container">
-        <Link to={fromPrivate && isImoga ? `${back}#imoga` : fromBayreuth ? `${back}#bayreuth` : back} className="text-link">← {fromPrivate ? t.collections.heading : t.work.back}</Link>
+        <Link to={fromPrivate && isImoga ? `${back}#imoga` : back} className="text-link">← {fromPrivate ? t.collections.heading : fromPublic ? (lang === 'tr' ? 'Kamu Koleksiyonları' : 'Public Collections') : t.work.back}</Link>
 
         <div className="grid md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] gap-8 md:gap-14 items-center mt-6">
           <button className="work-stage" onClick={() => setZoom(true)} aria-label={t.gallery.viewLarger}>

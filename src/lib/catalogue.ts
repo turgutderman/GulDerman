@@ -9,7 +9,7 @@ export const IMOGA_ARTWORKS: Artwork[] = IMOGA_WORKS.map((w) => ({
 // Subsections of the early works, in display order. Works not listed fall into the last one.
 export const EARLY_GROUPS = [
   { id: 'vendors', label: 'Street Vendors', labelTr: 'Sokak Satıcıları', ids: ['bm-01', 'gd-874', 'gd-895', 'gd-1175', 'gd-1178', 'gd-n04'] },
-  { id: 'village', label: 'Village Life Anatolia', labelTr: 'Anadolu Köy Hayatı', ids: ['gd-849', 'gd-868', 'gd-869', 'gd-873', 'gd-903', 'gd-924', 'gd-966', 'gd-990', 'gd-1005', 'gd-1033', 'gd-n02', 'gd-n05'] },
+  { id: 'village', label: 'Village Life Anatolia', labelTr: 'Anadolu Köy Hayatı', ids: ['gd-849', 'gd-868', 'gd-869', 'gd-873', 'gd-903', 'gd-924', 'gd-966', 'gd-990', 'gd-1005', 'gd-1033', 'gd-n02', 'gd-n05', 'gd-n06'] },
   { id: 'fishermen', label: 'Fishermen', labelTr: 'Balıkçılar', ids: ['gd-n03', 'gd-904', 'gd-1122'] },
   { id: 'istanbul', label: 'Istanbul', labelTr: 'İstanbul', ids: ['gd-856', 'gd-892', 'gd-916', 'gd-926'] },
   { id: 'other', label: 'Other Early Works', labelTr: 'Diğer Erken Eserler', ids: [] as string[] },
@@ -38,9 +38,16 @@ export function categoryFrom(search: string): CategoryId {
   return CATEGORIES.find(c => c.id === k)?.id ?? 'all';
 }
 
+// Works added since the site opened, newest first. Add new ids at the top.
+const NEW_IDS = ['gd-n06', 'gd-n05', 'gd-n04', 'gd-n03', 'gd-n02', 'gd-n01', 'pc-04', 'pc-02', 'pc-01', 'bm-01'];
+
 export function worksIn(category: CategoryId): Artwork[] {
   const all = [...ARTWORKS, ...IMOGA_ARTWORKS];
-  if (category === 'all') return all;
+  if (category === 'all') return [...all, ...PRIVATE_ARTWORKS, ...BAYREUTH_ARTWORKS];
+  if (category === 'new') {
+    const every = [...all, ...PRIVATE_ARTWORKS, ...BAYREUTH_ARTWORKS];
+    return NEW_IDS.flatMap(id => every.find(a => a.id === id) ?? []);
+  }
   if (category === 'paintings') return all.filter(a => a.painting);
   let works = all.filter(a => a.category === category);
   if (category === 'early') {
@@ -59,4 +66,9 @@ export function worksIn(category: CategoryId): Artwork[] {
 export const HELD_ARTWORKS: Artwork[] = [...PRIVATE_ARTWORKS, ...ARTWORKS.filter(a => a.id === 'gd-1140')];
 export const PRIVATE_LIST: Artwork[] = [...HELD_ARTWORKS, ...IMOGA_ARTWORKS];
 
-export const query = (category: CategoryId) => (category === 'all' ? '' : `?k=${category}`);
+// Works in museums and other public institutions.
+export const PUBLIC_ARTWORKS: Artwork[] = ['bm-01', 'gd-1140', 'gd-n03'].flatMap(
+  id => [...BAYREUTH_ARTWORKS, ...HELD_ARTWORKS].find(a => a.id === id) ?? []);
+
+// A bare /works is the overview of categories, so every list, "all" included, carries its name.
+export const query = (category: CategoryId) => `?k=${category}`;

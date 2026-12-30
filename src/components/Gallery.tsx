@@ -1,8 +1,6 @@
 import { useLanguage } from '../i18n/LanguageContext';
-import { CATEGORIES } from '../lib/artworks';
 import { GROUPS, categoryFrom, groupOf, query, worksIn } from '../lib/catalogue';
-import { navigate, pathFor } from '../lib/router';
-import { BAYREUTH_ARTWORKS } from '../lib/museum';
+import CategoryTabs from './CategoryTabs';
 import WorkCard from './WorkCard';
 
 export default function Gallery({ search }: { search: string }) {
@@ -23,18 +21,7 @@ export default function Gallery({ search }: { search: string }) {
           </p>
         </header>
 
-        <div className="flex flex-wrap gap-2 mb-10" role="group" aria-label={t.gallery.filters}>
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat.id}
-              aria-pressed={active === cat.id}
-              onClick={() => navigate(pathFor({ page: 'works' }, lang) + query(cat.id), { replace: true, keepScroll: true })}
-              className="filter-pill"
-            >
-              {lang === 'tr' ? cat.labelTr : cat.label}
-            </button>
-          ))}
-        </div>
+        <CategoryTabs active={active} />
 
         {GROUPS[active] ? GROUPS[active].map((group) => (
           <div key={group.id} className="mb-16">
@@ -52,14 +39,6 @@ export default function Gallery({ search }: { search: string }) {
         <p className="text-center text-xs text-[var(--color-warm-gray)] mt-8" style={{ fontFamily: 'var(--font-ui)' }}>
           {works.length} {t.gallery.count}
         </p>
-
-        {/* Works held by the Bayreuth City Museum */}
-        <div id="bayreuth" className="mt-24">
-          <h2 className="text-3xl font-medium mb-8">{t.gallery.bayreuthTitle}</h2>
-          <div className="work-grid">
-            {BAYREUTH_ARTWORKS.map((artwork) => <WorkCard key={artwork.id} artwork={artwork} />)}
-          </div>
-        </div>
 
       </div>
     </section>

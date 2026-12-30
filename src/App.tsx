@@ -6,6 +6,8 @@ import Selected from './components/Selected';
 import Gallery from './components/Gallery';
 import WorkPage from './components/WorkPage';
 import PrivateCollections from './components/PrivateCollections';
+import PublicCollections from './components/PublicCollections';
+import WorksOverview from './components/WorksOverview';
 import AboutSection from './components/AboutSection';
 import PressSection from './components/PressSection';
 import Timeline from './components/Timeline';
@@ -40,6 +42,7 @@ function Pages() {
   const title = artwork
     ? `${workTitle(artwork, lang)} | Gül Derman`
     : route.page === 'works' ? `${t.gallery.heading} | Gül Derman`
+    : route.page === 'public' ? `${lang === 'tr' ? 'Kamu Koleksiyonları' : 'Public Collections'} | Gül Derman`
     : route.page === 'private' ? `${t.collections.heading} | Gül Derman` : t.meta.title;
   const trPath = pathFor(route, 'tr');
   const enPath = pathFor(route, 'en');
@@ -57,7 +60,8 @@ function Pages() {
     <>
       <Navbar route={route} />
       <main>
-        {route.page === 'works' && <Gallery search={search} />}
+        {route.page === 'works' && (new URLSearchParams(search).has('k') ? <Gallery search={search} /> : <WorksOverview />)}
+        {route.page === 'public' && <PublicCollections />}
         {route.page === 'private' && <PrivateCollections />}
         {route.page === 'work' && artwork && <WorkPage key={lang} artwork={artwork} search={search} />}
         {route.page === 'home' && (

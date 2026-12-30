@@ -2759,6 +2759,7 @@ export const IMOGA_WORKS: ImogaWork[] = [
 
 export const CATEGORIES = [
   { id: 'all', label: 'All Works', labelTr: 'Tüm Eserler' },
+  { id: 'new', label: 'New Additions', labelTr: 'Yeni Eklenenler' },
   { id: 'paintings', label: 'Paintings', labelTr: 'Resimler' },
   { id: 'legends', label: 'Legends of Istanbul', labelTr: 'İstanbul Efsaneleri' },
   { id: 'istanbul', label: 'Istanbul', labelTr: 'İstanbul' },

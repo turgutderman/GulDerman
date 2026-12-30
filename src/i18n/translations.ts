@@ -9,7 +9,7 @@ export const translations = {
     nav: {
       collections: 'Private Collections',
       home: 'Home',
-      gallery: 'Gallery',
+      gallery: 'Works',
       about: 'About',
       timeline: 'Timeline',
       press: 'Press',
@@ -109,7 +109,7 @@ export const translations = {
     nav: {
       collections: 'Özel Koleksiyonlar',
       home: 'Ana Sayfa',
-      gallery: 'Galeri',
+      gallery: 'Eserler',
       about: 'Hakkında',
       timeline: 'Kronoloji',
       press: 'Basın',

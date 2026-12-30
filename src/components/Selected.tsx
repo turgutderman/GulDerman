@@ -27,7 +27,7 @@ export default function Selected() {
             <p className="eyebrow">{t.gallery.title}</p>
             <h2 className="display-title">{t.gallery.heading}</h2>
           </div>
-          <Link to={pathFor({ page: 'works' }, lang)} className="text-link">{t.gallery.filterAll} →</Link>
+          <Link to={pathFor({ page: 'works' }, lang) + '?k=all'} className="text-link">{t.gallery.filterAll} →</Link>
         </div>
         <div className="work-grid era-grid">
           {works.map(w => <WorkCard key={w.art.id} artwork={w.art} label={w.label} search={query(w.era)} />)}

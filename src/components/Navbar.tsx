@@ -1,7 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type CSSProperties } from 'react';
+import { TAB_COLORS } from '../lib/colors';
 import { Menu, X } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
-import { PRIVATE_ARTWORKS } from '../lib/private';
 import { Link, pathFor, type Route } from '../lib/router';
 
 export default function Navbar({ route }: { route: Route }) {
@@ -15,12 +15,9 @@ export default function Navbar({ route }: { route: Route }) {
     return () => { document.body.style.overflow = ''; };
   }, [mobileOpen]);
 
-  const privateWork = route.page === 'work' && PRIVATE_ARTWORKS.some(a => a.id === route.id);
-
   const links = [
     { to: home, label: t.nav.home, current: route.page === 'home' },
-    { to: pathFor({ page: 'works' }, lang), label: t.nav.gallery, current: route.page === 'works' || (route.page === 'work' && !privateWork) },
-    { to: pathFor({ page: 'private' }, lang), label: t.nav.collections, current: route.page === 'private' || privateWork },
+    { to: pathFor({ page: 'works' }, lang), label: t.nav.gallery, current: route.page === 'works' || route.page === 'private' || route.page === 'public' || route.page === 'work' },
     { to: `${home}#about`, label: t.nav.about },
     { to: `${home}#press`, label: t.nav.press },
     { to: `${home}#timeline`, label: t.nav.timeline },
@@ -35,8 +32,8 @@ export default function Navbar({ route }: { route: Route }) {
         </Link>
 
         <nav className="hidden lg:flex items-center gap-5 xl:gap-7">
-          {links.map((l) => (
-            <Link key={l.to} to={l.to} className="nav-link" aria-current={l.current ? 'page' : undefined}>{l.label}</Link>
+          {links.map((l, i) => (
+            <Link key={l.to} to={l.to} style={{ '--tab': TAB_COLORS[i % TAB_COLORS.length] } as CSSProperties} className="nav-link" aria-current={l.current ? 'page' : undefined}>{l.label}</Link>
           ))}
         </nav>
 
@@ -61,8 +58,8 @@ export default function Navbar({ route }: { route: Route }) {
             <X size={28} />
           </button>
           <nav className="flex flex-col gap-6">
-            {links.map((l) => (
-              <Link key={l.to} to={l.to} onClick={() => setMobileOpen(false)} className="text-2xl" style={{ fontFamily: 'var(--font-display)' }}>
+            {links.map((l, i) => (
+              <Link key={l.to} to={l.to} onClick={() => setMobileOpen(false)} className="text-2xl" style={{ fontFamily: 'var(--font-display)', color: TAB_COLORS[i % TAB_COLORS.length] }}>
                 {l.label}
               </Link>
             ))}

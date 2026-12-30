@@ -2,6 +2,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { HELD_ARTWORKS, IMOGA_ARTWORKS } from '../lib/catalogue';
 import { HOLDERS } from '../lib/private';
 import WorkCard from './WorkCard';
+import CategoryTabs from './CategoryTabs';
 
 export default function PrivateCollections() {
   const { lang, t } = useLanguage();
@@ -18,6 +19,8 @@ export default function PrivateCollections() {
             {t.collections.subtitle}
           </p>
         </header>
+
+        <CategoryTabs active="private" />
 
         <div className="work-grid">
           {HELD_ARTWORKS.map((artwork) => <WorkCard key={artwork.id} artwork={artwork} search="?from=private" label={HOLDERS[artwork.id]?.[lang]} />)}
