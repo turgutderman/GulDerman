@@ -6,6 +6,7 @@ import { workTitle, workYear, workTechnique } from '../lib/format';
 import { Link, navigate, pathFor } from '../lib/router';
 import { HOLDERS } from '../lib/private';
 import Details from './Details';
+import Social from './Social';
 import { BAYREUTH_ARTWORKS } from '../lib/museum';
 import Lightbox from './Lightbox';
 
@@ -40,6 +41,8 @@ export default function WorkPage({ artwork, search }: { artwork: Artwork; search
     if (zoom) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.altKey || e.metaKey || e.ctrlKey) return;
+      // Arrow keys in the comment form move the cursor, not the page.
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       if (e.key === 'ArrowLeft' && prevUrl) navigate(prevUrl, { replace: true });
       if (e.key === 'ArrowRight' && nextUrl) navigate(nextUrl, { replace: true });
     };
@@ -98,6 +101,8 @@ export default function WorkPage({ artwork, search }: { artwork: Artwork; search
         </div>
 
         <Details id={artwork.id} />
+
+        <Social key={artwork.id} work={artwork.id} title={workTitle(artwork, lang)} />
 
         <nav className="flex items-center justify-between gap-4 mt-10 border-t border-[var(--color-light-gray)] pt-5">
           {prev ? <Link to={to(prev)} className="text-link" rel="prev">← {t.lightbox.previous}</Link> : <span />}

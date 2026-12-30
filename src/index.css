@@ -136,3 +136,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-brass); o
 .detail-dialog { margin: auto; max-width: min(92vw, 40rem); padding: 1rem; background: var(--color-ivory); border: 0; }
 .detail-dialog::backdrop { background: rgb(0 0 0 / .75); }
 .detail-dialog img { display: block; max-width: 100%; max-height: 75vh; margin: 0 auto; }
+
+/* Hearts and comments on a work page. */
+.heart { display: inline-flex; align-items: center; gap: .5rem; font: 600 .875rem var(--font-ui); color: #9C3D2E; border: 1px solid currentColor; border-radius: 999px; padding: .45rem 1rem; cursor: pointer; }
+.heart:disabled { cursor: default; }
+.social label { display: block; font: 600 .75rem var(--font-ui); margin-bottom: .75rem; }
+.social input, .social textarea { display: block; width: 100%; margin-top: .25rem; font: 1rem var(--font-body); background: var(--color-white); border: 1px solid var(--color-light-gray); border-radius: 4px; padding: .55rem .7rem; }
+.social .trap { position: absolute; left: -9999px; width: 1px; }
+.social button[type="submit"] { cursor: pointer; }
