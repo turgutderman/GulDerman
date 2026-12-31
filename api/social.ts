@@ -5,7 +5,10 @@ import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 const URL_ = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
 const ALERT_TO = 'info@derman.biz';
-const SCOPE = process.env.VERCEL_ENV === 'production' ? 'live' : 'preview'; // test comments never reach the live site
+// The database may be shared with another site, so every key starts with gul-derman.
+// Test comments never reach the live site.
+const LIVE = process.env.VERCEL_ENV === 'production';
+const SCOPE = `gul-derman:${LIVE ? 'live' : 'preview'}`;
 
 interface Comment { id: string; name: string; message: string; at: string }
 
@@ -39,7 +42,7 @@ const comments = async (work: string) =>
 async function alert(req: Request, work: string, title: string, comment: Comment) {
   const key = process.env.RESEND_API_KEY;
   if (!key) return;
-  const origin = SCOPE === 'live' ? 'https://www.gulderman.org' : new URL(req.url, `https://${req.headers.get('host')}`).origin;
+  const origin = LIVE ? 'https://www.gulderman.org' : new URL(req.url, `https://${req.headers.get('host')}`).origin;
   const remove = `${origin}/api/social?work=${work}&delete=${comment.id}&token=${sign(work, comment.id)}`;
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
