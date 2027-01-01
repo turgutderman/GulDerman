@@ -19,6 +19,7 @@ export const DETAILS: Record<string, Detail[]> = {
       credit: 'Gül Derman Estate',
       date: '01/01/2027',
     }],
+  }],
   'gd-n14': [{
     date: '01/01/2027',
     source: 'Gül Derman Estate',
