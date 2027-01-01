@@ -5,6 +5,7 @@ import { IMOGA_ARTWORKS, PRIVATE_LIST, PUBLIC_ARTWORKS, categoryFrom, query, sea
 import { workTitle, workYear, workTechnique } from '../lib/format';
 import { Link, navigate, pathFor } from '../lib/router';
 import { AWARDS, HOLDERS, OTHER_VERSION, OWNER_UNKNOWN, PHOTO_NOTES } from '../lib/private';
+import { sizeText } from '../lib/sizes';
 import Details from './Details';
 import Social from './Social';
 import Ribbon from './Ribbon';
@@ -57,11 +58,12 @@ export default function WorkPage({ artwork, search }: { artwork: Artwork; search
 
   const cat = CATEGORIES.find(c => c.id === artwork.category);
   const eyebrow = fromPrivate ? t.collections.heading : isBayreuth ? t.gallery.bayreuthName : cat && (lang === 'tr' ? cat.labelTr : cat.label);
+  const size = sizeText(artwork.id, lang);
   const facts = [
     workYear(artwork, lang),
     workTechnique(artwork, lang),
     artwork.edition && `${t.gallery.edition}: ${artwork.edition}`,
-    artwork.size && `${t.gallery.size}: ${artwork.size}`,
+    size && `${t.gallery.size}: ${size}`,
     (isHeld || HOLDERS[artwork.id]) && (isImoga ? (lang === 'tr' ? 'İMOGA Koleksiyonu' : 'IMOGA Collection') : HOLDERS[artwork.id]?.[lang] ?? t.collections.holder),
     OWNER_UNKNOWN.includes(artwork.id) && (lang === 'tr' ? 'Koleksiyon: bilinmiyor' : 'Collection: unknown'),
     isBayreuth && `${t.gallery.collectionOf}: ${t.gallery.bayreuthName}`,
