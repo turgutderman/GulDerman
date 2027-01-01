@@ -2465,6 +2465,21 @@ export const ARTWORKS: Artwork[] = [
   "painting": true,
   "image": "/works/gd-n09.jpg",
   "thumbnail": "/works/gd-n09-t.jpg"
+ },
+ {
+  "id": "gd-n10",
+  "titleTr": "İsimsiz-İstanbul / Balıkçılar",
+  "title": "Untitled-Istanbul / Balıkçılar",
+  "year": 1977,
+  "circa": false,
+  "techniqueTr": "Akrilik",
+  "technique": "Acrylic",
+  "edition": null,
+  "size": null,
+  "category": "early",
+  "painting": true,
+  "image": "/works/gd-n10.jpg",
+  "thumbnail": "/works/gd-n10-t.jpg"
  }
 ];
 

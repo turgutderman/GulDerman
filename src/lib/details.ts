@@ -5,6 +5,21 @@ export interface DetailPhoto { src: string; thumb: string; caption: Text; credit
 export interface Detail { date: string; source: string; note: Text; photos?: DetailPhoto[] }
 
 export const DETAILS: Record<string, Detail[]> = {
+  'gd-n10': [{
+    date: '01/01/2027',
+    source: 'Gül Derman Estate',
+    note: {
+      tr: 'Eserin arkasındaki el yazısı not: “Akrilik 1977, Sanatçı kol.”',
+      en: 'The handwritten note on the back reads: “Akrilik 1977, Sanatçı kol.” (Acrylic 1977, Artist’s Collection).',
+    },
+    photos: [{
+      src: '/details/gd-n10-back.jpg',
+      thumb: '/details/gd-n10-back-t.jpg',
+      caption: { tr: 'Eserin arkasındaki not', en: 'Note on the back of the work' },
+      credit: 'Gül Derman Estate',
+      date: '01/01/2027',
+    }],
+  }],
   'gd-n08': [{
     date: '01/01/2027',
     source: 'Gül Derman Estate',

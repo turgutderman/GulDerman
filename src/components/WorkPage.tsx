@@ -62,7 +62,7 @@ export default function WorkPage({ artwork, search }: { artwork: Artwork; search
     workTechnique(artwork, lang),
     artwork.edition && `${t.gallery.edition}: ${artwork.edition}`,
     artwork.size && `${t.gallery.size}: ${artwork.size}`,
-    isHeld && (isImoga ? (lang === 'tr' ? 'İMOGA Koleksiyonu' : 'IMOGA Collection') : HOLDERS[artwork.id]?.[lang] ?? t.collections.holder),
+    (isHeld || HOLDERS[artwork.id]) && (isImoga ? (lang === 'tr' ? 'İMOGA Koleksiyonu' : 'IMOGA Collection') : HOLDERS[artwork.id]?.[lang] ?? t.collections.holder),
     OWNER_UNKNOWN.includes(artwork.id) && (lang === 'tr' ? 'Koleksiyon: bilinmiyor' : 'Collection: unknown'),
     isBayreuth && `${t.gallery.collectionOf}: ${t.gallery.bayreuthName}`,
   ].filter(Boolean) as string[];

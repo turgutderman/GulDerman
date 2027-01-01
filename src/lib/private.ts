@@ -109,6 +109,7 @@ export const HOLDERS: Record<string, { en: string; tr: string }> = {
   'pc-01': { en: 'Süha Keymen Collection', tr: 'Süha Keymen Koleksiyonu' },
   'pc-02': { en: 'Paşabahçe General Directorate Private Collection', tr: 'Paşabahçe Genel Müdürlüğü Özel Koleksiyon' },
   'pc-04': { en: 'İsmail Seven Collection', tr: 'İsmail Seven Koleksiyonu' },
+  'gd-n10': { en: 'Artist’s Collection', tr: 'Sanatçı Koleksiyonu' },
   'gd-n08': { en: 'Gönül Cerrahoğlu Private Collection', tr: 'Gönül Cerrahoğlu Özel Koleksiyonu' },
   'gd-n06': { en: 'Ayşe Irmak Collection', tr: 'Ayşe Irmak Koleksiyonu' },
   'gd-n03': { en: 'Anadolu University Collection, Eskişehir', tr: 'Eskişehir Anadolu Üniversitesi Koleksiyonu' },
