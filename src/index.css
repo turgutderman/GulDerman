@@ -144,3 +144,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-brass); o
 .social input, .social textarea { display: block; width: 100%; margin-top: .25rem; font: 1rem var(--font-body); background: var(--color-white); border: 1px solid var(--color-light-gray); border-radius: 4px; padding: .55rem .7rem; }
 .social .trap { position: absolute; left: -9999px; width: 1px; }
 .social button[type="submit"] { cursor: pointer; }
+
+/* Search and the two main tabs under Works. */
+.search { display: block; width: 100%; max-width: 32rem; margin-bottom: 1.25rem; font: 1rem var(--font-ui); background: var(--color-white); border: 1px solid var(--color-light-gray); border-radius: 999px; padding: .65rem 1.1rem; }
+.search:focus { outline: 2px solid var(--color-water); outline-offset: 1px; }
+.main-tabs { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; border-bottom: 2px solid var(--color-light-gray); margin-bottom: 1rem; }
+.main-tab { font: 600 1.25rem var(--font-display); color: var(--color-warm-gray); padding: .4rem 0; margin-bottom: -2px; border-bottom: 3px solid transparent; }
+.main-tab[aria-current="true"] { color: var(--color-charcoal); border-bottom-color: var(--color-brass); }

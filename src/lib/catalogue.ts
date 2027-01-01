@@ -1,5 +1,5 @@
 import { BAYREUTH_ARTWORKS } from './museum';
-import { PRIVATE_ARTWORKS } from './private';
+import { HOLDERS, PRIVATE_ARTWORKS } from './private';
 import { ARTWORKS, CATEGORIES, IMOGA_WORKS, type Artwork, type CategoryId } from './artworks';
 
 export const IMOGA_ARTWORKS: Artwork[] = IMOGA_WORKS.map((w) => ({
@@ -41,12 +41,45 @@ export function categoryFrom(search: string): CategoryId {
 // Works added since the site opened, newest first. Add new ids at the top.
 const NEW_IDS = ['gd-n06', 'gd-n05', 'gd-n04', 'gd-n03', 'gd-n02', 'gd-n01', 'pc-04', 'pc-02', 'pc-01', 'bm-01'];
 
+// The two main ways into the works: how they were made, and when or what they show.
+export const TECHNIQUE_IDS: CategoryId[] = ['oil', 'serigraphy', 'lithography', 'sketches', 'other-technique', 'unrecorded'];
+export const SUBJECT_IDS: CategoryId[] = ['early', 'legends', 'istanbul', 'hammam', 'travels', 'other'];
+export const ERA_IDS: CategoryId[] = ['y1970', 'y1980', 'y1990'];
+
+function techniqueOf(a: Artwork): CategoryId {
+  if (a.category === 'sketches') return 'sketches';
+  if (a.technique === 'Oil' || a.technique === 'Acrylic') return 'oil';
+  if (a.technique === 'Screenprint') return 'serigraphy';
+  if (a.technique === 'Lithograph') return 'lithography';
+  return a.technique ? 'other-technique' : 'unrecorded';
+}
+
+// Search ignores capitals and Turkish marks: "uskudar" finds "Üsküdar".
+const fold = (s: string) => s.replace(/[ıİ]/g, 'i').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
+export function searchWorks(q: string): Artwork[] {
+  const terms = fold(q).split(/\s+/).filter(Boolean);
+  if (!terms.length) return [];
+  return worksIn('all').filter(a => {
+    const labels = [a.category, techniqueOf(a)].flatMap(id => CATEGORIES.filter(c => c.id === id).flatMap(c => [c.label, c.labelTr]));
+    const holder = HOLDERS[a.id];
+    const text = fold([a.title, a.titleTr, a.year, a.technique, a.techniqueTr, ...labels, holder?.en, holder?.tr,
+      IMOGA_ARTWORKS.includes(a) ? 'IMOGA' : '', BAYREUTH_ARTWORKS.includes(a) ? 'Bayreuth' : ''].join(' '));
+    return terms.every(t => text.includes(t));
+  });
+}
+
 export function worksIn(category: CategoryId): Artwork[] {
   const all = [...ARTWORKS, ...IMOGA_ARTWORKS];
   if (category === 'all') return [...all, ...PRIVATE_ARTWORKS, ...BAYREUTH_ARTWORKS];
   if (category === 'new') {
     const every = [...all, ...PRIVATE_ARTWORKS, ...BAYREUTH_ARTWORKS];
     return NEW_IDS.flatMap(id => every.find(a => a.id === id) ?? []);
+  }
+  if (TECHNIQUE_IDS.includes(category)) return worksIn('all').filter(a => techniqueOf(a) === category);
+  if (ERA_IDS.includes(category)) {
+    const from = Number(category.slice(1));
+    return worksIn('all').filter(a => a.year !== null && a.year >= (from === 1970 ? 1969 : from) && a.year < from + 10);
   }
   if (category === 'paintings') return all.filter(a => a.painting);
   let works = all.filter(a => a.category === category);

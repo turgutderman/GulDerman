@@ -1,15 +1,35 @@
+import type { CSSProperties } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
-import { GROUPS, categoryFrom, groupOf, query, worksIn } from '../lib/catalogue';
-import CategoryTabs from './CategoryTabs';
+import type { CategoryId } from '../lib/artworks';
+import { GROUPS, categoryFrom, groupOf, query, searchWorks, worksIn } from '../lib/catalogue';
+import { Link } from '../lib/router';
+import CategoryTabs, { useTabs, type Main } from './CategoryTabs';
 import WorkCard from './WorkCard';
 
+// One page for all of Works: the front (one example per category), a list, or search results.
 export default function Gallery({ search }: { search: string }) {
   const { lang, t } = useLanguage();
-  const active = categoryFrom(search);
-  const works = worksIn(active);
+  const tabs = useTabs();
+  const params = new URLSearchParams(search);
+  const term = params.get('q')?.trim() ?? '';
+  const front = !term && !params.has('k');
+  const main: Main = params.get('by') === 'subject' ? 'subject' : 'technique';
+  const active = term || front ? '' : categoryFrom(search);
+  const works = term ? searchWorks(term) : front ? [] : worksIn(active as CategoryId);
+  const cardQuery = term ? `?q=${encodeURIComponent(term)}` : query(active as CategoryId);
+  const groups = active ? GROUPS[active as CategoryId] : undefined;
+
+  const used = new Set<string>();
+  const overview = !front ? [] : (main === 'technique' ? tabs.technique : [...tabs.subject, ...tabs.era]).flatMap(tab => {
+    const list = worksIn(tab.id as CategoryId);
+    const example = list.find(a => !used.has(a.id)) ?? list[0];
+    if (!example) return [];
+    used.add(example.id);
+    return [{ ...tab, example }];
+  });
 
   return (
-    <section id="gallery" className="pt-28 md:pt-36 pb-20 bg-[var(--color-cream)]">
+    <section id="gallery" className="pt-28 md:pt-36 pb-20 bg-[var(--color-cream)] min-h-screen">
       <div className="container">
         <header className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
           <div>
@@ -21,25 +41,35 @@ export default function Gallery({ search }: { search: string }) {
           </p>
         </header>
 
-        <CategoryTabs active={active} />
+        <CategoryTabs active={active} main={front ? main : undefined} rows={!front} />
 
-        {GROUPS[active] ? GROUPS[active].map((group) => (
+        {front ? (
+          <div className="overview-grid">
+            {overview.map(card => (
+              <Link key={card.id} to={card.to} className="overview-card" style={{ '--tab': card.color } as CSSProperties}>
+                <img src={card.example.thumbnail} alt="" loading="lazy" />
+                <span>{card.label} <b aria-hidden="true">→</b></span>
+              </Link>
+            ))}
+          </div>
+        ) : groups ? groups.map((group) => (
           <div key={group.id} className="mb-16">
             <h2 className="text-2xl font-medium mb-6">{lang === 'tr' ? group.labelTr : group.label}</h2>
             <div className="work-grid">
-              {works.filter(a => groupOf(GROUPS[active]!, a.id) === group).map((artwork) => <WorkCard key={artwork.id} artwork={artwork} search={query(active)} />)}
+              {works.filter(a => groupOf(groups, a.id) === group).map((artwork) => <WorkCard key={artwork.id} artwork={artwork} search={cardQuery} />)}
             </div>
           </div>
         )) : (
           <div className="work-grid">
-            {works.map((artwork) => <WorkCard key={artwork.id} artwork={artwork} search={query(active)} />)}
+            {works.map((artwork) => <WorkCard key={artwork.id} artwork={artwork} search={cardQuery} />)}
           </div>
         )}
 
-        <p className="text-center text-xs text-[var(--color-warm-gray)] mt-8" style={{ fontFamily: 'var(--font-ui)' }}>
-          {works.length} {t.gallery.count}
-        </p>
-
+        {!front && (
+          <p role="status" className="text-center text-xs text-[var(--color-warm-gray)] mt-8" style={{ fontFamily: 'var(--font-ui)' }}>
+            {works.length} {t.gallery.count}
+          </p>
+        )}
       </div>
     </section>
   );

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { CATEGORIES, type Artwork } from '../lib/artworks';
-import { IMOGA_ARTWORKS, PRIVATE_LIST, PUBLIC_ARTWORKS, categoryFrom, query, worksIn } from '../lib/catalogue';
+import { IMOGA_ARTWORKS, PRIVATE_LIST, PUBLIC_ARTWORKS, categoryFrom, query, searchWorks, worksIn } from '../lib/catalogue';
 import { workTitle, workYear, workTechnique } from '../lib/format';
 import { Link, navigate, pathFor } from '../lib/router';
 import { HOLDERS } from '../lib/private';
@@ -24,18 +24,22 @@ export default function WorkPage({ artwork, search }: { artwork: Artwork; search
   const fromPublic = PUBLIC_ARTWORKS.some(a => a.id === artwork.id) && (from === 'public' || (isBayreuth && !listed));
   const fromPrivate = !fromPublic && isHeld && (from === 'private' || !listed);
   const apart = fromPrivate || fromPublic;
+  // A work opened from search results keeps those results.
+  const term = new URLSearchParams(search).get('q') ?? '';
+  const found = apart || !term ? [] : searchWorks(term);
+  const fromSearch = found.some(a => a.id === artwork.id);
   let category = categoryFrom(search);
   if (!apart && !worksIn(category).some(a => a.id === artwork.id)) category = 'all';
-  const list = fromPrivate ? PRIVATE_LIST : fromPublic ? PUBLIC_ARTWORKS : worksIn(category);
+  const list = fromPrivate ? PRIVATE_LIST : fromPublic ? PUBLIC_ARTWORKS : fromSearch ? found : worksIn(category);
   const index = list.findIndex(a => a.id === artwork.id);
-  const q = fromPrivate ? '?from=private' : fromPublic ? '?from=public' : query(category);
+  const q = fromPrivate ? '?from=private' : fromPublic ? '?from=public' : fromSearch ? `?q=${encodeURIComponent(term)}` : query(category);
   const to = (a: Artwork) => pathFor({ page: 'work', id: a.id }, lang) + q;
   const prev = list[index - 1];
   const next = list[index + 1];
   const prevUrl = prev && to(prev);
   const nextUrl = next && to(next);
   // A work opened by its own address goes back to the overview.
-  const back = pathFor({ page: fromPrivate ? 'private' : fromPublic ? 'public' : 'works' }, lang) + (apart || !new URLSearchParams(search).has('k') ? '' : q);
+  const back = pathFor({ page: fromPrivate ? 'private' : fromPublic ? 'public' : 'works' }, lang) + (apart || !(fromSearch || new URLSearchParams(search).has('k')) ? '' : q);
 
   useEffect(() => {
     if (zoom) return;

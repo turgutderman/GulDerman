@@ -7,7 +7,6 @@ import Gallery from './components/Gallery';
 import WorkPage from './components/WorkPage';
 import PrivateCollections from './components/PrivateCollections';
 import PublicCollections from './components/PublicCollections';
-import WorksOverview from './components/WorksOverview';
 import AboutSection from './components/AboutSection';
 import PressSection from './components/PressSection';
 import Timeline from './components/Timeline';
@@ -60,7 +59,7 @@ function Pages() {
     <>
       <Navbar route={route} />
       <main>
-        {route.page === 'works' && (new URLSearchParams(search).has('k') ? <Gallery search={search} /> : <WorksOverview />)}
+        {route.page === 'works' && <Gallery search={search} />}
         {route.page === 'public' && <PublicCollections />}
         {route.page === 'private' && <PrivateCollections />}
         {route.page === 'work' && artwork && <WorkPage key={lang} artwork={artwork} search={search} />}

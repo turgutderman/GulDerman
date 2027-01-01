@@ -1,6 +1,6 @@
 import { useState, useEffect, type CSSProperties } from 'react';
 import { TAB_COLORS } from '../lib/colors';
-import { Menu, X } from 'lucide-react';
+import { Menu, Search, X } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { Link, pathFor, type Route } from '../lib/router';
 
@@ -38,6 +38,9 @@ export default function Navbar({ route }: { route: Route }) {
         </nav>
 
         <div className="flex items-center gap-4">
+          <Link to={`${pathFor({ page: 'works' }, lang)}?q=`} className="p-1" aria-label={lang === 'tr' ? 'Ara' : 'Search'} onClick={() => setMobileOpen(false)}>
+            <Search size={20} />
+          </Link>
           <button
             onClick={() => setLang(lang === 'en' ? 'tr' : 'en')}
             aria-label={lang === 'en' ? 'Türkçe' : 'English'}

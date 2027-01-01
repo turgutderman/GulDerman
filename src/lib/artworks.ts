@@ -2767,7 +2767,15 @@ export const CATEGORIES = [
   { id: 'travels', label: 'Travels', labelTr: 'Seyahatler' },
   { id: 'early', label: 'Early Works', labelTr: 'Erken Dönem' },
   { id: 'other', label: 'Other Works', labelTr: 'Diğer Eserler' },
-  { id: 'sketches', label: 'Sketches', labelTr: 'Eskizler' }
+  { id: 'sketches', label: 'Sketches', labelTr: 'Eskizler' },
+  { id: 'oil', label: 'Oil-Acrylic', labelTr: 'Yağlıboya-Akrilik' },
+  { id: 'serigraphy', label: 'Serigraphy', labelTr: 'Serigrafi' },
+  { id: 'lithography', label: 'Lithography', labelTr: 'Litografi' },
+  { id: 'other-technique', label: 'Other Techniques', labelTr: 'Diğer Teknikler' },
+  { id: 'unrecorded', label: 'Not Recorded', labelTr: 'Belirtilmemiş' },
+  { id: 'y1970', label: '1969–1979', labelTr: '1969–1979' },
+  { id: 'y1980', label: '1980s', labelTr: '1980’ler' },
+  { id: 'y1990', label: '1990s', labelTr: '1990’lar' }
 ] as const;
 
 export type CategoryId = typeof CATEGORIES[number]['id'];
