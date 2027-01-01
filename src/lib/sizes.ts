@@ -1,6 +1,7 @@
 // Sizes in cm, width × height, from the collection sheet. firm: measured or confirmed; the rest are estimates.
 // "≥" marks a side cut off in the photo, so only a lower limit is known.
 export const SIZES: Record<string, { cm: string; firm?: boolean }> = {
+  'gd-n13': { cm: '40 × 60', firm: true }, // printed on the postcard
   'gd-1001': { cm: '54 × ≥56' },
   'gd-1003': { cm: '61 × 48' },
   'gd-1004': { cm: '65 × 52', firm: true },

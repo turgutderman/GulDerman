@@ -5,6 +5,21 @@ export interface DetailPhoto { src: string; thumb: string; caption: Text; credit
 export interface Detail { date: string; source: string; note: Text; photos?: DetailPhoto[] }
 
 export const DETAILS: Record<string, Detail[]> = {
+  'gd-n13': [{
+    date: '01/01/2027',
+    source: 'Gül Derman Estate',
+    note: {
+      tr: 'Eser, basılı bir kartpostaldan. Kartpostalın yazısı: “GÜL DERMAN · Salzburg, 1980, duralit-yağlıboya, 40x60”.',
+      en: 'Reproduced from a printed postcard. Its caption reads: “GÜL DERMAN · Salzburg, 1980, duralit-yağlıboya, 40x60” (oil on hardboard).',
+    },
+    photos: [{
+      src: '/details/gd-n13-postcard.jpg',
+      thumb: '/details/gd-n13-postcard-t.jpg',
+      caption: { tr: 'Kartpostal', en: 'The postcard' },
+      credit: 'Gül Derman Estate',
+      date: '01/01/2027',
+    }],
+  }],
   'gd-n11': [{
     date: '01/01/2027',
     source: 'Gül Derman Estate',

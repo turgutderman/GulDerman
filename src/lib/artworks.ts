@@ -1265,6 +1265,21 @@ export const ARTWORKS: Artwork[] = [
   "thumbnail": "/works/gd-1074-t.jpg"
  },
  {
+  "id": "gd-n13",
+  "titleTr": "Salzburg",
+  "title": "Salzburg",
+  "year": 1980,
+  "circa": false,
+  "techniqueTr": "Duralit üzerine yağlıboya",
+  "technique": "Oil on hardboard (duralit)",
+  "edition": null,
+  "size": null,
+  "category": "travels",
+  "painting": true,
+  "image": "/works/gd-n13.jpg",
+  "thumbnail": "/works/gd-n13-t.jpg"
+ },
+ {
   "id": "gd-934",
   "titleTr": "Bozhöyüğe Doğru Bahar",
   "title": "Spring Toward Bozöyük",
