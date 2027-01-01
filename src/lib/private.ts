@@ -96,7 +96,7 @@ export const PRIVATE_ARTWORKS: Artwork[] = [
 ];
 
 // Works whose owner is not known: the page says so.
-export const OWNER_UNKNOWN = ['gd-n07'];
+export const OWNER_UNKNOWN = ['gd-n07', 'gd-n09'];
 
 // Prizes won by a particular work. A work added here gets the ribbon and joins Awarded Works.
 export const AWARDS: Record<string, { en: string; tr: string }> = {

@@ -2449,6 +2449,22 @@ export const ARTWORKS: Artwork[] = [
   "painting": true,
   "image": "/works/gd-n07.jpg",
   "thumbnail": "/works/gd-n07-t.jpg"
+ },
+ {
+  "id": "gd-n09",
+  "titleTr": "İsimsiz-Hasat Zamanı / Ayçiçekleri",
+  "title": "Untitled-Harvest Time / Sunflowers",
+  "year": 1969,
+  "yearTo": 1977,
+  "circa": true,
+  "techniqueTr": "Yağlıboya",
+  "technique": "Oil",
+  "edition": null,
+  "size": null,
+  "category": "early",
+  "painting": true,
+  "image": "/works/gd-n09.jpg",
+  "thumbnail": "/works/gd-n09-t.jpg"
  }
 ];
 
