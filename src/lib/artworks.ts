@@ -2432,6 +2432,21 @@ export const ARTWORKS: Artwork[] = [
   "painting": true,
   "image": "/works/gd-n05.jpg",
   "thumbnail": "/works/gd-n05-t.jpg"
+ },
+ {
+  "id": "gd-n07",
+  "titleTr": "İsimsiz-Hasat Zamanı",
+  "title": "Untitled-Harvest Time",
+  "year": null,
+  "circa": false,
+  "techniqueTr": null,
+  "technique": null,
+  "edition": null,
+  "size": null,
+  "category": "early",
+  "painting": true,
+  "image": "/works/gd-n07.jpg",
+  "thumbnail": "/works/gd-n07-t.jpg"
  }
 ];
 
