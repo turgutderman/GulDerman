@@ -120,7 +120,7 @@ export const PHOTO_NOTES: Record<string, { en: string; tr: string }> = {
 export const OTHER_VERSION: Record<string, string> = { 'gd-n10': 'gd-n12', 'gd-n12': 'gd-n10' };
 
 // Works whose owner is not known: the page says so.
-export const OWNER_UNKNOWN = ['gd-n07', 'gd-n09', 'gd-n13'];
+export const OWNER_UNKNOWN = ['gd-n07', 'gd-n09', 'gd-n13', 'gd-n14'];
 
 // Prizes won by a particular work. A work added here gets the ribbon and joins Awarded Works.
 export const AWARDS: Record<string, { en: string; tr: string }> = {

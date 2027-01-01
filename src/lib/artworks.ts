@@ -1280,6 +1280,21 @@ export const ARTWORKS: Artwork[] = [
   "thumbnail": "/works/gd-n13-t.jpg"
  },
  {
+  "id": "gd-n14",
+  "titleTr": "Martılar",
+  "title": "Seagulls",
+  "year": 1980,
+  "circa": false,
+  "techniqueTr": "Tuval üzerine yağlıboya",
+  "technique": "Oil on canvas",
+  "edition": null,
+  "size": null,
+  "category": "other",
+  "painting": true,
+  "image": "/works/gd-n14.jpg",
+  "thumbnail": "/works/gd-n14-t.jpg"
+ },
+ {
   "id": "gd-934",
   "titleTr": "Bozhöyüğe Doğru Bahar",
   "title": "Spring Toward Bozöyük",

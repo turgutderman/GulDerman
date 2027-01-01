@@ -43,7 +43,7 @@ export function categoryFrom(search: string): CategoryId {
 }
 
 // Works added since the site opened, newest first. Add new ids at the top.
-const NEW_IDS = ['gd-n13', 'gd-n12', 'gd-n11', 'gd-n10', 'gd-n09', 'gd-n08', 'gd-n07', 'gd-n06', 'gd-n05', 'gd-n04', 'gd-n03', 'gd-n02', 'gd-n01', 'pc-04', 'pc-02', 'pc-01', 'bm-01'];
+const NEW_IDS = ['gd-n14', 'gd-n13', 'gd-n12', 'gd-n11', 'gd-n10', 'gd-n09', 'gd-n08', 'gd-n07', 'gd-n06', 'gd-n05', 'gd-n04', 'gd-n03', 'gd-n02', 'gd-n01', 'pc-04', 'pc-02', 'pc-01', 'bm-01'];
 
 // The two main ways into the works: how they were made, and when or what they show.
 export const TECHNIQUE_IDS: CategoryId[] = ['oil', 'serigraphy', 'lithography', 'sketches', 'other-technique', 'unrecorded'];

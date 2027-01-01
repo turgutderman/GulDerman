@@ -15,6 +15,7 @@ export const DIMS: Record<string, [number, number]> = {
   "/works/gd-n10-t.jpg": [448, 560],
   "/works/gd-n11-t.jpg": [413, 560],
   "/works/gd-n12-t.jpg": [439, 560],
+  "/works/gd-n14-t.jpg": [362, 560],
   "/works/gd-n13-t.jpg": [361, 560],
   "/works/pc-04-t.jpg": [385, 560],
   "/works/gd-1001-t.jpg": [496, 560],

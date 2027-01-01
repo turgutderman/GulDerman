@@ -19,6 +19,20 @@ export const DETAILS: Record<string, Detail[]> = {
       credit: 'Gül Derman Estate',
       date: '01/01/2027',
     }],
+  'gd-n14': [{
+    date: '01/01/2027',
+    source: 'Gül Derman Estate',
+    note: {
+      tr: 'Eser, basılı bir kartpostaldan. Kartpostalın yazısı: “GÜL DERMAN · Martılar, 1980, tual-yağlıboya, 40x60”.',
+      en: 'Reproduced from a printed postcard. Its caption reads: “GÜL DERMAN · Martılar, 1980, tual-yağlıboya, 40x60” (oil on canvas).',
+    },
+    photos: [{
+      src: '/details/gd-n14-postcard.jpg',
+      thumb: '/details/gd-n14-postcard-t.jpg',
+      caption: { tr: 'Kartpostal', en: 'The postcard' },
+      credit: 'Gül Derman Estate',
+      date: '01/01/2027',
+    }],
   }],
   'gd-n11': [{
     date: '01/01/2027',
