@@ -111,7 +111,13 @@ export const PRIVATE_ARTWORKS: Artwork[] = [
 ];
 
 // Works we only have a black-and-white photograph of: the page says so.
-export const BLACK_AND_WHITE = ['gd-n11'];
+export const PHOTO_NOTES: Record<string, { en: string; tr: string }> = {
+  'gd-n11': { en: 'Black-and-white photo; the original work is in colour.', tr: 'Siyah-beyaz fotoğraf; özgün eser renklidir.' },
+  'gd-n12': { en: 'Only a black-and-white photo of this version is known.', tr: 'Bu versiyonun yalnızca siyah-beyaz fotoğrafı biliniyor.' },
+};
+
+// Two versions of the same subject: each page links to the other.
+export const OTHER_VERSION: Record<string, string> = { 'gd-n10': 'gd-n12', 'gd-n12': 'gd-n10' };
 
 // Works whose owner is not known: the page says so.
 export const OWNER_UNKNOWN = ['gd-n07', 'gd-n09'];
@@ -128,6 +134,7 @@ export const HOLDERS: Record<string, { en: string; tr: string }> = {
   'pc-02': { en: 'Paşabahçe General Directorate Private Collection', tr: 'Paşabahçe Genel Müdürlüğü Özel Koleksiyon' },
   'pc-04': { en: 'İsmail Seven Collection', tr: 'İsmail Seven Koleksiyonu' },
   'gd-n11': { en: 'Ali İzzet Eken Private Collection', tr: 'Ali İzzet Eken Özel Koleksiyonu' },
+  'gd-n12': { en: 'Artist’s Collection', tr: 'Sanatçı Koleksiyonu' },
   'gd-n10': { en: 'Artist’s Collection', tr: 'Sanatçı Koleksiyonu' },
   'gd-n08': { en: 'Gönül Cerrahoğlu Private Collection', tr: 'Gönül Cerrahoğlu Özel Koleksiyonu' },
   'gd-n06': { en: 'Ayşe Irmak Collection', tr: 'Ayşe Irmak Koleksiyonu' },
