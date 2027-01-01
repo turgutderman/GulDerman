@@ -4,7 +4,7 @@ import { CATEGORIES, type Artwork } from '../lib/artworks';
 import { IMOGA_ARTWORKS, PRIVATE_LIST, PUBLIC_ARTWORKS, categoryFrom, query, searchWorks, worksIn } from '../lib/catalogue';
 import { workTitle, workYear, workTechnique } from '../lib/format';
 import { Link, navigate, pathFor } from '../lib/router';
-import { HOLDERS } from '../lib/private';
+import { AWARDS, HOLDERS } from '../lib/private';
 import Details from './Details';
 import Social from './Social';
 import { BAYREUTH_ARTWORKS } from '../lib/museum';
@@ -57,6 +57,7 @@ export default function WorkPage({ artwork, search }: { artwork: Artwork; search
   const cat = CATEGORIES.find(c => c.id === artwork.category);
   const eyebrow = fromPrivate ? t.collections.heading : isBayreuth ? t.gallery.bayreuthName : cat && (lang === 'tr' ? cat.labelTr : cat.label);
   const facts = [
+    AWARDS[artwork.id]?.[lang],
     workYear(artwork, lang),
     workTechnique(artwork, lang),
     artwork.edition && `${t.gallery.edition}: ${artwork.edition}`,

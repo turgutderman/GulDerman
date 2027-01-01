@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { CategoryId } from '../lib/artworks';
-import { GROUPS, categoryFrom, groupOf, query, searchWorks, worksIn } from '../lib/catalogue';
+import { GROUPS, categoryFrom, inGroup, query, searchWorks, worksIn } from '../lib/catalogue';
 import { Link } from '../lib/router';
 import CategoryTabs, { useTabs, type Main } from './CategoryTabs';
 import WorkCard from './WorkCard';
@@ -56,7 +56,7 @@ export default function Gallery({ search }: { search: string }) {
           <div key={group.id} className="mb-16">
             <h2 className="text-2xl font-medium mb-6">{lang === 'tr' ? group.labelTr : group.label}</h2>
             <div className="work-grid">
-              {works.filter(a => groupOf(groups, a.id) === group).map((artwork) => <WorkCard key={artwork.id} artwork={artwork} search={cardQuery} />)}
+              {works.filter(a => inGroup(groups, group, a.id)).map((artwork) => <WorkCard key={artwork.id} artwork={artwork} search={cardQuery} />)}
             </div>
           </div>
         )) : (

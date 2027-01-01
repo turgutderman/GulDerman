@@ -5,6 +5,21 @@ export interface DetailPhoto { src: string; thumb: string; caption: Text; credit
 export interface Detail { date: string; source: string; note: Text; photos?: DetailPhoto[] }
 
 export const DETAILS: Record<string, Detail[]> = {
+  'gd-n08': [{
+    date: '01/01/2027',
+    source: 'Gül Derman Estate',
+    note: {
+      tr: '1977 Belçika Talens Yetenek Ödülü. Eserin arkasındaki el yazısı not: “Belçika Talens 1977 Yetenek Ödülü, yağlı boya 1977, Gönül Cerrahoğlu kol.”',
+      en: 'Talens Talent Award, Belgium, 1977. The handwritten note on the back reads: “Belçika Talens 1977 Yetenek Ödülü, yağlı boya 1977, Gönül Cerrahoğlu kol.”',
+    },
+    photos: [{
+      src: '/details/gd-n08-back.jpg',
+      thumb: '/details/gd-n08-back-t.jpg',
+      caption: { tr: 'Eserin arkasındaki not', en: 'Note on the back of the work' },
+      credit: 'Gül Derman Estate',
+      date: '01/01/2027',
+    }],
+  }],
   'gd-1140': [{
     date: '29/12/2026',
     source: 'Berna Kahraman',

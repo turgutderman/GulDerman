@@ -10,7 +10,7 @@ export const IMOGA_ARTWORKS: Artwork[] = IMOGA_WORKS.map((w) => ({
 export const EARLY_GROUPS = [
   { id: 'vendors', label: 'Street Vendors', labelTr: 'Sokak Satıcıları', ids: ['bm-01', 'gd-874', 'gd-895', 'gd-1175', 'gd-1178', 'gd-n04'] },
   { id: 'village', label: 'Village Life Anatolia', labelTr: 'Anadolu Köy Hayatı', ids: ['gd-849', 'gd-868', 'gd-869', 'gd-873', 'gd-903', 'gd-924', 'gd-966', 'gd-990', 'gd-1005', 'gd-1033', 'gd-n02', 'gd-n05', 'gd-n06', 'gd-n07'] },
-  { id: 'fishermen', label: 'Fishermen', labelTr: 'Balıkçılar', ids: ['gd-n03', 'gd-904', 'gd-1122'] },
+  { id: 'fishermen', label: 'Fishermen', labelTr: 'Balıkçılar', ids: ['gd-n03', 'gd-n08', 'gd-904', 'gd-1122'] },
   { id: 'istanbul', label: 'Istanbul', labelTr: 'İstanbul', ids: ['gd-856', 'gd-892', 'gd-916', 'gd-926'] },
   { id: 'other', label: 'Other Early Works', labelTr: 'Diğer Erken Eserler', ids: [] as string[] },
 ];
@@ -23,11 +23,15 @@ export const TRAVEL_GROUPS = [
 // Early Istanbul works sit in both Early Works and Istanbul.
 export const ISTANBUL_GROUPS = [
   { id: 'istanbul', label: 'Istanbul', labelTr: 'İstanbul', ids: [] as string[] },
-  { id: 'istanbul-fishermen', label: 'Fishermen', labelTr: 'Balıkçılar', ids: ['gd-883', 'gd-886', 'gd-906', 'gd-921', 'gd-1004', 'gd-1015', 'gd-1065', 'gd-1075', 'rumeli-kavaginda-balikcilar', 'uskudarda-balikcilar'] },
-  { id: 'istanbul-early', label: 'Istanbul Early Works', labelTr: 'İstanbul Erken Eserler', ids: EARLY_GROUPS.find(g => g.id === 'istanbul')!.ids },
+  { id: 'istanbul-fishermen', label: 'Fishermen', labelTr: 'Balıkçılar', ids: ['gd-883', 'gd-886', 'gd-906', 'gd-921', 'gd-1004', 'gd-1015', 'gd-1065', 'gd-1075', 'gd-n08', 'rumeli-kavaginda-balikcilar', 'uskudarda-balikcilar'] },
+  { id: 'istanbul-early', label: 'Istanbul Early Works', labelTr: 'İstanbul Erken Eserler', ids: [...EARLY_GROUPS.find(g => g.id === 'istanbul')!.ids, 'gd-n08'] },
 ];
 
 export const GROUPS: Partial<Record<CategoryId, typeof EARLY_GROUPS>> = { early: EARLY_GROUPS, travels: TRAVEL_GROUPS, istanbul: ISTANBUL_GROUPS };
+
+// A work can be named by two subsections of a page; it then shows under both.
+export const inGroup = (groups: typeof EARLY_GROUPS, group: typeof EARLY_GROUPS[number], id: string) =>
+  group.ids.includes(id) || groupOf(groups, id) === group;
 
 // The group that lists no ids takes the rest.
 export const groupOf = (groups: typeof EARLY_GROUPS, id: string) =>
@@ -39,7 +43,7 @@ export function categoryFrom(search: string): CategoryId {
 }
 
 // Works added since the site opened, newest first. Add new ids at the top.
-const NEW_IDS = ['gd-n07', 'gd-n06', 'gd-n05', 'gd-n04', 'gd-n03', 'gd-n02', 'gd-n01', 'pc-04', 'pc-02', 'pc-01', 'bm-01'];
+const NEW_IDS = ['gd-n08', 'gd-n07', 'gd-n06', 'gd-n05', 'gd-n04', 'gd-n03', 'gd-n02', 'gd-n01', 'pc-04', 'pc-02', 'pc-01', 'bm-01'];
 
 // The two main ways into the works: how they were made, and when or what they show.
 export const TECHNIQUE_IDS: CategoryId[] = ['oil', 'serigraphy', 'lithography', 'sketches', 'other-technique', 'unrecorded'];
@@ -89,7 +93,7 @@ export function worksIn(category: CategoryId): Artwork[] {
     works = [...BAYREUTH_ARTWORKS, ...PRIVATE_ARTWORKS.filter(a => a.category === category),
       ...works.filter(a => !IMOGA_ARTWORKS.includes(a) || (a.year ?? 0) <= 1975)];
   }
-  if (category === 'istanbul') works = [...works, ...ARTWORKS.filter(a => ISTANBUL_GROUPS.find(g => g.id === 'istanbul-early')!.ids.includes(a.id))];
+  if (category === 'istanbul') works = [...works, ...[...ARTWORKS, ...PRIVATE_ARTWORKS].filter(a => ISTANBUL_GROUPS.find(g => g.id === 'istanbul-early')!.ids.includes(a.id))];
   // Sorted by subsection, so previous / next follows the page.
   const groups = GROUPS[category];
   return groups ? groups.flatMap(g => works.filter(a => groupOf(groups, a.id) === g)) : works;
