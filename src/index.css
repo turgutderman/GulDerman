@@ -151,3 +151,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-brass); o
 .main-tabs { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; border-bottom: 2px solid var(--color-light-gray); margin-bottom: 1rem; }
 .main-tab { font: 600 1.25rem var(--font-display); color: var(--color-warm-gray); padding: .4rem 0; margin-bottom: -2px; border-bottom: 3px solid transparent; }
 .main-tab[aria-current="true"] { color: var(--color-charcoal); border-bottom-color: var(--color-brass); }
+
+/* Awarded works: a gold ribbon on the picture, and a line under the title. */
+.ribbon { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 999px; background: #CB9D5D; color: var(--color-white); box-shadow: 0 2px 6px rgb(0 0 0 / .35); }
+.ribbon-on { position: absolute; top: .5rem; right: .5rem; }
+.award-line { display: flex; align-items: center; gap: .6rem; margin: 0 0 1rem; font: 600 .9375rem var(--font-ui); color: var(--color-gold); }

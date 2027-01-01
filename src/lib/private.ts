@@ -95,9 +95,12 @@ export const PRIVATE_ARTWORKS: Artwork[] = [
   },
 ];
 
-// Prizes won by a particular work.
+// Works whose owner is not known: the page says so.
+export const OWNER_UNKNOWN = ['gd-n07'];
+
+// Prizes won by a particular work. A work added here gets the ribbon and joins Awarded Works.
 export const AWARDS: Record<string, { en: string; tr: string }> = {
-  'gd-n08': { en: 'Talens Talent Award, Belgium, 1977', tr: '1977 Belçika Talens Yetenek Ödülü' },
+  'gd-n08': { en: '1977 Talens Talent Award, Belgium', tr: '1977 Belçika Talens Yetenek Ödülü' },
 };
 
 // Owner names, only where the family has said to show them.

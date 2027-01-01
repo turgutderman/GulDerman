@@ -5,6 +5,8 @@ import { GROUPS, categoryFrom, inGroup, query, searchWorks, worksIn } from '../l
 import { Link } from '../lib/router';
 import CategoryTabs, { useTabs, type Main } from './CategoryTabs';
 import WorkCard from './WorkCard';
+import Ribbon from './Ribbon';
+import { AWARDS } from '../lib/private';
 
 // One page for all of Works: the front (one example per category), a list, or search results.
 export default function Gallery({ search }: { search: string }) {
@@ -47,7 +49,10 @@ export default function Gallery({ search }: { search: string }) {
           <div className="overview-grid">
             {overview.map(card => (
               <Link key={card.id} to={card.to} className="overview-card" style={{ '--tab': card.color } as CSSProperties}>
-                <img src={card.example.thumbnail} alt="" loading="lazy" />
+                <div className="relative">
+                  <img src={card.example.thumbnail} alt="" loading="lazy" />
+                  {AWARDS[card.example.id] && <Ribbon onPicture label={AWARDS[card.example.id][lang]} />}
+                </div>
                 <span>{card.label} <b aria-hidden="true">→</b></span>
               </Link>
             ))}

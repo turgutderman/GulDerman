@@ -5,6 +5,7 @@ export interface Artwork {
   titleTr: string;
   year: number | null;
   circa: boolean;
+  yearTo?: number; // set when the year is only known as a range
   technique: string | null;
   techniqueTr: string | null;
   edition: string | null;
@@ -2437,10 +2438,11 @@ export const ARTWORKS: Artwork[] = [
   "id": "gd-n07",
   "titleTr": "İsimsiz-Hasat Zamanı",
   "title": "Untitled-Harvest Time",
-  "year": null,
-  "circa": false,
-  "techniqueTr": null,
-  "technique": null,
+  "year": 1969,
+  "yearTo": 1977,
+  "circa": true,
+  "techniqueTr": "Yağlıboya",
+  "technique": "Oil",
   "edition": null,
   "size": null,
   "category": "early",
@@ -2775,6 +2777,7 @@ export const IMOGA_WORKS: ImogaWork[] = [
 export const CATEGORIES = [
   { id: 'all', label: 'All Works', labelTr: 'Tüm Eserler' },
   { id: 'new', label: 'New Additions', labelTr: 'Yeni Eklenenler' },
+  { id: 'awarded', label: 'Awarded Works', labelTr: 'Ödüllü Eserler' },
   { id: 'paintings', label: 'Paintings', labelTr: 'Resimler' },
   { id: 'legends', label: 'Legends of Istanbul', labelTr: 'İstanbul Efsaneleri' },
   { id: 'istanbul', label: 'Istanbul', labelTr: 'İstanbul' },

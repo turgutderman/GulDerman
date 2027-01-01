@@ -4,9 +4,10 @@ import { CATEGORIES, type Artwork } from '../lib/artworks';
 import { IMOGA_ARTWORKS, PRIVATE_LIST, PUBLIC_ARTWORKS, categoryFrom, query, searchWorks, worksIn } from '../lib/catalogue';
 import { workTitle, workYear, workTechnique } from '../lib/format';
 import { Link, navigate, pathFor } from '../lib/router';
-import { AWARDS, HOLDERS } from '../lib/private';
+import { AWARDS, HOLDERS, OWNER_UNKNOWN } from '../lib/private';
 import Details from './Details';
 import Social from './Social';
+import Ribbon from './Ribbon';
 import { BAYREUTH_ARTWORKS } from '../lib/museum';
 import Lightbox from './Lightbox';
 
@@ -57,12 +58,12 @@ export default function WorkPage({ artwork, search }: { artwork: Artwork; search
   const cat = CATEGORIES.find(c => c.id === artwork.category);
   const eyebrow = fromPrivate ? t.collections.heading : isBayreuth ? t.gallery.bayreuthName : cat && (lang === 'tr' ? cat.labelTr : cat.label);
   const facts = [
-    AWARDS[artwork.id]?.[lang],
     workYear(artwork, lang),
     workTechnique(artwork, lang),
     artwork.edition && `${t.gallery.edition}: ${artwork.edition}`,
     artwork.size && `${t.gallery.size}: ${artwork.size}`,
     isHeld && (isImoga ? (lang === 'tr' ? 'İMOGA Koleksiyonu' : 'IMOGA Collection') : HOLDERS[artwork.id]?.[lang] ?? t.collections.holder),
+    OWNER_UNKNOWN.includes(artwork.id) && (lang === 'tr' ? 'Koleksiyon: bilinmiyor' : 'Collection: unknown'),
     isBayreuth && `${t.gallery.collectionOf}: ${t.gallery.bayreuthName}`,
   ].filter(Boolean) as string[];
   // Serigraphs are numbered editions: say so, so the number shown is not read as the only copy.
@@ -85,7 +86,10 @@ export default function WorkPage({ artwork, search }: { artwork: Artwork; search
 
         <div className="grid md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] gap-8 md:gap-14 items-center mt-6">
           <button className="work-stage" onClick={() => setZoom(true)} aria-label={t.gallery.viewLarger}>
-            <img src={artwork.image} alt={workTitle(artwork, lang)} />
+            <span className="relative">
+              <img src={artwork.image} alt={workTitle(artwork, lang)} />
+              {AWARDS[artwork.id] && <Ribbon onPicture />}
+            </span>
           </button>
 
           <div>
@@ -94,6 +98,7 @@ export default function WorkPage({ artwork, search }: { artwork: Artwork; search
             {artwork.title !== artwork.titleTr && (
               <p className="italic text-[var(--color-warm-gray)] mb-4" lang={lang === 'tr' ? 'en' : 'tr'}>{otherTitle}</p>
             )}
+            {AWARDS[artwork.id] && <p className="award-line"><Ribbon /> {AWARDS[artwork.id][lang]}</p>}
             {facts.length > 0 && (
               <ul className="work-facts">
                 {facts.map(f => <li key={f}>{f}</li>)}

@@ -21,7 +21,7 @@ export function useTabs() {
   return {
     // Whole lists, always in view.
     lists: colored([
-      ...CATEGORIES.filter(c => c.id === 'all' || c.id === 'new').map(c => ({ id: c.id as string, label: lang === 'tr' ? c.labelTr : c.label, to: works + query(c.id) })),
+      ...CATEGORIES.filter(c => c.id === 'all' || c.id === 'new' || c.id === 'awarded').map(c => ({ id: c.id as string, label: lang === 'tr' ? c.labelTr : c.label, to: works + query(c.id) })),
       { id: 'private', label: lang === 'tr' ? 'Özel Koleksiyonlar' : 'Private Collections', to: pathFor({ page: 'private' }, lang) },
       { id: 'public', label: lang === 'tr' ? 'Kamu Koleksiyonları' : 'Public Collections', to: pathFor({ page: 'public' }, lang) },
     ]),

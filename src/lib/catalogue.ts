@@ -1,5 +1,5 @@
 import { BAYREUTH_ARTWORKS } from './museum';
-import { HOLDERS, PRIVATE_ARTWORKS } from './private';
+import { AWARDS, HOLDERS, PRIVATE_ARTWORKS } from './private';
 import { ARTWORKS, CATEGORIES, IMOGA_WORKS, type Artwork, type CategoryId } from './artworks';
 
 export const IMOGA_ARTWORKS: Artwork[] = IMOGA_WORKS.map((w) => ({
@@ -67,7 +67,7 @@ export function searchWorks(q: string): Artwork[] {
   return worksIn('all').filter(a => {
     const labels = [a.category, techniqueOf(a)].flatMap(id => CATEGORIES.filter(c => c.id === id).flatMap(c => [c.label, c.labelTr]));
     const holder = HOLDERS[a.id];
-    const text = fold([a.title, a.titleTr, a.year, a.technique, a.techniqueTr, ...labels, holder?.en, holder?.tr,
+    const text = fold([a.title, a.titleTr, a.year, a.yearTo, AWARDS[a.id]?.en, AWARDS[a.id]?.tr, a.technique, a.techniqueTr, ...labels, holder?.en, holder?.tr,
       IMOGA_ARTWORKS.includes(a) ? 'IMOGA' : '', BAYREUTH_ARTWORKS.includes(a) ? 'Bayreuth' : ''].join(' '));
     return terms.every(t => text.includes(t));
   });
@@ -76,6 +76,7 @@ export function searchWorks(q: string): Artwork[] {
 export function worksIn(category: CategoryId): Artwork[] {
   const all = [...ARTWORKS, ...IMOGA_ARTWORKS];
   if (category === 'all') return [...all, ...PRIVATE_ARTWORKS, ...BAYREUTH_ARTWORKS];
+  if (category === 'awarded') return worksIn('all').filter(a => AWARDS[a.id]);
   if (category === 'new') {
     const every = [...all, ...PRIVATE_ARTWORKS, ...BAYREUTH_ARTWORKS];
     return NEW_IDS.flatMap(id => every.find(a => a.id === id) ?? []);

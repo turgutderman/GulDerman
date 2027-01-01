@@ -7,6 +7,7 @@ export function workTitle(a: Pick<Artwork, 'title' | 'titleTr'>, lang: Language)
 
 export function workYear(a: Artwork, lang: Language) {
   if (a.year === null) return '';
+  if (a.yearTo) return `${lang === 'tr' ? 'yaklaşık' : 'c.'} ${a.year}–${a.yearTo}`;
   return a.circa ? `${lang === 'tr' ? 'y.' : 'c.'} ${a.year}` : String(a.year);
 }
 
