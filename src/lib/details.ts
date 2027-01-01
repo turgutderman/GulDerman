@@ -9,13 +9,25 @@ export const DETAILS: Record<string, Detail[]> = {
     date: '01/01/2027',
     source: 'Gül Derman Estate',
     note: {
-      tr: 'Eserin arkasındaki el yazısı not: “Akrilik 1977, Sanatçı kol.”',
-      en: 'The handwritten note on the back reads: “Akrilik 1977, Sanatçı kol.” (Acrylic 1977, Artist’s Collection).',
+      tr: 'Eserin arkasındaki el yazısı not: “Akrilik 1977, Sanatçı kol.” Eserin eski bir siyah-beyaz fotoğrafının arkasında: “Akrilik 1977, Sanatçının kol.”',
+      en: 'The handwritten note on the back reads: “Akrilik 1977, Sanatçı kol.” (Acrylic 1977, Artist’s Collection). The back of an old black-and-white photograph of the work reads: “Akrilik 1977, Sanatçının kol.”',
     },
     photos: [{
       src: '/details/gd-n10-back.jpg',
       thumb: '/details/gd-n10-back-t.jpg',
       caption: { tr: 'Eserin arkasındaki not', en: 'Note on the back of the work' },
+      credit: 'Gül Derman Estate',
+      date: '01/01/2027',
+    }, {
+      src: '/details/gd-n10-bw.jpg',
+      thumb: '/details/gd-n10-bw-t.jpg',
+      caption: { tr: 'Eserin eski siyah-beyaz fotoğrafı', en: 'Old black-and-white photograph of the work' },
+      credit: 'Gül Derman Estate',
+      date: '01/01/2027',
+    }, {
+      src: '/details/gd-n10-bw-back.jpg',
+      thumb: '/details/gd-n10-bw-back-t.jpg',
+      caption: { tr: 'Siyah-beyaz fotoğrafın arkası', en: 'Back of the black-and-white photograph' },
       credit: 'Gül Derman Estate',
       date: '01/01/2027',
     }],
