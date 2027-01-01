@@ -4,7 +4,7 @@ import { CATEGORIES, type Artwork } from '../lib/artworks';
 import { IMOGA_ARTWORKS, PRIVATE_LIST, PUBLIC_ARTWORKS, categoryFrom, query, searchWorks, worksIn } from '../lib/catalogue';
 import { workTitle, workYear, workTechnique } from '../lib/format';
 import { Link, navigate, pathFor } from '../lib/router';
-import { AWARDS, HOLDERS, OWNER_UNKNOWN } from '../lib/private';
+import { AWARDS, BLACK_AND_WHITE, HOLDERS, OWNER_UNKNOWN } from '../lib/private';
 import Details from './Details';
 import Social from './Social';
 import Ribbon from './Ribbon';
@@ -99,6 +99,7 @@ export default function WorkPage({ artwork, search }: { artwork: Artwork; search
               <p className="italic text-[var(--color-warm-gray)] mb-4" lang={lang === 'tr' ? 'en' : 'tr'}>{otherTitle}</p>
             )}
             {AWARDS[artwork.id] && <p className="award-line"><Ribbon /> {AWARDS[artwork.id][lang]}</p>}
+            {BLACK_AND_WHITE.includes(artwork.id) && <p className="text-sm italic mb-3">{lang === 'tr' ? 'Siyah-beyaz fotoğraf; özgün eser renklidir.' : 'Black-and-white photo; the original work is in colour.'}</p>}
             {facts.length > 0 && (
               <ul className="work-facts">
                 {facts.map(f => <li key={f}>{f}</li>)}

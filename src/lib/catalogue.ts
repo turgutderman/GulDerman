@@ -11,7 +11,7 @@ export const EARLY_GROUPS = [
   { id: 'vendors', label: 'Street Vendors', labelTr: 'Sokak Satıcıları', ids: ['bm-01', 'gd-874', 'gd-895', 'gd-1175', 'gd-1178', 'gd-n04'] },
   { id: 'village', label: 'Village Life Anatolia', labelTr: 'Anadolu Köy Hayatı', ids: ['gd-849', 'gd-868', 'gd-869', 'gd-873', 'gd-903', 'gd-924', 'gd-966', 'gd-990', 'gd-1005', 'gd-1033', 'gd-n02', 'gd-n05', 'gd-n06', 'gd-n07', 'gd-n09'] },
   { id: 'fishermen', label: 'Fishermen', labelTr: 'Balıkçılar', ids: ['gd-n03', 'gd-n08', 'gd-n10', 'gd-904', 'gd-1122'] },
-  { id: 'istanbul', label: 'Istanbul', labelTr: 'İstanbul', ids: ['gd-856', 'gd-892', 'gd-916', 'gd-926'] },
+  { id: 'istanbul', label: 'Istanbul', labelTr: 'İstanbul', ids: ['gd-856', 'gd-892', 'gd-916', 'gd-926', 'gd-n11'] },
   { id: 'other', label: 'Other Early Works', labelTr: 'Diğer Erken Eserler', ids: [] as string[] },
 ];
 
@@ -43,7 +43,7 @@ export function categoryFrom(search: string): CategoryId {
 }
 
 // Works added since the site opened, newest first. Add new ids at the top.
-const NEW_IDS = ['gd-n10', 'gd-n09', 'gd-n08', 'gd-n07', 'gd-n06', 'gd-n05', 'gd-n04', 'gd-n03', 'gd-n02', 'gd-n01', 'pc-04', 'pc-02', 'pc-01', 'bm-01'];
+const NEW_IDS = ['gd-n11', 'gd-n10', 'gd-n09', 'gd-n08', 'gd-n07', 'gd-n06', 'gd-n05', 'gd-n04', 'gd-n03', 'gd-n02', 'gd-n01', 'pc-04', 'pc-02', 'pc-01', 'bm-01'];
 
 // The two main ways into the works: how they were made, and when or what they show.
 export const TECHNIQUE_IDS: CategoryId[] = ['oil', 'serigraphy', 'lithography', 'sketches', 'other-technique', 'unrecorded'];
@@ -52,7 +52,7 @@ export const ERA_IDS: CategoryId[] = ['y1970', 'y1980', 'y1990'];
 
 function techniqueOf(a: Artwork): CategoryId {
   if (a.category === 'sketches') return 'sketches';
-  if (a.technique === 'Oil' || a.technique === 'Acrylic') return 'oil';
+  if (a.technique === 'Oil' || a.technique === 'Acrylic' || a.technique === 'Acrylic (?)') return 'oil';
   if (a.technique === 'Screenprint') return 'serigraphy';
   if (a.technique === 'Lithograph') return 'lithography';
   return a.technique ? 'other-technique' : 'unrecorded';

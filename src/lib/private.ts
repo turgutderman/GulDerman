@@ -93,7 +93,25 @@ export const PRIVATE_ARTWORKS: Artwork[] = [
     image: '/works/gd-n08.jpg',
     thumbnail: '/works/gd-n08-t.jpg',
   },
+  {
+    id: 'gd-n11',
+    title: 'Untitled-Istanbul / Barge / Seagulls',
+    titleTr: 'İsimsiz-İstanbul / Mavna / Martılar',
+    year: 1979,
+    circa: false,
+    technique: 'Acrylic (?)',
+    techniqueTr: 'Akrilik (?)',
+    edition: null,
+    size: null,
+    category: 'early',
+    painting: true,
+    image: '/works/gd-n11.jpg',
+    thumbnail: '/works/gd-n11-t.jpg',
+  },
 ];
+
+// Works we only have a black-and-white photograph of: the page says so.
+export const BLACK_AND_WHITE = ['gd-n11'];
 
 // Works whose owner is not known: the page says so.
 export const OWNER_UNKNOWN = ['gd-n07', 'gd-n09'];
@@ -109,6 +127,7 @@ export const HOLDERS: Record<string, { en: string; tr: string }> = {
   'pc-01': { en: 'Süha Keymen Collection', tr: 'Süha Keymen Koleksiyonu' },
   'pc-02': { en: 'Paşabahçe General Directorate Private Collection', tr: 'Paşabahçe Genel Müdürlüğü Özel Koleksiyon' },
   'pc-04': { en: 'İsmail Seven Collection', tr: 'İsmail Seven Koleksiyonu' },
+  'gd-n11': { en: 'Ali İzzet Eken Private Collection', tr: 'Ali İzzet Eken Özel Koleksiyonu' },
   'gd-n10': { en: 'Artist’s Collection', tr: 'Sanatçı Koleksiyonu' },
   'gd-n08': { en: 'Gönül Cerrahoğlu Private Collection', tr: 'Gönül Cerrahoğlu Özel Koleksiyonu' },
   'gd-n06': { en: 'Ayşe Irmak Collection', tr: 'Ayşe Irmak Koleksiyonu' },
