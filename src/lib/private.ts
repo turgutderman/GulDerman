@@ -108,6 +108,21 @@ export const PRIVATE_ARTWORKS: Artwork[] = [
     image: '/works/gd-n11.jpg',
     thumbnail: '/works/gd-n11-t.jpg',
   },
+  {
+    id: 'gd-n15',
+    title: 'Untitled-Istanbul',
+    titleTr: 'İsimsiz-İstanbul',
+    year: 1981,
+    circa: false,
+    technique: 'Acrylic',
+    techniqueTr: 'Akrilik',
+    edition: null,
+    size: null,
+    category: 'istanbul',
+    painting: true,
+    image: '/works/gd-n15.jpg',
+    thumbnail: '/works/gd-n15-t.jpg',
+  },
 ];
 
 // Works we only have a black-and-white photograph of: the page says so.
@@ -129,6 +144,7 @@ export const AWARDS: Record<string, { en: string; tr: string }> = {
 
 // Owner names, only where the family has said to show them.
 export const HOLDERS: Record<string, { en: string; tr: string }> = {
+  'gd-n15': { en: 'Private Collection (sold in Ankara, buyer unknown)', tr: 'Özel Koleksiyon (Ankara’da satıldı, alıcı belirsiz)' },
   'gd-1140': { en: 'Artİstanbul Feshane, IBB Collection (Istanbul Metropolitan Municipality)', tr: 'Artİstanbul Feshane İBB Koleksiyonu (İBB İstanbul Büyükşehir Belediyesi)' },
   'pc-01': { en: 'Süha Keymen Collection', tr: 'Süha Keymen Koleksiyonu' },
   'pc-02': { en: 'Paşabahçe General Directorate Private Collection', tr: 'Paşabahçe Genel Müdürlüğü Özel Koleksiyon' },

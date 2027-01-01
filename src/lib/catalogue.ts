@@ -43,7 +43,7 @@ export function categoryFrom(search: string): CategoryId {
 }
 
 // Works added since the site opened, newest first. Add new ids at the top.
-const NEW_IDS = ['gd-n14', 'gd-n13', 'gd-n12', 'gd-n11', 'gd-n10', 'gd-n09', 'gd-n08', 'gd-n07', 'gd-n06', 'gd-n05', 'gd-n04', 'gd-n03', 'gd-n02', 'gd-n01', 'pc-04', 'pc-02', 'pc-01', 'bm-01'];
+const NEW_IDS = ['gd-n15', 'gd-n14', 'gd-n13', 'gd-n12', 'gd-n11', 'gd-n10', 'gd-n09', 'gd-n08', 'gd-n07', 'gd-n06', 'gd-n05', 'gd-n04', 'gd-n03', 'gd-n02', 'gd-n01', 'pc-04', 'pc-02', 'pc-01', 'bm-01'];
 
 // The two main ways into the works: how they were made, and when or what they show.
 export const TECHNIQUE_IDS: CategoryId[] = ['oil', 'serigraphy', 'lithography', 'sketches', 'other-technique', 'unrecorded'];
@@ -94,7 +94,7 @@ export function worksIn(category: CategoryId): Artwork[] {
     works = [...BAYREUTH_ARTWORKS, ...PRIVATE_ARTWORKS.filter(a => a.category === category),
       ...works.filter(a => !IMOGA_ARTWORKS.includes(a) || (a.year ?? 0) <= 1975)];
   }
-  if (category === 'istanbul') works = [...works, ...[...ARTWORKS, ...PRIVATE_ARTWORKS].filter(a => ISTANBUL_GROUPS.find(g => g.id === 'istanbul-early')!.ids.includes(a.id))];
+  if (category === 'istanbul') works = [...works, ...PRIVATE_ARTWORKS.filter(a => a.category === category), ...[...ARTWORKS, ...PRIVATE_ARTWORKS].filter(a => ISTANBUL_GROUPS.find(g => g.id === 'istanbul-early')!.ids.includes(a.id))];
   // Sorted by subsection, so previous / next follows the page.
   const groups = GROUPS[category];
   return groups ? groups.flatMap(g => works.filter(a => groupOf(groups, a.id) === g)) : works;

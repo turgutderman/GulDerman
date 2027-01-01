@@ -5,6 +5,21 @@ export interface DetailPhoto { src: string; thumb: string; caption: Text; credit
 export interface Detail { date: string; source: string; note: Text; photos?: DetailPhoto[] }
 
 export const DETAILS: Record<string, Detail[]> = {
+  'gd-n15': [{
+    date: '01/01/2027',
+    source: 'Gül Derman Estate',
+    note: {
+      tr: 'Fotoğrafın arkasındaki el yazısı not: “1981 Acrylik, Ankara’da satıldı.” Baskı damgasında Ağustos 1981 yazıyor. Eski baskıda renkler kaymış olabilir.',
+      en: 'The handwritten note on the back of the photograph reads: “1981 Acrylik, Ankara’da satıldı” (1981 acrylic, sold in Ankara). The print is stamped August 1981. Its colours may have shifted with age.',
+    },
+    photos: [{
+      src: '/details/gd-n15-back.jpg',
+      thumb: '/details/gd-n15-back-t.jpg',
+      caption: { tr: 'Fotoğrafın arkasındaki not', en: 'Note on the back of the photograph' },
+      credit: 'Gül Derman Estate',
+      date: '01/01/2027',
+    }],
+  }],
   'gd-n13': [{
     date: '01/01/2027',
     source: 'Gül Derman Estate',
