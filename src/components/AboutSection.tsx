@@ -1,7 +1,8 @@
 import { useLanguage } from '../i18n/LanguageContext';
+import { Link, pathFor } from '../lib/router';
 
 export default function AboutSection() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
 
   return (
     <section id="about" className="py-20 md:py-28 bg-[var(--color-ivory)]">
@@ -53,6 +54,23 @@ export default function AboutSection() {
               {t.about.imogaLink} →
             </a>
           </div>
+        </div>
+
+        {/* More facts go in translations.ts, about.facts */}
+        <div id="fun-facts" className="max-w-5xl mx-auto mt-16 p-8 rounded-xl bg-[var(--color-cream)] border border-[var(--color-light-gray)] scroll-mt-24">
+          <h3 className="text-2xl font-bold text-[var(--color-charcoal)] mb-4" style={{ fontFamily: 'var(--font-display)' }}>
+            {t.about.factsTitle}
+          </h3>
+          <ul className="space-y-4" style={{ fontFamily: 'var(--font-body)' }}>
+            {t.about.facts.map(fact => (
+              <li key={fact.text} className="text-[var(--color-charcoal)] leading-relaxed">
+                {fact.text}{' '}
+                <Link to={`${pathFor({ page: 'works' }, lang)}?k=${fact.category}`} className="text-[var(--color-water)] underline font-medium whitespace-nowrap">
+                  {fact.linkLabel} →
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
